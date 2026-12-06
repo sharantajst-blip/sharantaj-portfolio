@@ -586,6 +586,8 @@
             targetTab.classList.add("active");
             evt.currentTarget.classList.add("active");
 
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
             const animatedItems = targetTab.querySelectorAll('.scroll-item');
             animatedItems.forEach(item => {
                 item.classList.remove('visible');
@@ -595,21 +597,8 @@
                 animatedItems.forEach(item => {
                     item.classList.add('visible');
                 });
-            }, 50);
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 80);
         }
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.scroll-item').forEach(item => {
-            observer.observe(item);
         });
 
         function openLightbox(src) {
