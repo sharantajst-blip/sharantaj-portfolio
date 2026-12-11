@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Taj - Social Feed</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding-top: 50px; }
+        
+        .fb-container {
+            width: 100%;
+            max-width: 600px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 0 15px;
+        }
+
+        .fb-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .fb-profile-img {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid #1877f2;
+        }
+
+        .fb-user-info h4 { font-size: 16px; color: #050505; }
+        .fb-user-info p { font-size: 12px; color: #65676b; }
+
+        .fb-post-text { padding: 0 15px 15px; font-size: 15px; color: #050505; line-height: 1.6; }
+
+        .fb-post-img { width: 100%; max-height: 400px; object-fit: cover; border-top: 1px solid #e4e6eb; border-bottom: 1px solid #e4e6eb; }
+
+        .fb-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            color: #65676b;
+            font-size: 14px;
+        }
+
+        .fb-actions {
+            display: flex;
+            border-top: 1px solid #e4e6eb;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .fb-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #65676b;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .fb-btn:hover { background: #f0f2f5; }
+        .fb-btn.liked { color: #1877f2; }
+        .fb-btn.liked i { color: #e41e3f; }
+
+        /* Comment Section */
+        .fb-comments { padding: 15px; }
+        
+        .comment-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            background: #f0f2f5;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .comment-list { max-height: 200px; overflow-y: auto; }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item .avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: #1877f2;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .comment-item .text-bubble {
+            background: #f0f2f5;
+            padding: 8px 12px;
+            border-radius: 18px;
+            font-size: 14px;
+        }
+
+        .comment-item .text-bubble strong { display: block; font-size: 13px; color: #050505; }
+    </style>
+</head>
+<body>
+
+    <div class="fb-container">
+        <!-- Post Header -->
+        <div class="fb-header">
+            <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="fb-profile-img" onerror="this.src='https://via.placeholder.com/48'">
+            <div class="fb-user-info">
+                <h4>Sharan Taj</h4>
+                <p>Just now • 🌍 Public</p>
+            </div>
+        </div>
+
+        <!-- Post Text -->
+        <div class="fb-post-text">
+            আলহামদুলিল্লাহ! আজ স্কুলে দারুণ একটি দিন কাটলো। বন্ধুদের সাথে খেলা আর স্কাউটিং প্র্যাকটিস—সব মিলিয়ে অসাধারণ সময়! ❤️
+        </div>
+
+        <!-- Like & Comment Stats -->
+        <div class="fb-stats">
+            <span id="likeCount">❤️ 0 Likes</span>
+            <span id="commentCount">0 Comments</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="fb-actions">
+            <button class="fb-btn" id="likeBtn" onclick="toggleLike()">👍 Like</button>
+            <button class="fb-btn" onclick="focusComment()">💬 Comment</button>
+        </div>
+
+        <!-- Comment Section -->
+        <div class="fb-comments">
+            <div class="comment-box">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #1877f2; color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; margin-right: 10px;">S</div>
+                <input type="text" class="comment-input" id="commentInput" placeholder="Write a comment..." onkeypress="handleComment(event)">
+            </div>
+            <div class="comment-list" id="commentList">
+                <!-- Comments will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLiked = false;
+        let likes = 0;
+        let comments = 0;
+
+        function toggleLike() {
+            const likeBtn = document.getElementById('likeBtn');
+            const likeCount = document.getElementById('likeCount');
+            
+            if (isLiked) {
+                isLiked = false;
+                likes--;
+                likeBtn.classList.remove('liked');
+                likeBtn.innerHTML = '👍 Like';
+            } else {
+                isLiked = true;
+                likes++;
+                likeBtn.classList.add('liked');
+                likeBtn.innerHTML = '❤️ Liked';
+            }
+            likeCount.innerText = `❤️ ${likes} Likes`;
+        }
+
+        function focusComment() {
+            document.getElementById('commentInput').focus();
+        }
+
+        function handleComment(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('commentInput');
+                const text = input.value.trim();
+                
+                if (text !== '') {
+                    comments++;
+                    document.getElementById('commentCount').innerText = `${comments} Comments`;
+                    
+                    const commentList = document.getElementById('commentList');
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment-item';
+                    newComment.innerHTML = `
+                        <div class="avatar">S</div>
+                        <div class="text-bubble">
+                            <strong>Sharan Taj</strong>
+                            ${text}
+                        </div>
+                    `;
+                    commentList.appendChild(newComment);
+                    input.value = '';
+                    commentList.scrollTop = commentList.scrollHeight;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
