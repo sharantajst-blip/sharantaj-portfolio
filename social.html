@@ -4,218 +4,214 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sharan Taj - Social Feed</title>
+    <!-- Supabase JS লাইব্রেরি -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding-top: 50px; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; padding: 20px 0; }
         
-        .fb-container {
-            width: 100%;
-            max-width: 600px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            overflow: hidden;
-            margin: 0 15px;
+        .fb-container { width: 100%; max-width: 650px; margin: 0 15px; }
+        
+        .post-card {
+            background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden; margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
         }
 
-        .fb-header {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            border-bottom: 1px solid #e4e6eb;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .fb-profile-img {
-            width: 48px; height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 12px;
-            border: 2px solid #1877f2;
-        }
+        /* Post Header */
+        .fb-header { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #e4e6eb; }
+        .fb-profile-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 12px; border: 2px solid #1877f2; }
+        .fb-user-info h4 { font-size: 16px; color: #050505; font-weight: 600; }
+        .fb-user-info p { font-size: 13px; color: #65676b; }
 
-        .fb-user-info h4 { font-size: 16px; color: #050505; }
-        .fb-user-info p { font-size: 12px; color: #65676b; }
+        /* Post Text */
+        .fb-post-text { padding: 15px; font-size: 16px; color: #050505; line-height: 1.6; }
 
-        .fb-post-text { padding: 0 15px 15px; font-size: 15px; color: #050505; line-height: 1.6; }
+        /* Stats */
+        .fb-stats { display: flex; justify-content: space-between; padding: 10px 15px; color: #65676b; font-size: 14px; }
 
-        .fb-post-img { width: 100%; max-height: 400px; object-fit: cover; border-top: 1px solid #e4e6eb; border-bottom: 1px solid #e4e6eb; }
-
-        .fb-stats {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 15px;
-            color: #65676b;
-            font-size: 14px;
-        }
-
-        .fb-actions {
-            display: flex;
-            border-top: 1px solid #e4e6eb;
-            border-bottom: 1px solid #e4e6eb;
-        }
-
+        /* Action Buttons */
+        .fb-actions { display: flex; border-top: 1px solid #e4e6eb; border-bottom: 1px solid #e4e6eb; }
         .fb-btn {
-            flex: 1;
-            border: none;
-            background: transparent;
-            padding: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #65676b;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
+            flex: 1; border: none; background: transparent; padding: 12px;
+            font-size: 15px; font-weight: 600; color: #65676b; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.2s;
         }
-
-        .fb-btn:hover { background: #f0f2f5; }
+        .fb-btn:hover { background: #f0f2f5; border-radius: 8px; }
         .fb-btn.liked { color: #1877f2; }
-        .fb-btn.liked i { color: #e41e3f; }
 
-        /* Comment Section */
+        /* Comments Section */
         .fb-comments { padding: 15px; }
-        
-        .comment-box {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
+        .comment-box { display: flex; align-items: center; margin-bottom: 10px; }
         .comment-input {
-            flex: 1;
-            background: #f0f2f5;
-            border: none;
-            border-radius: 20px;
-            padding: 10px 15px;
-            font-size: 14px;
-            outline: none;
+            flex: 1; background: #f0f2f5; border: none; border-radius: 20px;
+            padding: 10px 15px; font-size: 14px; outline: none;
         }
-
-        .comment-list { max-height: 200px; overflow-y: auto; }
-
-        .comment-item {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
+        .comment-list { max-height: 250px; overflow-y: auto; }
+        .comment-item { display: flex; gap: 10px; margin-bottom: 10px; }
         .comment-item .avatar {
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            background: #1877f2;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            font-weight: bold;
+            width: 32px; height: 32px; border-radius: 50%; background: #1877f2;
+            color: white; display: flex; justify-content: center; align-items: center;
+            font-size: 14px; font-weight: bold; flex-shrink: 0;
         }
-
         .comment-item .text-bubble {
-            background: #f0f2f5;
-            padding: 8px 12px;
-            border-radius: 18px;
-            font-size: 14px;
+            background: #f0f2f5; padding: 8px 12px; border-radius: 18px;
+            font-size: 14px; color: #050505;
         }
+        .comment-item .text-bubble strong { display: block; font-size: 13px; color: #050505; margin-bottom: 2px; }
 
-        .comment-item .text-bubble strong { display: block; font-size: 13px; color: #050505; }
+        .loading { text-align: center; padding: 50px; color: #65676b; font-size: 18px; }
     </style>
 </head>
 <body>
 
-    <div class="fb-container">
-        <!-- Post Header -->
-        <div class="fb-header">
-            <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="fb-profile-img" onerror="this.src='https://via.placeholder.com/48'">
-            <div class="fb-user-info">
-                <h4>Sharan Taj</h4>
-                <p>Just now • 🌍 Public</p>
-            </div>
-        </div>
-
-        <!-- Post Text -->
-        <div class="fb-post-text">
-            আলহামদুলিল্লাহ! আজ স্কুলে দারুণ একটি দিন কাটলো। বন্ধুদের সাথে খেলা আর স্কাউটিং প্র্যাকটিস—সব মিলিয়ে অসাধারণ সময়! ❤️
-        </div>
-
-        <!-- Like & Comment Stats -->
-        <div class="fb-stats">
-            <span id="likeCount">❤️ 0 Likes</span>
-            <span id="commentCount">0 Comments</span>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="fb-actions">
-            <button class="fb-btn" id="likeBtn" onclick="toggleLike()">👍 Like</button>
-            <button class="fb-btn" onclick="focusComment()">💬 Comment</button>
-        </div>
-
-        <!-- Comment Section -->
-        <div class="fb-comments">
-            <div class="comment-box">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: #1877f2; color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; margin-right: 10px;">S</div>
-                <input type="text" class="comment-input" id="commentInput" placeholder="Write a comment..." onkeypress="handleComment(event)">
-            </div>
-            <div class="comment-list" id="commentList">
-                <!-- Comments will appear here -->
-            </div>
-        </div>
+    <div class="fb-container" id="feed-container">
+        <div class="loading">পোস্ট লোড হচ্ছে... ⏳</div>
     </div>
 
     <script>
-        let isLiked = false;
-        let likes = 0;
-        let comments = 0;
+        // 🔴 তোমার Supabase ডিটেইলস এখানে বসানো আছে 🔴
+        const SUPABASE_URL = 'https://owrinoiwdafslsdbxmvxo.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_xTQ9fmRuKkM9hRa_d6wUg_PASTE_YOURS_HERE';
 
-        function toggleLike() {
-            const likeBtn = document.getElementById('likeBtn');
-            const likeCount = document.getElementById('likeCount');
+        // Supabase ক্লায়েন্ট তৈরি
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ডেটাবেস থেকে পোস্ট লোড করা
+        async function loadPosts() {
+            const container = document.getElementById('feed-container');
+            container.innerHTML = '';
+
+            // পোস্টগুলো আনা
+            const { data: posts, error } = await supabase.from('posts').select('*').order('created_at', { ascending: false });
             
-            if (isLiked) {
-                isLiked = false;
-                likes--;
-                likeBtn.classList.remove('liked');
-                likeBtn.innerHTML = '👍 Like';
-            } else {
-                isLiked = true;
-                likes++;
-                likeBtn.classList.add('liked');
-                likeBtn.innerHTML = '❤️ Liked';
+            if (error) {
+                container.innerHTML = `<p style="color:red; text-align:center;">Error: ${error.message}</p>`;
+                return;
             }
-            likeCount.innerText = `❤️ ${likes} Likes`;
-        }
 
-        function focusComment() {
-            document.getElementById('commentInput').focus();
-        }
+            if (posts.length === 0) {
+                container.innerHTML = `<p class="loading">কোনো পোস্ট নেই।</p>`;
+                return;
+            }
 
-        function handleComment(event) {
-            if (event.key === 'Enter') {
-                const input = document.getElementById('commentInput');
-                const text = input.value.trim();
+            // প্রতিটি পোস্টের জন্য HTML তৈরি
+            for (let post of posts) {
+                // লাইক সংখ্যা বের করা
+                const { count: likeCount } = await supabase.from('likes').select('*', { count: 'exact', head: true }).eq('post_id', post.id);
                 
-                if (text !== '') {
-                    comments++;
-                    document.getElementById('commentCount').innerText = `${comments} Comments`;
-                    
-                    const commentList = document.getElementById('commentList');
-                    const newComment = document.createElement('div');
-                    newComment.className = 'comment-item';
-                    newComment.innerHTML = `
-                        <div class="avatar">S</div>
-                        <div class="text-bubble">
-                            <strong>Sharan Taj</strong>
-                            ${text}
+                // কমেন্ট আনা
+                const { data: comments } = await supabase.from('comments').select('*').eq('post_id', post.id).order('created_at', { ascending: true });
+
+                const postHTML = `
+                    <div class="post-card" data-post-id="${post.id}">
+                        <div class="fb-header">
+                            <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="fb-profile-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                            <div class="fb-user-info">
+                                <h4>Sharan Taj</h4>
+                                <p>${new Date(post.created_at).toLocaleString('bn-BD')}</p>
+                            </div>
                         </div>
-                    `;
-                    commentList.appendChild(newComment);
-                    input.value = '';
-                    commentList.scrollTop = commentList.scrollHeight;
-                }
+
+                        <div class="fb-post-text">${post.content}</div>
+
+                        <div class="fb-stats">
+                            <span id="likeCount-${post.id}">❤️ ${likeCount || 0} Likes</span>
+                            <span id="commentCount-${post.id}">${comments ? comments.length : 0} Comments</span>
+                        </div>
+
+                        <div class="fb-actions">
+                            <button class="fb-btn" id="likeBtn-${post.id}" onclick="toggleLike(${post.id})">👍 Like</button>
+                            <button class="fb-btn" onclick="focusComment(${post.id})">💬 Comment</button>
+                        </div>
+
+                        <div class="fb-comments">
+                            <div class="comment-box">
+                                <div style="width: 32px; height: 32px; border-radius: 50%; background: #1877f2; color: white; display: flex; justify-content: center; align-items: center; font-weight: bold; margin-right: 10px;">S</div>
+                                <input type="text" class="comment-input" id="commentInput-${post.id}" placeholder="Write a comment..." onkeypress="handleComment(event, ${post.id})">
+                            </div>
+                            <div class="comment-list" id="commentList-${post.id}">
+                                ${comments.map(c => `
+                                    <div class="comment-item">
+                                        <div class="avatar">${c.user_name.charAt(0)}</div>
+                                        <div class="text-bubble">
+                                            <strong>${c.user_name}</strong>
+                                            ${c.content}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += postHTML;
             }
         }
+
+        // লাইক করা/আনলাইক করা
+        async function toggleLike(postId) {
+            const userName = "Sharan Taj"; // এখানে লগইন করা ইউজারের নাম দিতে হবে, আপাতত ফিক্সড
+            
+            // চেক করা ইউজার আগে লাইক দিয়েছে কিনা
+            const { data: existingLike } = await supabase.from('likes').select('*').eq('post_id', postId).eq('user_name', userName).single();
+
+            if (existingLike) {
+                // লাইক রিমুভ
+                await supabase.from('likes').delete().eq('id', existingLike.id);
+                document.getElementById(`likeBtn-${postId}`).classList.remove('liked');
+                document.getElementById(`likeBtn-${postId}`).innerHTML = '👍 Like';
+            } else {
+                // নতুন লাইক
+                await supabase.from('likes').insert([{ post_id: postId, user_name: userName }]);
+                document.getElementById(`likeBtn-${postId}`).classList.add('liked');
+                document.getElementById(`likeBtn-${postId}`).innerHTML = '❤️ Liked';
+            }
+
+            // লাইক সংখ্যা আপডেট
+            const { count } = await supabase.from('likes').select('*', { count: 'exact', head: true }).eq('post_id', postId);
+            document.getElementById(`likeCount-${postId}`).innerText = `❤️ ${count} Likes`;
+        }
+
+        function focusComment(postId) {
+            document.getElementById(`commentInput-${postId}`).focus();
+        }
+
+        // কমেন্ট করা
+        async function handleComment(event, postId) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById(`commentInput-${postId}`);
+                const text = input.value.trim();
+                if (text === '') return;
+
+                const userName = "Sharan Taj"; // লগইন ইউজারের নাম
+
+                // ডেটাবেসে কমেন্ট সেভ
+                await supabase.from('comments').insert([{ post_id: postId, user_name: userName, content: text }]);
+                
+                // UI আপডেট
+                const commentList = document.getElementById(`commentList-${postId}`);
+                const newComment = document.createElement('div');
+                newComment.className = 'comment-item';
+                newComment.innerHTML = `
+                    <div class="avatar">S</div>
+                    <div class="text-bubble">
+                        <strong>${userName}</strong>
+                        ${text}
+                    </div>
+                `;
+                commentList.appendChild(newComment);
+                input.value = '';
+
+                // কমেন্ট সংখ্যা আপডেট
+                const { count } = await supabase.from('comments').select('*', { count: 'exact', head: true }).eq('post_id', postId);
+                document.getElementById(`commentCount-${postId}`).innerText = `${count} Comments`;
+            }
+        }
+
+        // পেজ লোড হলে পোস্টগুলো আনা
+        window.onload = loadPosts;
     </script>
 </body>
 </html>
