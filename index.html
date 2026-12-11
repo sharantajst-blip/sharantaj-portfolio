@@ -1,266 +1,272 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="bn" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sharan Taj Official Portfolio - Student and Scout Leader from Mirzapur">
     <title>Sharan Taj - Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Language Modal -->
-    <div id="langModal" class="modal-overlay">
-        <div class="modal-box">
-            <h2>Select Language / ভাষা</h2>
-            <p>Choose your preferred language</p>
-            <div class="lang-grid">
-                <button class="lang-btn" onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
-                <button class="lang-btn" onclick="setLanguage('en')">🇺🇸 English</button>
-                <button class="lang-btn" onclick="setLanguage('hi')">🇮🇳 हिन्दी</button>
-                <button class="lang-btn" onclick="setLanguage('ar')">🇸🇦 العربية</button>
-                <button class="lang-btn" onclick="setLanguage('es')">🇪🇸 Español</button>
-                <button class="lang-btn" onclick="setLanguage('fr')">🇫🇷 Français</button>
-            </div>
-        </div>
+    <!-- Top Info Bar (Like School Website) -->
+    <div class="top-info-bar">
+        <span>East: 1915 | EIIN: 114466 | Mirzapur, Tangail</span>
     </div>
 
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="top-bar-inner">
-            <div class="brand">Sharan Taj</div>
-            <div class="controls">
-                <button class="control-btn" onclick="openLangModal()">🌐 Language</button>
-                <button class="control-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <h1 class="school-name-bn">শরণ তাজ</h1>
+                <h2 class="school-name-en">Sharan Taj - Portfolio</h2>
             </div>
-        </div>
-    </div>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <div class="hero-badge" id="lblBadge">✨ Premium Portfolio</div>
-            <h1 id="lblHeroName">শরণ তাজ</h1>
-            <p id="lblHeroDesc">শিক্ষার্থী • স্কাউট লিডার • প্রযুক্তিপ্রেমী</p>
+            <div class="header-controls">
+                <button id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+            </div>
         </div>
     </header>
 
     <!-- Navigation -->
-    <nav class="nav-container">
-        <div class="nav-menu">
-            <button class="nav-btn active" onclick="openTab(event, 'welcome')" id="navWelcome">Welcome</button>
-            <button class="nav-btn" onclick="openTab(event, 'about')" id="navAbout">About</button>
-            <button class="nav-btn" onclick="openTab(event, 'friends')" id="navFriends">Friends</button>
-            <button class="nav-btn" onclick="openTab(event, 'teachers')" id="navTeachers">Teachers</button>
-            <button class="nav-btn" onclick="openTab(event, 'scout')" id="navScout">Scout</button>
-            <button class="nav-btn" onclick="openTab(event, 'school')" id="navSchool">School</button>
-            <button class="nav-btn" onclick="openTab(event, 'city')" id="navCity">City</button>
+    <nav class="main-nav">
+        <div class="nav-inner">
+            <button class="nav-link active" onclick="openTab(event, 'welcome')">Welcome</button>
+            <button class="nav-link" onclick="openTab(event, 'about')">About</button>
+            <button class="nav-link" onclick="openTab(event, 'friends')">Friends</button>
+            <button class="nav-link" onclick="openTab(event, 'school')">My School</button>
+            <button class="nav-link" onclick="openTab(event, 'city')">City</button>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="content-container">
-        <!-- Welcome -->
+    <main class="container">
+        
+        <!-- Welcome Tab -->
         <div id="welcome" class="tab-content active">
             <div class="card">
-                <div class="profile-area">
-                    <div class="avatar">
-                        <img src="SHARANTAJWEB.jpg" alt="Sharan Taj">
-                    </div>
-                    <h2 id="wWelcomeTitle">স্বাগতম!</h2>
-                    <div class="pills">
-                        <span class="pill" id="pill1">🎂 ১৫ বছর</span>
-                        <span class="pill" id="pill2">📚 নবম শ্রেণী</span>
-                        <span class="pill" id="pill3">⚜️ পেট্রোল লিডার</span>
+                <h2 class="section-title">স্বাগতম!</h2>
+                <div class="profile-info">
+                    <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="profile-img">
+                    <div class="details">
+                        <p><strong>নাম:</strong> শরণ তাজ</p>
+                        <p><strong>শ্রেণী:</strong> নবম (বিজ্ঞান)</p>
+                        <p><strong>বিদ্যালয়:</strong> মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়</p>
                     </div>
                 </div>
-                <p class="text-content" id="wText1"></p>
-                <p class="text-content" id="wText2" style="margin-top: 20px;"></p>
+                <p class="text">আসসালামু আলাইকুম। আমার এই ওয়েবসাইটে আপনাকে স্বাগতম। আমি একজন প্রযুক্তিপ্রেমী শিক্ষার্থী। আমার এই পোর্টফোলিওতে আমার স্কুল, বন্ধু এবং শহরের গল্প তুলে ধরেছি।</p>
             </div>
         </div>
 
-        <!-- About -->
+        <!-- About Tab -->
         <div id="about" class="tab-content">
             <div class="card">
-                <h2 class="section-title" id="aboutHead">আমার পরিচিতি</h2>
-                <p class="text-content" id="aboutText1"></p>
-                <p class="text-content" id="aboutText2" style="margin-top: 20px;"></p>
-                <div style="margin-top: 30px;">
-                    <a href="mailto:sharantajst@gmail.com" class="btn-primary" id="emailBtn">✉️ Email Me</a>
+                <h2 class="section-title">আমার পরিচিতি</h2>
+                <p class="text">আমার বাবার নাম সোহেল মহসিন এবং মায়ের নাম ফাহমিদা তাজ। আমার ছোট ভাই শয়ণ তাজ। আমি মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়ে নবম শ্রেণীতে পড়াশোনা করছি। ভবিষ্যতে সফটওয়্যার ইঞ্জিনিয়ার হতে চাই।</p>
+            </div>
+        </div>
+
+        <!-- Friends Tab -->
+        <div id="friends" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার বন্ধুরা</h2>
+                <p class="text">আমার বন্ধুরা আমার জীবনের অন্যতম আনন্দের উৎস। তাসিন, মহিদুর, মিজান, আরাফাতসহ সবাই মিলে স্কুলে দারুণ সময় কাটাই। একসাথে খেলা, টিফিন ভাগ করা আর পড়াশোনা—সবই আমাদের বন্ধুত্বের অংশ।</p>
+            </div>
+        </div>
+
+        <!-- School Tab (With Link at the end) -->
+        <div id="school" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার বিদ্যালয়</h2>
+                <p class="text">মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয় ১৯১৫ সালে প্রতিষ্ঠিত। এটি টাঙ্গাইল জেলার একটি অন্যতম প্রাচীন ও ঐতিহ্যবাহী শিক্ষাপ্রতিষ্ঠান। আমার এই বিদ্যালয়ের সাথে জড়িয়ে আছে আমার অনেক স্মৃতি।</p>
+                
+                <!-- স্কুল ওয়েবসাইটের লিংক -->
+                <div class="school-link-container">
+                    <p><strong>বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট ভিজিট করুন:</strong></p>
+                    <a href="https://mgskpmhs.edu.bd/" target="_blank" class="btn-primary">🌐 mgskpmhs.edu.bd</a>
                 </div>
             </div>
         </div>
 
-        <!-- Friends -->
-        <div id="friends" class="tab-content">
-            <div class="card">
-                <h2 class="section-title" id="friendsHead">আমার বন্ধুরা</h2>
-                <p class="text-content" id="friendsText1"></p>
-                <p class="text-content" id="friendsText2" style="margin-top: 20px;"></p>
-            </div>
-        </div>
-
-        <!-- Teachers -->
-        <div id="teachers" class="tab-content">
-            <div class="card">
-                <h2 class="section-title" id="teachHead">শিক্ষকবৃন্দ</h2>
-                <p class="text-content" id="teachText1"></p>
-            </div>
-        </div>
-
-        <!-- Scout -->
-        <div id="scout" class="tab-content">
-            <div class="card">
-                <h2 class="section-title" id="scoutHead">স্কাউটিং</h2>
-                <p class="text-content" id="scoutText1"></p>
-            </div>
-        </div>
-
-        <!-- School -->
-        <div id="school" class="tab-content">
-            <div class="card">
-                <h2 class="section-title" id="schoolHead">আমার বিদ্যালয়</h2>
-                <p class="text-content" id="schoolText1"></p>
-            </div>
-        </div>
-
-        <!-- City -->
+        <!-- City Tab -->
         <div id="city" class="tab-content">
             <div class="card">
-                <h2 class="section-title" id="cityHead">আমার শহর</h2>
-                <p class="text-content" id="cityText1"></p>
+                <h2 class="section-title">আমার শহর</h2>
+                <p class="text">মির্জাপুর টাঙ্গাইল জেলার একটি সুন্দর ও ঐতিহাসিক শহর। এখানে রয়েছে বিখ্যাত কুমুদিনী হাসপাতাল এবং বংশী নদী। এই শহরেই আমার জন্ম এবং বেড়ে ওঠা।</p>
             </div>
         </div>
+
     </main>
 
     <!-- Footer -->
     <footer>
-        <p id="footerText">© 2026 Sharan Taj</p>
+        <p>© 2026 Sharan Taj | All Rights Reserved.</p>
     </footer>
 
-    <!-- JavaScript Dictionary & Logic -->
     <script>
-        // 10-Language Dictionary (Compact Version)
-        const dict = {
-            bn: {
-                badge: "✨ প্রিমিয়াম পোর্টফোলিও", name: "শরণ তাজ", desc: "শিক্ষার্থী • স্কাউট লিডার • প্রযুক্তিপ্রেমী",
-                nav: ["ওয়েলকাম", "পরিচিতি", "বন্ধুরা", "শিক্ষকবৃন্দ", "স্কাউটিং", "বিদ্যালয়", "শহর"],
-                welcomeTitle: "স্বাগতম!", p1: "🎂 ১৫ বছর", p2: "📚 নবম শ্রেণী", p3: "⚜️ পেট্রোল লিডার",
-                wt1: "আসসালামু আলাইকুম! আমার ওয়েবসাইটে আপনাকে স্বাগতম। আমি শরণ তাজ, একজন প্রযুক্তিপ্রেমী শিক্ষার্থী। কোডিং এবং ওয়েব ডেভেলপমেন্ট আমার বড় শখ।",
-                wt2: "এই ওয়েবসাইটে আমার স্কুল, বন্ধু, শিক্ষক এবং শহর মির্জাপুরের গল্প তুলে ধরেছি।",
-                aboutHead: "আমার পরিচিতি", aboutText1: "আমার বাবার নাম সোহেল মহসিন, মায়ের নাম ফাহমিদা তাজ। আমার ছোট ভাই শয়ণ তাজ। আমি মির্জাপুর সরকারি এস কে পাইলট মডেল উচ্চ বিদ্যালয়ে নবম শ্রেণীতে পড়ি।",
-                aboutText2: "ভবিষ্যতে সফটওয়্যার ইঞ্জিনিয়ার হয়ে দেশের সেবা করতে চাই।",
-                emailBtn: "✉️ ইমেইল পাঠান", friendsHead: "আমার বন্ধুরা", friendsText1: "আমার বন্ধুরা আমার জীবনের গুরুত্বপূর্ণ অংশ। তাসিন, মহিদুর, মিজান, আরাফাতসহ সবাই মিলে স্কুলে দারুণ সময় কাটাই।",
-                friendsText2: "একসাথে খেলা, টিফিন ভাগ করা আর পড়াশোনা—সবই আমাদের বন্ধুত্বের অংশ।",
-                teachHead: "শিক্ষকবৃন্দ", teachText1: "আমার শিক্ষকরা অন্ধকার থেকে আলোর পথ দেখিয়েছেন। তাদের প্রতিটি উপদেশ আমার জীবনে গুরুত্বপূর্ণ।",
-                scoutHead: "স্কাউটিং", scoutText1: "আমি বাংলাদেশ স্কাউটসের পেট্রোল লিডার। স্কাউটিং আমাকে শৃঙ্খলা, সেবা এবং নেতৃত্ব শিখিয়েছে।",
-                schoolHead: "আমার বিদ্যালয়", schoolText1: "মির্জাপুর সরকারি এস কে পাইলট মডেল উচ্চ বিদ্যালয় ১৯১৫ সালে প্রতিষ্ঠিত। এটি টাঙ্গাইলের একটি ঐতিহ্যবাহী স্কুল।",
-                cityHead: "আমার শহর", cityText1: "মির্জাপুর টাঙ্গাইল জেলার একটি সুন্দর শহর। এখানে বিখ্যাত কুমুদিনী হাসপাতাল এবং বংশী নদী রয়েছে।",
-                footerText: "© ২০২৬ শরণ তাজ"
-            },
-            en: {
-                badge: "✨ Premium Portfolio", name: "Sharan Taj", desc: "Student • Scout Leader • Tech Enthusiast",
-                nav: ["Welcome", "About", "Friends", "Teachers", "Scout", "School", "City"],
-                welcomeTitle: "Welcome!", p1: "🎂 15 Years", p2: "📚 Class 9", p3: "⚜️ Patrol Leader",
-                wt1: "Hello! Welcome to my website. I am Sharan Taj, a tech enthusiast. Coding and web development are my biggest passions.",
-                wt2: "This website tells the story of my school, friends, teachers, and my city Mirzapur.",
-                aboutHead: "About Me", aboutText1: "My father is Sohel Mohsin, mother is Fahmida Taj. My younger brother is Shayan Taj. I study in Class 9 at Mirzapur Govt. S.K. Pilot Model High School.",
-                aboutText2: "I want to become a Software Engineer in the future.",
-                emailBtn: "✉️ Email Me", friendsHead: "My Friends", friendsText1: "My friends are an important part of my life. Tasin, Mohidur, Mizan, Arafat and I have great times at school.",
-                friendsText2: "Playing together, sharing tiffin, and studying—all are parts of our friendship.",
-                teachHead: "Teachers", teachText1: "My teachers have shown me the path from darkness to light. Their advice is invaluable to me.",
-                scoutHead: "Scouting", scoutText1: "I am a Patrol Leader in Bangladesh Scouts. Scouting taught me discipline, service, and leadership.",
-                schoolHead: "My School", schoolText1: "Mirzapur Govt. S.K. Pilot Model High School was established in 1915. It is a historic school in Tangail.",
-                cityHead: "My City", cityText1: "Mirzapur is a beautiful town in Tangail district, famous for Kumudini Hospital and the Bangshi River.",
-                footerText: "© 2026 Sharan Taj"
-            },
-            hi: { badge: "✨ प्रीमियम पोर्टफोलियो", name: "शरण ताज", desc: "छात्र • स्काउट लीडर • तकनीक प्रेमी", nav: ["स्वागत", "परिचय", "दोस्त", "शिक्षक", "स्काउट", "स्कूल", "शहर"], welcomeTitle: "स्वागत है!", p1: "🎂 15 वर्ष", p2: "📚 कक्षा 9", p3: "⚜️ पेट्रोल लीडर", wt1: "नमस्ते! मेरी वेबसाइट पर आपका स्वागत है। मैं शरण ताज हूं।", wt2: "यह वेबसाइट मेरे स्कूल और शहर की कहानी है।", aboutHead: "मेरे बारे में", aboutText1: "मेरे पिता सोहेल महसीन, मां फहमीदा ताज हैं। भाई शयान ताज। मैं कक्षा 9 में पढ़ता हूं।", aboutText2: "मैं सॉफ्टवेयर इंजीनियर बनना चाहता हूं।", emailBtn: "✉️ ईमेल करें", friendsHead: "मेरे दोस्त", friendsText1: "मेरे दोस्त मेरे जीवन का अहम हिस्सा हैं।", friendsText2: "हम साथ में खेलते और पढ़ते हैं।", teachHead: "शिक्षक", teachText1: "मेरे शिक्षकों ने मुझे ज्ञान दिया है।", scoutHead: "स्काउट", scoutText1: "मैं बांग्लादेश स्काउट्स का पेट्रोल लीडर हूं।", schoolHead: "मेरा स्कूल", schoolText1: "मेरा स्कूल 1915 में स्थापित हुआ था।", cityHead: "मेरा शहर", cityText1: "मिर्जापुर टांगाइल का एक खूबसूरत शहर है।", footerText: "© 2026 शरण ताज" },
-            ar: { badge: "✨ معرض أعمال متميز", name: "شاران تاج", desc: "طالب • قائد كشافة • شغوف بالتكنولوجيا", nav: ["ترحيب", "من أنا", "الأصدقاء", "المعلمون", "الكشافة", "المدرسة", "المدينة"], welcomeTitle: "أهلاً وسهلاً!", p1: "🎂 15 سنة", p2: "📚 الصف التاسع", p3: "⚜️ قائد دورية", wt1: "مرحباً بكم في موقعي.", wt2: "هذا الموقع يروي قصة مدرستي ومدينتي.", aboutHead: "نبذة عني", aboutText1: "والدي سوهيل محسن ووالدتي فحميدة تاج.", aboutText2: "أريد أن أصبح مهندس برمجيات.", emailBtn: "✉️ راسلني", friendsHead: "أصدقائي", friendsText1: "أصدقائي جزء مهم من حياتي.", friendsText2: "نلعب وندرس معاً.", teachHead: "المعلمون", teachText1: "معلموني أرشدوني إلى النور.", scoutHead: "الكشافة", scoutText1: "أنا قائد دورية في كشافة بنغلاديش.", schoolHead: "مدرستي", schoolText1: "تأسست مدرستي عام 1915.", cityHead: "مدينتي", cityText1: "ميرزابور مدينة جميلة في تانغيل.", footerText: "© 2026 شاران تاج" },
-            es: { badge: "✨ Portafolio Premium", name: "Sharan Taj", desc: "Estudiante • Líder Scout", nav: ["Bienvenido", "Acerca", "Amigos", "Profesores", "Scout", "Escuela", "Ciudad"], welcomeTitle: "¡Bienvenido!", p1: "🎂 15 Años", p2: "📚 Clase 9", p3: "⚜️ Líder", wt1: "¡Hola! Bienvenido a mi sitio web.", wt2: "Este sitio cuenta la historia de mi escuela y ciudad.", aboutHead: "Sobre Mí", aboutText1: "Mi padre es Sohel Mohsin, mi madre Fahmida Taj.", aboutText2: "Quiero ser Ingeniero de Software.", emailBtn: "✉️ Enviar Correo", friendsHead: "Amigos", friendsText1: "Mis amigos son importantes para mí.", friendsText2: "Jugamos y estudiamos juntos.", teachHead: "Profesores", teachText1: "Mis profesores me guían.", scoutHead: "Scout", scoutText1: "Soy Líder de Patrulla en Bangladesh Scouts.", schoolHead: "Mi Escuela", schoolText1: "Fundada en 1915.", cityHead: "Mi Ciudad", cityText1: "Mirzapur es una ciudad hermosa.", footerText: "© 2026 Sharan Taj" },
-            fr: { badge: "✨ Portfolio Premium", name: "Sharan Taj", desc: "Étudiant • Chef Scout", nav: ["Accueil", "À propos", "Amis", "Profs", "Scout", "École", "Ville"], welcomeTitle: "Bienvenue!", p1: "🎂 15 Ans", p2: "📚 Classe 9", p3: "⚜️ Chef", wt1: "Bonjour! Bienvenue sur mon site.", wt2: "Ce site raconte l'histoire de mon école et de ma ville.", aboutHead: "À Propos", aboutText1: "Mon père est Sohel Mohsin, ma mère Fahmida Taj.", aboutText2: "Je veux devenir Ingénieur Logiciel.", emailBtn: "✉️ Email", friendsHead: "Amis", friendsText1: "Mes amis sont importants.", friendsText2: "Nous jouons et étudions ensemble.", teachHead: "Professeurs", teachText1: "Mes professeurs me guident.", scoutHead: "Scout", scoutText1: "Je suis Chef de Patrouille.", schoolHead: "Mon École", schoolText1: "Fondée en 1915.", cityHead: "Ma Ville", cityText1: "Mirzapur est une belle ville.", footerText: "© 2026 Sharan Taj" }
-        };
-
-        function setLanguage(lang) {
-            const d = dict[lang] || dict['bn'];
-            document.getElementById('lblBadge').innerText = d.badge;
-            document.getElementById('lblHeroName').innerText = d.name;
-            document.getElementById('lblHeroDesc').innerText = d.desc;
-
-            // Update Nav
-            const navBtns = document.querySelectorAll('.nav-btn');
-            d.nav.forEach((text, i) => { if(navBtns[i]) navBtns[i].innerText = text; });
-
-            // Update Content
-            document.getElementById('wWelcomeTitle').innerText = d.welcomeTitle;
-            document.getElementById('pill1').innerText = d.p1;
-            document.getElementById('pill2').innerText = d.p2;
-            document.getElementById('pill3').innerText = d.p3;
-            document.getElementById('wText1').innerText = d.wt1;
-            document.getElementById('wText2').innerText = d.wt2;
-            
-            document.getElementById('aboutHead').innerText = d.aboutHead;
-            document.getElementById('aboutText1').innerText = d.aboutText1;
-            document.getElementById('aboutText2').innerText = d.aboutText2;
-            document.getElementById('emailBtn').innerText = d.emailBtn;
-            
-            document.getElementById('friendsHead').innerText = d.friendsHead;
-            document.getElementById('friendsText1').innerText = d.friendsText1;
-            document.getElementById('friendsText2').innerText = d.friendsText2;
-            
-            document.getElementById('teachHead').innerText = d.teachHead;
-            document.getElementById('teachText1').innerText = d.teachText1;
-            
-            document.getElementById('scoutHead').innerText = d.scoutHead;
-            document.getElementById('scoutText1').innerText = d.scoutText1;
-            
-            document.getElementById('schoolHead').innerText = d.schoolHead;
-            document.getElementById('schoolText1').innerText = d.schoolText1;
-            
-            document.getElementById('cityHead').innerText = d.cityHead;
-            document.getElementById('cityText1').innerText = d.cityText1;
-            
-            document.getElementById('footerText').innerText = d.footerText;
-
-            document.getElementById('langModal').style.display = 'none';
-            localStorage.setItem('portfolio_lang', lang);
-        }
-
-        function openLangModal() { document.getElementById('langModal').style.display = 'flex'; }
-
         function toggleTheme() {
             const body = document.body;
             const btn = document.getElementById('themeToggleBtn');
-            if (body.classList.contains('light-mode')) {
-                body.classList.remove('light-mode');
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
                 btn.innerText = '🌙 Dark';
-                localStorage.setItem('portfolio_theme', 'dark');
+                localStorage.setItem('theme', 'light');
             } else {
-                body.classList.add('light-mode');
+                body.classList.add('dark-mode');
                 btn.innerText = '☀️ Light';
-                localStorage.setItem('portfolio_theme', 'light');
+                localStorage.setItem('theme', 'dark');
             }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('portfolio_lang');
-            if (savedLang) setLanguage(savedLang);
-            
-            const savedTheme = localStorage.getItem('portfolio_theme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
                 document.getElementById('themeToggleBtn').innerText = '☀️ Light';
             }
         });
 
         function openTab(evt, tabName) {
             document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
             document.getElementById(tabName).classList.add("active");
             evt.currentTarget.classList.add("active");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Taj - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Info Bar (Like School Website) -->
+    <div class="top-info-bar">
+        <span>East: 1915 | EIIN: 114466 | Mirzapur, Tangail</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <h1 class="school-name-bn">শরণ তাজ</h1>
+                <h2 class="school-name-en">Sharan Taj - Portfolio</h2>
+            </div>
+            <div class="header-controls">
+                <button id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-inner">
+            <button class="nav-link active" onclick="openTab(event, 'welcome')">Welcome</button>
+            <button class="nav-link" onclick="openTab(event, 'about')">About</button>
+            <button class="nav-link" onclick="openTab(event, 'friends')">Friends</button>
+            <button class="nav-link" onclick="openTab(event, 'school')">My School</button>
+            <button class="nav-link" onclick="openTab(event, 'city')">City</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        
+        <!-- Welcome Tab -->
+        <div id="welcome" class="tab-content active">
+            <div class="card">
+                <h2 class="section-title">স্বাগতম!</h2>
+                <div class="profile-info">
+                    <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="profile-img">
+                    <div class="details">
+                        <p><strong>নাম:</strong> শরণ তাজ</p>
+                        <p><strong>শ্রেণী:</strong> নবম (বিজ্ঞান)</p>
+                        <p><strong>বিদ্যালয়:</strong> মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়</p>
+                    </div>
+                </div>
+                <p class="text">আসসালামু আলাইকুম। আমার এই ওয়েবসাইটে আপনাকে স্বাগতম। আমি একজন প্রযুক্তিপ্রেমী শিক্ষার্থী। আমার এই পোর্টফোলিওতে আমার স্কুল, বন্ধু এবং শহরের গল্প তুলে ধরেছি।</p>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার পরিচিতি</h2>
+                <p class="text">আমার বাবার নাম সোহেল মহসিন এবং মায়ের নাম ফাহমিদা তাজ। আমার ছোট ভাই শয়ণ তাজ। আমি মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়ে নবম শ্রেণীতে পড়াশোনা করছি। ভবিষ্যতে সফটওয়্যার ইঞ্জিনিয়ার হতে চাই।</p>
+            </div>
+        </div>
+
+        <!-- Friends Tab -->
+        <div id="friends" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার বন্ধুরা</h2>
+                <p class="text">আমার বন্ধুরা আমার জীবনের অন্যতম আনন্দের উৎস। তাসিন, মহিদুর, মিজান, আরাফাতসহ সবাই মিলে স্কুলে দারুণ সময় কাটাই। একসাথে খেলা, টিফিন ভাগ করা আর পড়াশোনা—সবই আমাদের বন্ধুত্বের অংশ।</p>
+            </div>
+        </div>
+
+        <!-- School Tab (With Link at the end) -->
+        <div id="school" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার বিদ্যালয়</h2>
+                <p class="text">মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয় ১৯১৫ সালে প্রতিষ্ঠিত। এটি টাঙ্গাইল জেলার একটি অন্যতম প্রাচীন ও ঐতিহ্যবাহী শিক্ষাপ্রতিষ্ঠান। আমার এই বিদ্যালয়ের সাথে জড়িয়ে আছে আমার অনেক স্মৃতি।</p>
+                
+                <!-- স্কুল ওয়েবসাইটের লিংক -->
+                <div class="school-link-container">
+                    <p><strong>বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট ভিজিট করুন:</strong></p>
+                    <a href="https://mgskpmhs.edu.bd/" target="_blank" class="btn-primary">🌐 mgskpmhs.edu.bd</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- City Tab -->
+        <div id="city" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">আমার শহর</h2>
+                <p class="text">মির্জাপুর টাঙ্গাইল জেলার একটি সুন্দর ও ঐতিহাসিক শহর। এখানে রয়েছে বিখ্যাত কুমুদিনী হাসপাতাল এবং বংশী নদী। এই শহরেই আমার জন্ম এবং বেড়ে ওঠা।</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Sharan Taj | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggleBtn');
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                btn.innerText = '🌙 Dark';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-mode');
+                btn.innerText = '☀️ Light';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggleBtn').innerText = '☀️ Light';
+            }
+        });
+
+        function openTab(evt, tabName) {
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+            document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
         }
     </script>
 </body>
