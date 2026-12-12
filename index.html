@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sharan Taj | Software Developer</title>
+    <title>Sharan Taj | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,10 +22,8 @@
         html { scroll-behavior: smooth; }
         body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
 
-        /* Particles Canvas */
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        /* Navbar */
         nav {
             position: fixed; top: 0; width: 100%; padding: 20px 8%;
             display: flex; justify-content: space-between; align-items: center;
@@ -38,7 +36,6 @@
         .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
         .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--primary); }
 
-        /* Hero Section */
         .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; position: relative; }
         .hero-subtitle { color: var(--primary); font-weight: 600; font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         .hero-subtitle::before { content: ''; width: 40px; height: 2px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
@@ -46,7 +43,6 @@
         .hero h1 { font-size: 5rem; font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
         .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
-        /* Typing Effect */
         .typing-text { color: var(--muted); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; height: 60px; }
         .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0; } }
@@ -58,7 +54,6 @@
         .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
         .btn-secondary:hover { background: var(--card-bg); transform: translateY(-5px); }
 
-        /* Sections & Scroll Animations */
         section { padding: 120px 8%; }
         .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
         .section-title span { color: var(--primary); }
@@ -66,7 +61,6 @@
         .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* Grid & Cards */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
         
         .card {
@@ -89,7 +83,6 @@
         .card a { color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; transition: 0.3s; }
         .card a:hover { text-shadow: 0 0 10px var(--primary); }
 
-        /* Skills Pills */
         .skills-container { display: flex; flex-wrap: wrap; gap: 15px; }
         .skill-pill {
             background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
@@ -97,17 +90,6 @@
             transition: 0.3s;
         }
         .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 20px var(--primary-glow); }
-
-        /* Music Button */
-        .music-btn {
-            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
-            border-radius: 50%; background: var(--primary); color: white;
-            border: none; font-size: 22px; cursor: pointer;
-            box-shadow: 0 0 30px var(--primary-glow); z-index: 9999;
-            display: flex; justify-content: center; align-items: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .music-btn:hover { transform: scale(1.15) rotate(10deg); }
 
         footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
 
@@ -205,13 +187,11 @@
         © 2026 Sharan Taj. Designed with ❤️
     </footer>
 
-    <!-- Slow Emotional Music (Loop) -->
-    <audio id="bgMusic" loop>
-        <!-- আমি এখানে একটি স্লো পিয়ানো ট্র্যাকের লিংক দিয়েছি -->
-        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+    <!-- Auto Music Player (No Buttons) -->
+    <audio id="bgMusic" loop preload="auto">
+        <!-- এখানে তোমার আপলোড করা song.mp3 এর লিংক -->
+        <source src="song.mp3" type="audio/mpeg">
     </audio>
-
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶️</button>
 
     <script>
         // 1. Typing Animation
@@ -236,14 +216,12 @@
                 var revealpoint = 100;
                 if (revealtop < windowheight - revealpoint) {
                     reveals[i].classList.add('active');
-                } else {
-                    reveals[i].classList.remove('active');
                 }
             }
         }
-        reveal(); // Initial check
+        reveal(); 
 
-        // 3. Hover Glow Effect (Mouse Tracking)
+        // 3. Hover Glow Effect
         document.querySelectorAll('.card').forEach(card => {
             card.onmousemove = e => {
                 const rect = card.getBoundingClientRect();
@@ -254,21 +232,24 @@
             }
         });
 
-        // 4. Music Player Logic
+        // 4. Auto Music Play on First Click (Browser Security Bypass)
         const audio = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicBtn');
+        let hasPlayed = false;
 
-        function toggleMusic() {
-            if (audio.paused) {
-                audio.play().catch(e => alert("ব্রাউজার গান বাজাতে দিচ্ছে না। গানটির ফাইলটি GitHub-এ song.mp3 নামে আপলোড করে কোডে src এর জায়গায় song.mp3 বসাও।"));
-                musicBtn.innerHTML = '⏸️';
-            } else {
-                audio.pause();
-                musicBtn.innerHTML = '▶️';
+        function playMusicOnFirstClick() {
+            if (!hasPlayed) {
+                audio.play().then(() => {
+                    hasPlayed = true;
+                }).catch(e => {
+                    console.log("Playback blocked:", e);
+                });
             }
         }
 
-        // 5. Simple Particle Background
+        document.addEventListener('click', playMusicOnFirstClick);
+        document.addEventListener('touchstart', playMusicOnFirstClick);
+
+        // 5. Particle Background
         const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
