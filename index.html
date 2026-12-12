@@ -3,299 +3,285 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sharan Taj | Portfolio</title>
+    <title>Sharan Taj | Software Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0a0a0a;
+            --bg-main: #050505;
             --text-main: #ffffff;
-            --text-muted: #a1a1aa;
-            --accent: #3b82f6;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --card-border: rgba(255, 255, 255, 0.1);
+            --text-muted: #888888;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.08);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Inter', sans-serif;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-main);
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Background Glow */
-        body::before {
-            content: '';
+        .glow-bg {
             position: fixed;
-            top: -20%; left: -10%;
-            width: 60vw; height: 60vw;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+            top: 0; left: 0; width: 100%; height: 100%;
             z-index: -1;
-            pointer-events: none;
+            overflow: hidden;
         }
+        .glow-circle {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: var(--accent);
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.15;
+        }
+        .glow-1 { top: -100px; left: -100px; }
+        .glow-2 { bottom: -100px; right: -100px; background: #ec4899; opacity: 0.1; }
 
-        /* Navbar */
         nav {
             position: fixed;
             top: 0; width: 100%;
-            padding: 20px 40px;
+            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(10, 10, 10, 0.8);
+            background: rgba(5, 5, 5, 0.7);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--card-border);
             z-index: 1000;
         }
+        .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-main); }
 
-        .logo {
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
-
-        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 0 40px;
-            max-width: 1000px;
-            margin: 0 auto;
+            padding: 0 8%;
+            position: relative;
         }
-
-        .hero-badge {
-            display: inline-flex;
+        .hero-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 25px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            width: fit-content;
         }
-
+        .hero-subtitle::before {
+            content: ''; width: 30px; height: 2px; background: var(--accent);
+        }
         .hero h1 {
-            font-size: 4.5rem;
+            font-size: 5rem;
             font-weight: 700;
             line-height: 1.1;
             letter-spacing: -2px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
-
+        .hero h1 span {
+            background: linear-gradient(135deg, #fff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
         .hero p {
-            font-size: 1.2rem;
             color: var(--text-muted);
+            font-size: 1.1rem;
             max-width: 600px;
             margin-bottom: 40px;
         }
-
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
+        .btn-group { display: flex; gap: 15px; }
         .btn {
-            padding: 12px 24px;
+            padding: 14px 28px;
             border-radius: 8px;
-            text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
+            text-decoration: none;
             transition: all 0.3s;
+            font-size: 0.95rem;
         }
-
         .btn-primary {
-            background: var(--text-main);
-            color: var(--bg-color);
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
-
-        .btn-primary:hover {
-            background: var(--text-muted);
-        }
-
+        .btn-primary:hover { background: #4f46e5; transform: translateY(-3px); }
         .btn-secondary {
             background: transparent;
             color: var(--text-main);
             border: 1px solid var(--card-border);
         }
+        .btn-secondary:hover { background: var(--card-bg); transform: translateY(-3px); }
 
-        .btn-secondary:hover {
+        section { padding: 100px 8%; }
+        .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 50px; letter-spacing: -1px; }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .skill-card {
             background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
         }
-
-        /* Sections */
-        section {
-            padding: 100px 40px;
-            max-width: 1000px;
-            margin: 0 auto;
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
+        .skill-card h3 { font-size: 1.1rem; font-weight: 500; }
 
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 40px;
-            letter-spacing: -1px;
-        }
-
-        /* Cards */
-        .grid {
+        .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
-
-        .card {
+        .info-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .card-icon {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
             padding: 40px;
+            border-radius: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transform: translateX(-100%); transition: 0.5s;
+        }
+        .info-card:hover::before { transform: translateX(100%); }
+        .info-card:hover { border-color: rgba(255,255,255,0.2); }
+        .info-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .info-card p { color: var(--text-muted); font-size: 1rem; }
+        .info-card a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .info-card a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center; padding: 30px;
             border-top: 1px solid var(--card-border);
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            color: var(--text-muted); font-size: 0.9rem;
         }
 
-        /* Mobile */
+        .music-btn {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--accent-glow);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: transform 0.3s;
+        }
+        .music-btn:hover { transform: scale(1.1); }
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
             .nav-links { display: none; }
-            nav { padding: 20px; }
-            .hero { padding: 0 20px; }
-            section { padding: 60px 20px; }
+            .hero, section { padding-left: 5%; padding-right: 5%; }
         }
     </style>
 </head>
 <body>
 
+    <div class="glow-bg">
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+    </div>
+
     <nav>
-        <div class="logo">Sharan Taj.</div>
+        <div class="logo">Sharan<span>.</span></div>
         <div class="nav-links">
             <a href="#about">About</a>
             <a href="#family">Family</a>
             <a href="#school">School</a>
-            <a href="#city">City</a>
+            <a href="social.html">Feed</a>
         </div>
     </nav>
 
     <div class="hero">
-        <div class="hero-badge">✨ Available for Learning</div>
-        <h1>Hi, I'm Sharan Taj.</h1>
-        <p>A passionate student, scout leader, and tech enthusiast from Mirzapur, Tangail. I love exploring new technologies and building creative web projects.</p>
+        <div class="hero-subtitle">Software Developer & Student</div>
+        <h1>Hi, I'm <span>Sharan Taj.</span></h1>
+        <p>A passionate student, scout leader, and tech enthusiast from Mirzapur, Tangail. I build clean, modern web experiences and love exploring new technologies.</p>
         <div class="btn-group">
-            <a href="#about" class="btn btn-primary">Explore More</a>
+            <a href="#about" class="btn btn-primary">View My Work</a>
             <a href="social.html" class="btn btn-secondary">Social Feed</a>
         </div>
     </div>
 
     <section id="about">
         <h2 class="section-title">About Me</h2>
-        <div class="grid">
-            <div class="card">
-                <div class="card-icon">👤</div>
-                <h3>Who am I?</h3>
-                <p>My full name is Sharan Taj. I am 15 years old and currently studying in Class 9 (Science). I am always curious about how things work in the digital world.</p>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>HTML5</h3></div>
+            <div class="skill-card"><h3>CSS3</h3></div>
+            <div class="skill-card"><h3>JavaScript</h3></div>
+            <div class="skill-card"><h3>Python</h3></div>
+            <div class="skill-card"><h3>Git & GitHub</h3></div>
+        </div>
+        <br><br>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>👤 Who am I?</h3>
+                <p>I am 15 years old, currently studying in Class 9 (Science). I am a curious learner who loves building things for the web.</p>
             </div>
-            <div class="card">
-                <div class="card-icon">⚜️</div>
-                <h3>Scout Leader</h3>
-                <p>I am a proud Patrol Leader in Bangladesh Scouts. Scouting has taught me discipline, leadership, and the importance of serving others.</p>
+            <div class="info-card">
+                <h3>⚜️ Scout Leader</h3>
+                <p>Proud Patrol Leader of Bangladesh Scouts. Scouting has taught me discipline, leadership, and the spirit of service.</p>
             </div>
         </div>
     </section>
 
     <section id="family">
         <h2 class="section-title">My Family</h2>
-        <div class="grid">
-            <div class="card">
-                <div class="card-icon">👨</div>
+        <div class="info-grid">
+            <div class="info-card">
                 <h3>Father</h3>
-                <p><strong>Sohel Mohsin</strong><br>My constant support and inspiration.</p>
+                <p><strong>Sohel Mohsin</strong><br>My constant support.</p>
             </div>
-            <div class="card">
-                <div class="card-icon">👩</div>
+            <div class="info-card">
                 <h3>Mother</h3>
-                <p><strong>Fahmida Taj</strong><br>The kindest soul who shapes my life.</p>
+                <p><strong>Fahmida Taj</strong><br>The kindest soul.</p>
             </div>
-            <div class="card">
-                <div class="card-icon">👦</div>
+            <div class="info-card">
                 <h3>Brother</h3>
-                <p><strong>Shayan Taj</strong><br>My younger brother and my best friend.</p>
+                <p><strong>Shayan Taj</strong><br>My best friend.</p>
             </div>
         </div>
     </section>
 
     <section id="school">
-        <h2 class="section-title">My School</h2>
-        <div class="card">
+        <h2 class="section-title">Education</h2>
+        <div class="info-card" style="max-width: 600px;">
             <h3>Mirzapur Govt. S.K. Pilot Model High School</h3>
-            <p style="margin-bottom: 15px;">Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
-            <a href="https://mgskpmhs.edu.bd/" target="_blank" class="btn btn-secondary" style="display: inline-block;">🌐 Visit School Website</a>
-        </div>
-    </section>
-
-    <section id="city">
-        <h2 class="section-title">My City</h2>
-        <div class="card">
-            <h3>Mirzapur, Tangail</h3>
-            <p>A beautiful and historic town. Home to the famous Kumudini Hospital and the flowing Bangshi River.</p>
+            <p>Established in 1915, a historic institution in Tangail. I am proud to be a student here.</p>
+            <br>
+            <a href="https://mgskpmhs.edu.bd/" target="_blank">🌐 Visit School Website →</a>
         </div>
     </section>
 
@@ -303,30 +289,12 @@
         © 2026 Sharan Taj. All rights reserved.
     </footer>
 
-    <!-- Music Player -->
+    <!-- Music Player with Direct Working Link -->
     <audio id="bgMusic" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
 
-    <button id="musicBtn" onclick="toggleMusic()" style="
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 55px;
-        height: 55px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: white;
-        border: none;
-        font-size: 24px;
-        cursor: pointer;
-        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
-        z-index: 9999;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transition: transform 0.3s;
-    ">▶️</button>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶️</button>
 
     <script>
         const audio = document.getElementById('bgMusic');
@@ -334,13 +302,13 @@
 
         function toggleMusic() {
             if (audio.paused) {
-                audio.play();
-                musicBtn.innerHTML = '⏸️'; 
-                musicBtn.style.transform = 'scale(1.1)';
+                audio.play().catch(function(error) {
+                    console.log("Playback failed:", error);
+                });
+                musicBtn.innerHTML = '⏸️';
             } else {
                 audio.pause();
-                musicBtn.innerHTML = '▶️'; 
-                musicBtn.style.transform = 'scale(1)';
+                musicBtn.innerHTML = '▶️';
             }
         }
     </script>
