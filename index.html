@@ -6,311 +6,298 @@
     <title>Sharan Taj | Software Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #050505;
-            --text-main: #ffffff;
-            --text-muted: #888888;
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.4);
-            --card-bg: rgba(255, 255, 255, 0.02);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --bg: #050505;
+            --text: #ffffff;
+            --muted: #888888;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
         html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+        /* Particles Canvas */
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        .glow-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-        .glow-circle {
-            position: absolute;
-            width: 500px; height: 500px;
-            background: var(--accent);
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.15;
-        }
-        .glow-1 { top: -100px; left: -100px; }
-        .glow-2 { bottom: -100px; right: -100px; background: #ec4899; opacity: 0.1; }
-
+        /* Navbar */
         nav {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(5, 5, 5, 0.7);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--card-border);
-            z-index: 1000;
+            position: fixed; top: 0; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(5, 5, 5, 0.7); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
         }
-        .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.5px; }
-        .logo span { color: var(--accent); }
+        .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo span { color: var(--primary); }
         .nav-links { display: flex; gap: 25px; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--text-main); }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--primary); }
 
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 8%;
-            position: relative;
-        }
-        .hero-subtitle {
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .hero-subtitle::before {
-            content: ''; width: 30px; height: 2px; background: var(--accent);
-        }
-        .hero h1 {
-            font-size: 5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-        .hero h1 span {
-            background: linear-gradient(135deg, #fff, #a1a1aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin-bottom: 40px;
-        }
-        .btn-group { display: flex; gap: 15px; }
-        .btn {
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            font-size: 0.95rem;
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 0 20px var(--accent-glow);
-        }
-        .btn-primary:hover { background: #4f46e5; transform: translateY(-3px); }
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-        }
-        .btn-secondary:hover { background: var(--card-bg); transform: translateY(-3px); }
-
-        section { padding: 100px 8%; }
-        .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 50px; letter-spacing: -1px; }
+        /* Hero Section */
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; position: relative; }
+        .hero-subtitle { color: var(--primary); font-weight: 600; font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .hero-subtitle::before { content: ''; width: 40px; height: 2px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
         
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-        }
-        .skill-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .skill-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .skill-card h3 { font-size: 1.1rem; font-weight: 500; }
+        .hero h1 { font-size: 5rem; font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Typing Effect */
+        .typing-text { color: var(--muted); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; height: 60px; }
+        .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .info-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 40px;
-            border-radius: 16px;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .info-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            transform: translateX(-100%); transition: 0.5s;
-        }
-        .info-card:hover::before { transform: translateX(100%); }
-        .info-card:hover { border-color: rgba(255,255,255,0.2); }
-        .info-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
-        .info-card p { color: var(--text-muted); font-size: 1rem; }
-        .info-card a { color: var(--accent); text-decoration: none; font-weight: 500; }
-        .info-card a:hover { text-decoration: underline; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 14px 30px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; font-size: 1rem; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 30px var(--primary-glow); }
+        .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--card-bg); transform: translateY(-5px); }
 
-        footer {
-            text-align: center; padding: 30px;
-            border-top: 1px solid var(--card-border);
-            color: var(--text-muted); font-size: 0.9rem;
-        }
+        /* Sections & Scroll Animations */
+        section { padding: 120px 8%; }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
+        .section-title span { color: var(--primary); }
 
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Grid & Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 40px; border-radius: 20px;
+            position: relative; overflow: hidden;
+            transition: 0.4s; backdrop-filter: blur(10px);
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        
+        .card-icon { font-size: 2.5rem; margin-bottom: 20px; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 10px; font-weight: 700; }
+        .card p { color: var(--muted); font-size: 1rem; }
+        .card a { color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; transition: 0.3s; }
+        .card a:hover { text-shadow: 0 0 10px var(--primary); }
+
+        /* Skills Pills */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 15px; }
+        .skill-pill {
+            background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 10px 25px; border-radius: 50px; font-weight: 600; color: #a5b4fc;
+            transition: 0.3s;
+        }
+        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 20px var(--primary-glow); }
+
+        /* Music Button */
         .music-btn {
-            position: fixed;
-            bottom: 30px; right: 30px;
-            width: 55px; height: 55px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: white;
-            border: none;
-            font-size: 20px;
-            cursor: pointer;
-            box-shadow: 0 0 20px var(--accent-glow);
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            border-radius: 50%; background: var(--primary); color: white;
+            border: none; font-size: 22px; cursor: pointer;
+            box-shadow: 0 0 30px var(--primary-glow); z-index: 9999;
             display: flex; justify-content: center; align-items: center;
-            z-index: 9999;
-            transition: transform 0.3s;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .music-btn:hover { transform: scale(1.1); }
+        .music-btn:hover { transform: scale(1.15) rotate(10deg); }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
             .nav-links { display: none; }
             .hero, section { padding-left: 5%; padding-right: 5%; }
+            .card { padding: 30px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow-bg">
-        <div class="glow-circle glow-1"></div>
-        <div class="glow-circle glow-2"></div>
-    </div>
+    <canvas id="particles-js"></canvas>
 
     <nav>
         <div class="logo">Sharan<span>.</span></div>
         <div class="nav-links">
             <a href="#about">About</a>
+            <a href="#skills">Skills</a>
             <a href="#family">Family</a>
             <a href="#school">School</a>
-            <a href="social.html">Feed</a>
+            <a href="social.html" style="color: var(--primary);">Social Feed</a>
         </div>
     </nav>
 
     <div class="hero">
         <div class="hero-subtitle">Software Developer & Student</div>
         <h1>Hi, I'm <span>Sharan Taj.</span></h1>
-        <p>A passionate student, scout leader, and tech enthusiast from Mirzapur, Tangail. I build clean, modern web experiences and love exploring new technologies.</p>
+        <div class="typing-text">
+            <span id="type-text"></span><span class="cursor"></span>
+        </div>
         <div class="btn-group">
-            <a href="#about" class="btn btn-primary">View My Work</a>
-            <a href="social.html" class="btn btn-secondary">Social Feed</a>
+            <a href="#about" class="btn btn-primary">Explore My World</a>
+            <a href="social.html" class="btn btn-secondary">Visit Feed</a>
         </div>
     </div>
 
     <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="skills-grid">
-            <div class="skill-card"><h3>HTML5</h3></div>
-            <div class="skill-card"><h3>CSS3</h3></div>
-            <div class="skill-card"><h3>JavaScript</h3></div>
-            <div class="skill-card"><h3>Python</h3></div>
-            <div class="skill-card"><h3>Git & GitHub</h3></div>
-        </div>
-        <br><br>
-        <div class="info-grid">
-            <div class="info-card">
-                <h3>👤 Who am I?</h3>
-                <p>I am 15 years old, currently studying in Class 9 (Science). I am a curious learner who loves building things for the web.</p>
+        <h2 class="section-title reveal">About <span>Me</span></h2>
+        <div class="grid">
+            <div class="card reveal">
+                <div class="card-icon">👤</div>
+                <h3>Who am I?</h3>
+                <p>I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.</p>
             </div>
-            <div class="info-card">
-                <h3>⚜️ Scout Leader</h3>
-                <p>Proud Patrol Leader of Bangladesh Scouts. Scouting has taught me discipline, leadership, and the spirit of service.</p>
+            <div class="card reveal" style="transition-delay: 100ms;">
+                <div class="card-icon">⚜️</div>
+                <h3>Scout Leader</h3>
+                <p>As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.</p>
             </div>
         </div>
     </section>
 
+    <section id="skills">
+        <h2 class="section-title reveal">My <span>Skills</span></h2>
+        <div class="skills-container reveal">
+            <div class="skill-pill">HTML5</div>
+            <div class="skill-pill">CSS3</div>
+            <div class="skill-pill">JavaScript</div>
+            <div class="skill-pill">Python</div>
+            <div class="skill-pill">Git & GitHub</div>
+            <div class="skill-pill">Supabase</div>
+        </div>
+    </section>
+
     <section id="family">
-        <h2 class="section-title">My Family</h2>
-        <div class="info-grid">
-            <div class="info-card">
+        <h2 class="section-title reveal">My <span>Family</span></h2>
+        <div class="grid">
+            <div class="card reveal">
                 <h3>Father</h3>
-                <p><strong>Sohel Mohsin</strong><br>My constant support.</p>
+                <p><strong>Sohel Mohsin</strong><br>My constant support and inspiration.</p>
             </div>
-            <div class="info-card">
+            <div class="card reveal" style="transition-delay: 100ms;">
                 <h3>Mother</h3>
-                <p><strong>Fahmida Taj</strong><br>The kindest soul.</p>
+                <p><strong>Fahmida Taj</strong><br>The kindest soul who shapes my life.</p>
             </div>
-            <div class="info-card">
+            <div class="card reveal" style="transition-delay: 200ms;">
                 <h3>Brother</h3>
-                <p><strong>Shayan Taj</strong><br>My best friend.</p>
+                <p><strong>Shayan Taj</strong><br>My younger brother and my best friend.</p>
             </div>
         </div>
     </section>
 
     <section id="school">
-        <h2 class="section-title">Education</h2>
-        <div class="info-card" style="max-width: 600px;">
+        <h2 class="section-title reveal">My <span>Education</span></h2>
+        <div class="card reveal" style="max-width: 700px;">
             <h3>Mirzapur Govt. S.K. Pilot Model High School</h3>
-            <p>Established in 1915, a historic institution in Tangail. I am proud to be a student here.</p>
-            <br>
+            <p>Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
             <a href="https://mgskpmhs.edu.bd/" target="_blank">🌐 Visit School Website →</a>
         </div>
     </section>
 
     <footer>
-        © 2026 Sharan Taj. All rights reserved.
+        © 2026 Sharan Taj. Designed with ❤️
     </footer>
 
-    <!-- Music Player with Direct Working Link -->
+    <!-- Slow Emotional Music (Loop) -->
     <audio id="bgMusic" loop>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- আমি এখানে একটি স্লো পিয়ানো ট্র্যাকের লিংক দিয়েছি -->
+        <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
     </audio>
 
     <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶️</button>
 
     <script>
+        // 1. Typing Animation
+        const text = "A passionate developer and scout leader crafting modern web experiences.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("type-text").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // 2. Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 100;
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        reveal(); // Initial check
+
+        // 3. Hover Glow Effect (Mouse Tracking)
+        document.querySelectorAll('.card').forEach(card => {
+            card.onmousemove = e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            }
+        });
+
+        // 4. Music Player Logic
         const audio = document.getElementById('bgMusic');
         const musicBtn = document.getElementById('musicBtn');
 
         function toggleMusic() {
             if (audio.paused) {
-                audio.play().catch(function(error) {
-                    console.log("Playback failed:", error);
-                });
+                audio.play().catch(e => alert("ব্রাউজার গান বাজাতে দিচ্ছে না। গানটির ফাইলটি GitHub-এ song.mp3 নামে আপলোড করে কোডে src এর জায়গায় song.mp3 বসাও।"));
                 musicBtn.innerHTML = '⏸️';
             } else {
                 audio.pause();
                 musicBtn.innerHTML = '▶️';
             }
         }
+
+        // 5. Simple Particle Background
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        for(let i=0; i<60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2,
+                speedX: Math.random() * 1 - 0.5,
+                speedY: Math.random() * 1 - 0.5
+            });
+        }
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.3)';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+        animateParticles();
     </script>
 </body>
 </html>
