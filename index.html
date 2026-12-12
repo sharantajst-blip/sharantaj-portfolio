@@ -1,239 +1,306 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sharan Taj Official 3D Spatial Portfolio - Student and Scout Leader">
-    <title>Sharan Taj - 3D Portfolio</title>
+    <title>Sharan Taj | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Background Glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%; left: -10%;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            width: fit-content;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--text-muted);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-bg);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            nav { padding: 20px; }
+            .hero { padding: 0 20px; }
+            section { padding: 60px 20px; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Language Modal -->
-    <div id="langModal" class="modal-overlay">
-        <div class="modal-box">
-            <h2>Select Language / ভাষা নির্বাচন</h2>
-            <p>Choose your preferred language to enter</p>
-            <div class="lang-grid">
-                <button class="lang-btn" onclick="setLanguage('bn')">🇧🇩 বাংলা</button>
-                <button class="lang-btn" onclick="setLanguage('en')">🇺🇸 English</button>
-                <button class="lang-btn" onclick="setLanguage('ar')">🇸🇦 العربية</button>
-                <button class="lang-btn" onclick="setLanguage('zh')">🇨🇳 中文</button>
-                <button class="lang-btn" onclick="setLanguage('es')">🇪🇸 Español</button>
-                <button class="lang-btn" onclick="setLanguage('hi')">🇮🇳 हिन्दी</button>
-                <button class="lang-btn" onclick="setLanguage('fr')">🇫🇷 Français</button>
-                <button class="lang-btn" onclick="setLanguage('de')">🇩🇪 Deutsch</button>
-                <button class="lang-btn" onclick="setLanguage('ja')">🇯🇵 日本語</button>
-                <button class="lang-btn" onclick="setLanguage('ru')">🇷🇺 Русский</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="top-bar-inner">
-            <div class="brand">Sharan Taj</div>
-            <div class="controls">
-                <button class="control-btn" onclick="openLangModal()">🌐 Language</button>
-                <button class="control-btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ Light</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <div class="hero-badge" id="lblBadge">✨ 3D Spatial Portfolio</div>
-            <h1 id="lblHeroName">শরণ তাজ</h1>
-            <p id="lblHeroDesc">শিক্ষার্থী • স্কাউট লিডার • প্রযুক্তিপ্রেমী</p>
-        </div>
-    </header>
-
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <div class="nav-menu">
-            <button class="nav-btn active" onclick="openTab(event, 'welcome')" id="navWelcome">🏠 Welcome</button>
-            <button class="nav-btn" onclick="openTab(event, 'about')" id="navAbout">👤 About</button>
-            <button class="nav-btn" onclick="openTab(event, 'friends')" id="navFriends">🤝 Friends</button>
-            <button class="nav-btn" onclick="openTab(event, 'school')" id="navSchool">🏫 School</button>
-            <button class="nav-btn" onclick="openTab(event, 'city')" id="navCity">🏙️ City</button>
+    <nav>
+        <div class="logo">Sharan Taj.</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#family">Family</a>
+            <a href="#school">School</a>
+            <a href="#city">City</a>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="content-container">
-        
-        <!-- Welcome Tab -->
-        <div id="welcome" class="tab-content active">
-            <div class="glass-card">
-                <div class="profile-area">
-                    <div class="avatar-ring">
-                        <img src="SHARANTAJWEB.jpg" alt="Sharan Taj">
-                    </div>
-                    <h2 id="wWelcomeTitle">স্বাগতম! ✨</h2>
-                    <div class="pills">
-                        <span class="pill" id="pill1">🎂 ১৫ বছর</span>
-                        <span class="pill" id="pill2">📚 নবম শ্রেণী</span>
-                        <span class="pill" id="pill3">⚜️ পেট্রোল লিডার</span>
-                    </div>
-                </div>
-                <p class="text-content" id="wText1"></p>
-                <p class="text-content" id="wText2" style="margin-top: 20px;"></p>
+    <div class="hero">
+        <div class="hero-badge">✨ Available for Learning</div>
+        <h1>Hi, I'm Sharan Taj.</h1>
+        <p>A passionate student, scout leader, and tech enthusiast from Mirzapur, Tangail. I love exploring new technologies and building creative web projects.</p>
+        <div class="btn-group">
+            <a href="#about" class="btn btn-primary">Explore More</a>
+            <a href="social.html" class="btn btn-secondary">Social Feed</a>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>Who am I?</h3>
+                <p>My full name is Sharan Taj. I am 15 years old and currently studying in Class 9 (Science). I am always curious about how things work in the digital world.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚜️</div>
+                <h3>Scout Leader</h3>
+                <p>I am a proud Patrol Leader in Bangladesh Scouts. Scouting has taught me discipline, leadership, and the importance of serving others.</p>
             </div>
         </div>
+    </section>
 
-        <!-- About Tab -->
-        <div id="about" class="tab-content">
-            <div class="glass-card">
-                <h2 class="section-title" id="aboutHead">আমার পরিচিতি</h2>
-                <p class="text-content" id="aboutText1"></p>
-                <p class="text-content" id="aboutText2" style="margin-top: 20px;"></p>
+    <section id="family">
+        <h2 class="section-title">My Family</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">👨</div>
+                <h3>Father</h3>
+                <p><strong>Sohel Mohsin</strong><br>My constant support and inspiration.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👩</div>
+                <h3>Mother</h3>
+                <p><strong>Fahmida Taj</strong><br>The kindest soul who shapes my life.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👦</div>
+                <h3>Brother</h3>
+                <p><strong>Shayan Taj</strong><br>My younger brother and my best friend.</p>
             </div>
         </div>
+    </section>
 
-        <!-- Friends Tab -->
-        <div id="friends" class="tab-content">
-            <div class="glass-card">
-                <h2 class="section-title" id="friendsHead">আমার বন্ধুরা</h2>
-                <p class="text-content" id="friendsText1"></p>
-                <p class="text-content" id="friendsText2" style="margin-top: 20px;"></p>
-            </div>
+    <section id="school">
+        <h2 class="section-title">My School</h2>
+        <div class="card">
+            <h3>Mirzapur Govt. S.K. Pilot Model High School</h3>
+            <p style="margin-bottom: 15px;">Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
+            <a href="https://mgskpmhs.edu.bd/" target="_blank" class="btn btn-secondary" style="display: inline-block;">🌐 Visit School Website</a>
         </div>
+    </section>
 
-        <!-- School Tab -->
-        <div id="school" class="tab-content">
-            <div class="glass-card">
-                <h2 class="section-title" id="schoolHead">আমার বিদ্যালয়</h2>
-                <p class="text-content" id="schoolText1"></p>
-                <div class="school-link-box">
-                    <p><strong>বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট:</strong></p>
-                    <a href="https://mgskpmhs.edu.bd/" target="_blank" class="btn-primary">🌐 mgskpmhs.edu.bd</a>
-                </div>
-            </div>
+    <section id="city">
+        <h2 class="section-title">My City</h2>
+        <div class="card">
+            <h3>Mirzapur, Tangail</h3>
+            <p>A beautiful and historic town. Home to the famous Kumudini Hospital and the flowing Bangshi River.</p>
         </div>
+    </section>
 
-        <!-- City Tab -->
-        <div id="city" class="tab-content">
-            <div class="glass-card">
-                <h2 class="section-title" id="cityHead">আমার শহর</h2>
-                <p class="text-content" id="cityText1"></p>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
     <footer>
-        <p id="footerText">© 2026 Sharan Taj | All Rights Reserved.</p>
+        © 2026 Sharan Taj. All rights reserved.
     </footer>
 
-    <script>
-        const dict = {
-            bn: {
-                badge: "✨ থ্রি-ডি স্পেসিয়াল পোর্টফোলিও", name: "শরণ তাজ", desc: "শিক্ষার্থী • স্কাউট লিডার • প্রযুক্তিপ্রেমী",
-                nav: ["🏠 ওয়েলকাম", "👤 পরিচিতি", "🤝 বন্ধুরা", "🏫 বিদ্যালয়", "🏙️ শহর"],
-                welcomeTitle: "স্বাগতম! ✨", p1: "🎂 ১৫ বছর", p2: "📚 নবম শ্রেণী", p3: "⚜️ পেট্রোল লিডার",
-                wt1: "আসসালামু আলাইকুম! আমার ওয়েবসাইটে আপনাকে স্বাগতম। আমি শরণ তাজ, একজন প্রযুক্তিপ্রেমী শিক্ষার্থী।",
-                wt2: "এই ওয়েবসাইটে আমার স্কুল, বন্ধু এবং শহর মির্জাপুরের গল্প তুলে ধরেছি।",
-                aboutHead: "আমার পরিচিতি", aboutText1: "আমার বাবার নাম সোহেল মহসিন, মায়ের নাম ফাহমিদা তাজ। আমি মির্জাপুর সরকারি এস কে পাইলট মডেল উচ্চ বিদ্যালয়ে নবম শ্রেণীতে পড়ি।",
-                aboutText2: "ভবিষ্যতে সফটওয়্যার ইঞ্জিনিয়ার হয়ে দেশের সেবা করতে চাই।",
-                friendsHead: "আমার বন্ধুরা", friendsText1: "তাসিন, মহিদুর, মিজান, আরাফাতসহ সবাই মিলে স্কুলে দারুণ সময় কাটাই।",
-                friendsText2: "একসাথে খেলা, টিফিন ভাগ করা আর পড়াশোনা—সবই আমাদের বন্ধুত্বের অংশ।",
-                schoolHead: "আমার বিদ্যালয়", schoolText1: "মির্জাপুর সরকারি এস কে পাইলট মডেল উচ্চ বিদ্যালয় ১৯১৫ সালে প্রতিষ্ঠিত। এটি টাঙ্গাইলের একটি ঐতিহ্যবাহী স্কুল।",
-                cityHead: "আমার শহর", cityText1: "মির্জাপুর টাঙ্গাইল জেলার একটি সুন্দর শহর। এখানে বিখ্যাত কুমুদিনী হাসপাতাল এবং বংশী নদী রয়েছে।",
-                footerText: "© ২০২৬ শরণ তাজ"
-            },
-            en: {
-                badge: "✨ 3D Spatial Portfolio", name: "Sharan Taj", desc: "Student • Scout Leader • Tech Enthusiast",
-                nav: ["🏠 Welcome", "👤 About", "🤝 Friends", "🏫 School", "🏙️ City"],
-                welcomeTitle: "Welcome! ✨", p1: "🎂 15 Years", p2: "📚 Class 9", p3: "⚜️ Patrol Leader",
-                wt1: "Hello! Welcome to my website. I am Sharan Taj, a tech enthusiast.",
-                wt2: "This website tells the story of my school, friends, and my city Mirzapur.",
-                aboutHead: "About Me", aboutText1: "My father is Sohel Mohsin, mother is Fahmida Taj. I study in Class 9 at Mirzapur Govt. S.K. Pilot Model High School.",
-                aboutText2: "I want to become a Software Engineer in the future.",
-                friendsHead: "My Friends", friendsText1: "Tasin, Mohidur, Mizan, Arafat and I have great times at school.",
-                friendsText2: "Playing together, sharing tiffin, and studying—all are parts of our friendship.",
-                schoolHead: "My School", schoolText1: "Mirzapur Govt. S.K. Pilot Model High School was established in 1915. It is a historic school in Tangail.",
-                cityHead: "My City", cityText1: "Mirzapur is a beautiful town in Tangail district, famous for Kumudini Hospital and the Bangshi River.",
-                footerText: "© 2026 Sharan Taj"
-            },
-            ar: { badge: "✨ معرض ثلاثي الأبعاد", name: "شاران تاج", desc: "طالب • قائد كشافة", nav: ["ترحيب", "من أنا", "الأصدقاء", "المدرسة", "المدينة"], welcomeTitle: "أهلاً وسهلاً! ✨", p1: "🎂 15 سنة", p2: "📚 الصف التاسع", p3: "⚜️ قائد دورية", wt1: "مرحباً بكم في موقعي.", wt2: "هذا الموقع يروي قصة مدرستي ومدينتي.", aboutHead: "نبذة عني", aboutText1: "والدي سوهيل محسن ووالدتي فحميدة تاج.", aboutText2: "أريد أن أصبح مهندس برمجيات.", friendsHead: "أصدقائي", friendsText1: "أصدقائي جزء مهم من حياتي.", friendsText2: "نلعب وندرس معاً.", schoolHead: "مدرستي", schoolText1: "تأسست مدرستي عام 1915.", cityHead: "مدينتي", cityText1: "ميرزابور مدينة جميلة في تانغيل.", footerText: "© 2026 شاران تاج" },
-            zh: { badge: "✨ 3D 空间作品集", name: "沙兰·塔吉", desc: "学生 • 童军领袖", nav: ["欢迎", "关于", "朋友", "学校", "城市"], welcomeTitle: "欢迎！✨", p1: "🎂 15岁", p2: "📚 九年级", p3: "⚜️ 小队长", wt1: "你好！欢迎来到我的网站。", wt2: "这个网站讲述了我的学校和城市的故事。", aboutHead: "关于我", aboutText1: "我父亲是 Sohel Mohsin，母亲是 Fahmida Taj。", aboutText2: "我想成为一名软件工程师。", friendsHead: "我的朋友", friendsText1: "我的朋友是我生活的重要组成部分。", friendsText2: "我们一起玩耍和学习。", schoolHead: "我的学校", schoolText1: "我的学校成立于 1915 年。", cityHead: "我的城市", cityText1: "米尔扎普尔是坦盖尔的一个美丽城市。", footerText: "© 2026 沙兰·塔吉" },
-            es: { badge: "✨ Portafolio 3D", name: "Sharan Taj", desc: "Estudiante • Líder Scout", nav: ["Bienvenido", "Acerca", "Amigos", "Escuela", "Ciudad"], welcomeTitle: "¡Bienvenido! ✨", p1: "🎂 15 Años", p2: "📚 Clase 9", p3: "⚜️ Líder", wt1: "¡Hola! Bienvenido a mi sitio web.", wt2: "Este sitio cuenta la historia de mi escuela y ciudad.", aboutHead: "Sobre Mí", aboutText1: "Mi padre es Sohel Mohsin, mi madre Fahmida Taj.", aboutText2: "Quiero ser Ingeniero de Software.", friendsHead: "Amigos", friendsText1: "Mis amigos son importantes para mí.", friendsText2: "Jugamos y estudiamos juntos.", schoolHead: "Mi Escuela", schoolText1: "Fundada en 1915.", cityHead: "Mi Ciudad", cityText1: "Mirzapur es una ciudad hermosa.", footerText: "© 2026 Sharan Taj" },
-            hi: { badge: "✨ 3D पोर्टफोलियो", name: "शरण ताज", desc: "छात्र • स्काउट लीडर", nav: ["स्वागत", "परिचय", "दोस्त", "स्कूल", "शहर"], welcomeTitle: "स्वागत है! ✨", p1: "🎂 15 वर्ष", p2: "📚 कक्षा 9", p3: "⚜️ लीडर", wt1: "नमस्ते! मेरी वेबसाइट पर आपका स्वागत है।", wt2: "यह वेबसाइट मेरे स्कूल और शहर की कहानी है।", aboutHead: "मेरे बारे में", aboutText1: "मेरे पिता सोहेल महसीन, मां फहमीदा ताज हैं।", aboutText2: "मैं सॉफ्टवेयर इंजीनियर बनना चाहता हूं।", friendsHead: "मेरे दोस्त", friendsText1: "मेरे दोस्त मेरे जीवन का अहम हिस्सा हैं।", friendsText2: "हम साथ में खेलते और पढ़ते हैं।", schoolHead: "मेरा स्कूल", schoolText1: "मेरा स्कूल 1915 में स्थापित हुआ था।", cityHead: "मेरा शहर", cityText1: "मिर्जापुर टांगाइल का एक खूबसूरत शहर है।", footerText: "© 2026 शरण ताज" },
-            fr: { badge: "✨ Portfolio 3D", name: "Sharan Taj", desc: "Étudiant • Chef Scout", nav: ["Accueil", "À propos", "Amis", "École", "Ville"], welcomeTitle: "Bienvenue! ✨", p1: "🎂 15 Ans", p2: "📚 Classe 9", p3: "⚜️ Chef", wt1: "Bonjour! Bienvenue sur mon site.", wt2: "Ce site raconte l'histoire de mon école et de ma ville.", aboutHead: "À Propos", aboutText1: "Mon père est Sohel Mohsin, ma mère Fahmida Taj.", aboutText2: "Je veux devenir Ingénieur Logiciel.", friendsHead: "Amis", friendsText1: "Mes amis sont importants.", friendsText2: "Nous jouons et étudions ensemble.", schoolHead: "Mon École", schoolText1: "Fondée en 1915.", cityHead: "Ma Ville", cityText1: "Mirzapur est une belle ville.", footerText: "© 2026 Sharan Taj" },
-            de: { badge: "✨ 3D-Portfolio", name: "Sharan Taj", desc: "Student • Pfadfinder", nav: ["Willkommen", "Über Mich", "Freunde", "Schule", "Stadt"], welcomeTitle: "Willkommen! ✨", p1: "🎂 15 Jahre", p2: "📚 Klasse 9", p3: "⚜️ Leiter", wt1: "Hallo! Willkommen auf meiner Website.", wt2: "Diese Website erzählt die Geschichte meiner Schule und Stadt.", aboutHead: "Über Mich", aboutText1: "Mein Vater ist Sohel Mohsin, meine Mutter Fahmida Taj.", aboutText2: "Ich möchte Softwareentwickler werden.", friendsHead: "Freunde", friendsText1: "Meine Freunde sind wichtig für mich.", friendsText2: "Wir spielen und lernen zusammen.", schoolHead: "Meine Schule", schoolText1: "Gegründet 1915.", cityHead: "Meine Stadt", cityText1: "Mirzapur ist eine schöne Stadt.", footerText: "© 2026 Sharan Taj" },
-            ja: { badge: "✨ 3Dポートフォリオ", name: "シャラン・タージ", desc: "学生 • スカウト", nav: ["ようこそ", "私について", "友達", "学校", "都市"], welcomeTitle: "ようこそ！✨", p1: "🎂 15歳", p2: "📚 9年生", p3: "⚜️ リーダー", wt1: "こんにちは！私のウェブサイトへようこそ。", wt2: "このウェブサイトは私の学校と街の物語です。", aboutHead: "私について", aboutText1: "父はソヘル・モーシン、母はファミダ・タージです。", aboutText2: "将来はソフトウェアエンジニアになりたいです。", friendsHead: "友達", friendsText1: "友達は私の人生の重要な一部です。", friendsText2: "一緒に遊んだり勉強したりします。", schoolHead: "私の学校", schoolText1: "1915年に設立されました。", cityHead: "私の都市", cityText1: "ミルザプールは美しい都市です。", footerText: "© 2026 シャラン・タージ" },
-            ru: { badge: "✨ 3D Портфолио", name: "Шаран Тадж", desc: "Студент • Скаут", nav: ["Добро пожаловать", "Обо мне", "Друзья", "Школа", "Город"], welcomeTitle: "Добро пожаловать! ✨", p1: "🎂 15 лет", p2: "📚 9 класс", p3: "⚜️ Лидер", wt1: "Привет! Добро пожаловать на мой сайт.", wt2: "Этот сайт рассказывает о моей школе и городе.", aboutHead: "Обо мне", aboutText1: "Мой отец Сохель Мохсин, мать Фахмида Тадж.", aboutText2: "Я хочу стать инженером-программистом.", friendsHead: "Друзья", friendsText1: "Мои друзья важны для меня.", friendsText2: "Мы играем и учимся вместе.", schoolHead: "Моя школа", schoolText1: "Основана в 1915 году.", cityHead: "Мой город", cityText1: "Мирзапур — красивый город.", footerText: "© 2026 Шаран Тадж" }
-        };
-
-        function setLanguage(lang) {
-            const d = dict[lang] || dict['bn'];
-            document.getElementById('lblBadge').innerText = d.badge;
-            document.getElementById('lblHeroName').innerText = d.name;
-            document.getElementById('lblHeroDesc').innerText = d.desc;
-
-            const navBtns = document.querySelectorAll('.nav-btn');
-            d.nav.forEach((text, i) => { if(navBtns[i]) navBtns[i].innerText = text; });
-
-            document.getElementById('wWelcomeTitle').innerText = d.welcomeTitle;
-            document.getElementById('pill1').innerText = d.p1;
-            document.getElementById('pill2').innerText = d.p2;
-            document.getElementById('pill3').innerText = d.p3;
-            document.getElementById('wText1').innerText = d.wt1;
-            document.getElementById('wText2').innerText = d.wt2;
-            document.getElementById('aboutHead').innerText = d.aboutHead;
-            document.getElementById('aboutText1').innerText = d.aboutText1;
-            document.getElementById('aboutText2').innerText = d.aboutText2;
-            document.getElementById('friendsHead').innerText = d.friendsHead;
-            document.getElementById('friendsText1').innerText = d.friendsText1;
-            document.getElementById('friendsText2').innerText = d.friendsText2;
-            document.getElementById('schoolHead').innerText = d.schoolHead;
-            document.getElementById('schoolText1').innerText = d.schoolText1;
-            document.getElementById('cityHead').innerText = d.cityHead;
-            document.getElementById('cityText1').innerText = d.cityText1;
-            document.getElementById('footerText').innerText = d.footerText;
-
-            document.getElementById('langModal').style.display = 'none';
-            localStorage.setItem('portfolio_lang', lang);
-        }
-
-        function openLangModal() { document.getElementById('langModal').style.display = 'flex'; }
-
-        function toggleTheme() {
-            const body = document.body;
-            const btn = document.getElementById('themeToggleBtn');
-            if (body.classList.contains('light-mode')) {
-                body.classList.remove('light-mode');
-                btn.innerText = '☀️ Light';
-                localStorage.setItem('portfolio_theme', 'dark');
-            } else {
-                body.classList.add('light-mode');
-                btn.innerText = '🌙 Dark';
-                localStorage.setItem('portfolio_theme', 'light');
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('portfolio_lang');
-            if (savedLang) setLanguage(savedLang);
-            const savedTheme = localStorage.getItem('portfolio_theme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
-                document.getElementById('themeToggleBtn').innerText = '🌙 Dark';
-            }
-        });
-
-        function openTab(evt, tabName) {
-            document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-            document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
 </body>
 </html>
