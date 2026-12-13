@@ -21,7 +21,9 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
         html { scroll-behavior: smooth; }
-        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; font-size: 18px; }
+        
+        /* 🔴 বডি এবং গ্লোবাল ফন্ট সাইজ অনেক বড় করা হয়েছে */
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; font-size: 22px; }
 
         /* Particle Background */
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
@@ -30,118 +32,139 @@
         nav {
             position: fixed; top: 0; width: 100%; padding: 25px 8%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border); z-index: 1000;
         }
-        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
+        .logo { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; }
         .logo span { color: var(--primary); }
-        .nav-links { display: flex; gap: 30px; align-items: center; }
-        .nav-links a { color: var(--muted); text-decoration: none; font-size: 1rem; font-weight: 600; transition: 0.3s; }
-        .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--primary); }
+        .nav-links { display: flex; gap: 35px; align-items: center; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 1.2rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text); text-shadow: 0 0 15px var(--primary); }
         
         /* Language Selector */
         .lang-select {
-            background: transparent; color: var(--text); border: 1px solid var(--border);
-            padding: 8px 12px; border-radius: 8px; font-family: 'Inter'; font-size: 1rem;
-            cursor: pointer; outline: none; transition: 0.3s;
+            background: transparent; color: var(--text); border: 2px solid var(--border);
+            padding: 10px 15px; border-radius: 10px; font-family: 'Inter'; font-size: 1.1rem;
+            cursor: pointer; outline: none; transition: 0.3s; font-weight: 600;
         }
         .lang-select:hover { border-color: var(--primary); }
         .lang-select option { background: var(--bg); color: var(--text); }
 
         /* Hero Section */
-        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; gap: 50px; }
-        .hero-content { flex: 1; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 150px 8% 50px 8%; gap: 60px; }
+        .hero-content { flex: 1.2; }
         
-        .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.3rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
-        .hero-subtitle::before { content: ''; width: 50px; height: 3px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.6rem; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+        .hero-subtitle::before { content: ''; width: 60px; height: 4px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
         
-        .hero h1 { font-size: 5.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 25px; }
-        .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        /* 🔴 হিরো টাইটেল অনেক বড় */
+        .hero h1 { font-size: 7rem; font-weight: 900; line-height: 1.1; letter-spacing: -3px; margin-bottom: 30px; }
+        .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
-        .typing-text { color: var(--muted); font-size: 1.4rem; max-width: 650px; margin-bottom: 50px; height: 80px; font-weight: 400;}
-        .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
+        /* 🔴 টাইপিং টেক্সট বড় */
+        .typing-text { color: var(--muted); font-size: 1.8rem; max-width: 750px; margin-bottom: 50px; height: 100px; font-weight: 400; line-height: 1.5;}
+        .cursor { display: inline-block; width: 4px; background-color: var(--primary); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
-        .btn { padding: 16px 36px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.1rem; }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 25px var(--primary-glow); }
-        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px var(--primary-glow); }
-        .btn-secondary { background: transparent; color: var(--text); border: 2px solid var(--border); }
+        .btn-group { display: flex; gap: 25px; flex-wrap: wrap; }
+        .btn { padding: 20px 45px; border-radius: 15px; font-weight: 800; text-decoration: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.3rem; letter-spacing: 1px; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 30px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 50px var(--primary-glow); }
+        .btn-secondary { background: transparent; color: var(--text); border: 3px solid var(--border); }
         .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-5px); }
 
-        /* 3D Character */
+        /* 3D Character (Using User's Image) */
         .hero-character { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
-        .character-img {
-            width: 100%; max-width: 500px; height: auto;
+        
+        .character-frame {
+            position: relative; width: 100%; max-width: 450px; aspect-ratio: 1/1;
+            border-radius: 50%; padding: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.4));
-            z-index: 2; position: relative;
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.4);
+            z-index: 2;
         }
+        
+        .character-img {
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: 50%; background: var(--bg);
+            border: 5px solid var(--bg); /* Inner border */
+        }
+        
         .character-glow {
-            position: absolute; width: 400px; height: 400px;
-            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-            opacity: 0.3; z-index: 1; border-radius: 50%;
+            position: absolute; width: 120%; height: 120%;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 60%);
+            opacity: 0.4; z-index: 1; border-radius: 50%;
             animation: pulse 4s ease-in-out infinite alternate;
         }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
-        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.2; } 100% { transform: scale(1.2); opacity: 0.4; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.2; } 100% { transform: scale(1.1); opacity: 0.5; } }
 
         /* Sections */
         section { padding: 150px 8%; }
-        .section-title { font-size: 3rem; font-weight: 800; margin-bottom: 60px; letter-spacing: -1px; }
-        .section-title span { color: var(--primary); }
+        
+        /* 🔴 সেকশন টাইটেল অনেক বড় */
+        .section-title { font-size: 4.5rem; font-weight: 900; margin-bottom: 70px; letter-spacing: -2px; }
+        .section-title span { color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); }
 
-        .reveal { opacity: 0; transform: translateY(60px) scale(0.95); transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal { opacity: 0; transform: translateY(80px) scale(0.95); transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
         
         /* 3D Tilt Cards */
         .card {
             background: var(--card-bg); border: 1px solid var(--border);
-            padding: 50px; border-radius: 24px; position: relative;
-            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(10px);
+            padding: 60px; border-radius: 30px; position: relative;
+            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(15px);
             transform-style: preserve-3d;
         }
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.08), transparent 40%);
-            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 24px;
+            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 30px;
         }
         .card:hover::before { opacity: 1; }
-        .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+        .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 40px 80px rgba(0,0,0,0.7); }
         
-        .card-icon { font-size: 3rem; margin-bottom: 25px; transform: translateZ(30px); }
-        .card h3 { font-size: 1.8rem; margin-bottom: 15px; font-weight: 700; transform: translateZ(20px); }
-        .card p { color: var(--muted); font-size: 1.2rem; transform: translateZ(10px); line-height: 1.8; }
-        .card a { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-block; margin-top: 25px; transition: 0.3s; font-size: 1.1rem;}
-        .card a:hover { text-shadow: 0 0 15px var(--primary); transform: translateX(10px); }
+        .card-icon { font-size: 4rem; margin-bottom: 30px; transform: translateZ(40px); }
+        .card h3 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 800; transform: translateZ(30px); letter-spacing: -1px; }
+        /* 🔴 কার্ডের ভেতরের লেখা বড় */
+        .card p { color: var(--muted); font-size: 1.5rem; transform: translateZ(20px); line-height: 1.8; }
+        .card a { color: var(--primary); text-decoration: none; font-weight: 800; display: inline-block; margin-top: 30px; transition: 0.3s; font-size: 1.4rem;}
+        .card a:hover { text-shadow: 0 0 20px var(--primary); transform: translateX(10px); }
 
-        .skills-container { display: flex; flex-wrap: wrap; gap: 20px; }
+        /* Skills */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 25px; }
         .skill-pill {
-            background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
-            padding: 12px 30px; border-radius: 50px; font-weight: 700; color: #a5b4fc;
-            transition: 0.3s; font-size: 1.1rem;
+            background: rgba(99, 102, 241, 0.1); border: 2px solid rgba(99, 102, 241, 0.4);
+            padding: 15px 40px; border-radius: 50px; font-weight: 800; color: #a5b4fc;
+            transition: 0.3s; font-size: 1.5rem; letter-spacing: 1px;
         }
-        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 25px var(--primary-glow); }
+        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 30px var(--primary-glow); }
 
-        footer { text-align: center; padding: 50px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1.1rem; font-weight: 500;}
+        footer { text-align: center; padding: 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1.3rem; font-weight: 600;}
 
-        @media (max-width: 1024px) {
-            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; gap: 30px; }
             .hero-subtitle { justify-content: center; }
-            .hero h1 { font-size: 4rem; }
-            .typing-text { margin: 0 auto 40px auto; }
+            .hero h1 { font-size: 5rem; }
+            .typing-text { margin: 0 auto 40px auto; font-size: 1.5rem; height: 80px; }
             .btn-group { justify-content: center; }
-            .hero-character { margin-top: 50px; }
+            .character-frame { max-width: 350px; }
+            .grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
+            .hero h1 { font-size: 3.5rem; }
             .nav-links { display: none; }
             .hero, section { padding-left: 5%; padding-right: 5%; }
-            .card { padding: 35px 25px; }
-            .section-title { font-size: 2.2rem; }
-            .hero-character img { max-width: 350px; }
+            .section-title { font-size: 3rem; }
+            .card { padding: 40px 30px; }
+            .card p { font-size: 1.2rem; }
+            .card h3 { font-size: 2rem; }
+            .character-frame { max-width: 280px; }
+            .btn { padding: 15px 30px; font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -188,8 +211,10 @@
         </div>
         <div class="hero-character reveal active" style="transition-delay: 200ms;">
             <div class="character-glow"></div>
-            <!-- 3D Character Avatar (You can replace this link with your own image) -->
-            <img src="https://cdni.iconscout.com/illustration/premium/thumb/boy-working-on-laptop-4470787-3722604.png" alt="Character" class="character-img">
+            <div class="character-frame">
+                <!-- 🔴 তোমার আপলোড করা ছবি এখানে বসানো হয়েছে -->
+                <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="character-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+            </div>
         </div>
     </div>
 
@@ -241,7 +266,7 @@
 
     <section id="school">
         <h2 class="section-title reveal" data-i18n="school_title">My <span>Education</span></h2>
-        <div class="card reveal tilt" style="max-width: 800px;">
+        <div class="card reveal tilt" style="max-width: 900px;">
             <h3 data-i18n="school_name">Mirzapur Govt. S.K. Pilot Model High School</h3>
             <p data-i18n="school_desc">Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
             <a href="https://mgskpmhs.edu.bd/" target="_blank" data-i18n="school_btn">🌐 Visit School Website →</a>
@@ -310,15 +335,11 @@
             zh: { nav_about: "关于", nav_skills: "技能", nav_family: "家庭", nav_school: "学校", nav_feed: "社交", hero_subtitle: "开发者与学生", hero_desc: "构建现代网络体验。", btn_explore: "探索", btn_feed: "访问社交", about_title: "关于<span>我</span>", about_h3_1: "我是谁？", about_p_1: "我15岁，来自米尔扎普尔。九年级。", about_h3_2: "童军领袖", about_p_2: "孟加拉国童军巡逻队长。", skills_title: "我的<span>技能</span>", family_title: "我的<span>家庭</span>", family_father: "父亲", family_father_desc: "我的支持。", family_mother: "母亲", family_mother_desc: "最善良的人。", family_brother: "兄弟", family_brother_desc: "我最好的朋友。", school_title: "我的<span>教育</span>", school_name: "米尔扎普尔高中", school_desc: "成立于1915年。", school_btn: "🌐 访问学校网站 →", footer_text: "© 2026 沙兰·塔吉。" }
         };
 
-        let currentLang = 'en';
-
         function changeLanguage(lang) {
-            currentLang = lang;
             const dict = translations[lang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key]) {
-                    // Handle HTML inside span
                     if (dict[key].includes('<span>')) {
                         el.innerHTML = dict[key];
                     } else {
@@ -326,16 +347,13 @@
                     }
                 }
             });
-            // Restart typing animation for the new language
             i = 0;
             document.getElementById("type-text").innerHTML = "";
             typingText = dict.hero_desc;
             typeWriter();
         }
 
-        // ==========================================
-        // 2. Typing Animation
-        // ==========================================
+        // Typing Animation
         let typingText = translations['en'].hero_desc;
         let i = 0;
         function typeWriter() {
@@ -347,9 +365,7 @@
         }
         setTimeout(typeWriter, 1000);
 
-        // ==========================================
-        // 3. Scroll Reveal Animation
-        // ==========================================
+        // Scroll Reveal
         window.addEventListener('scroll', reveal);
         function reveal() {
             var reveals = document.querySelectorAll('.reveal');
@@ -364,76 +380,55 @@
         }
         reveal(); 
 
-        // ==========================================
-        // 4. 3D Tilt Effect & Hover Glow
-        // ==========================================
+        // 3D Tilt Effect
         const cards = document.querySelectorAll('.card');
         cards.forEach(card => {
             card.onmousemove = e => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                
-                // Glow Position
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
-
-                // 3D Tilt Math
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -10;
-                const rotateY = ((x - centerX) / centerX) * 10;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
             };
-
             card.onmouseleave = () => {
                 card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
             };
         });
 
-        // ==========================================
-        // 5. Auto Music Play on First Click
-        // ==========================================
+        // Auto Music
         const audio = document.getElementById('bgMusic');
         let hasPlayed = false;
-
         function playMusicOnFirstClick() {
             if (!hasPlayed) {
-                audio.play().then(() => { hasPlayed = true; }).catch(e => console.log("Playback blocked:", e));
+                audio.play().then(() => { hasPlayed = true; }).catch(e => console.log(e));
             }
         }
         document.addEventListener('click', playMusicOnFirstClick);
         document.addEventListener('touchstart', playMusicOnFirstClick);
 
-        // ==========================================
-        // 6. Particle Background
-        // ==========================================
+        // Particles
         const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         let particles = [];
-        for(let k=0; k<60; k++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: Math.random() * 2,
-                speedX: Math.random() * 1 - 0.5,
-                speedY: Math.random() * 1 - 0.5
-            });
+        for(let k=0; k<80; k++) {
+            particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 2.5, speedX: Math.random() * 1 - 0.5, speedY: Math.random() * 1 - 0.5 });
         }
         function animateParticles() {
             requestAnimationFrame(animateParticles);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
-                p.x += p.speedX;
-                p.y += p.speedY;
+                p.x += p.speedX; p.y += p.speedY;
                 if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
                 if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
                 ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
             });
         }
         animateParticles();
