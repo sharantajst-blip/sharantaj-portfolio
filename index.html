@@ -6,98 +6,142 @@
     <title>Sharan Taj | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #050505;
             --text: #ffffff;
-            --muted: #888888;
+            --muted: #a1a1aa;
             --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.5);
+            --primary-glow: rgba(99, 102, 241, 0.6);
+            --secondary: #ec4899;
             --card-bg: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
         html { scroll-behavior: smooth; }
-        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; font-size: 18px; }
 
+        /* Particle Background */
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
+        /* Navbar */
         nav {
-            position: fixed; top: 0; width: 100%; padding: 20px 8%;
+            position: fixed; top: 0; width: 100%; padding: 25px 8%;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(5, 5, 5, 0.7); backdrop-filter: blur(15px);
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border); z-index: 1000;
         }
-        .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
+        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
         .logo span { color: var(--primary); }
-        .nav-links { display: flex; gap: 25px; }
-        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 1rem; font-weight: 600; transition: 0.3s; }
         .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--primary); }
-
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; position: relative; }
-        .hero-subtitle { color: var(--primary); font-weight: 600; font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .hero-subtitle::before { content: ''; width: 40px; height: 2px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
         
-        .hero h1 { font-size: 5rem; font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 20px; }
+        /* Language Selector */
+        .lang-select {
+            background: transparent; color: var(--text); border: 1px solid var(--border);
+            padding: 8px 12px; border-radius: 8px; font-family: 'Inter'; font-size: 1rem;
+            cursor: pointer; outline: none; transition: 0.3s;
+        }
+        .lang-select:hover { border-color: var(--primary); }
+        .lang-select option { background: var(--bg); color: var(--text); }
+
+        /* Hero Section */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; gap: 50px; }
+        .hero-content { flex: 1; }
+        
+        .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.3rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+        .hero-subtitle::before { content: ''; width: 50px; height: 3px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        
+        .hero h1 { font-size: 5.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 25px; }
         .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
-        .typing-text { color: var(--muted); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; height: 60px; }
+        .typing-text { color: var(--muted); font-size: 1.4rem; max-width: 650px; margin-bottom: 50px; height: 80px; font-weight: 400;}
         .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
-        .btn { padding: 14px 30px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; font-size: 1rem; }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
-        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 30px var(--primary-glow); }
-        .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-        .btn-secondary:hover { background: var(--card-bg); transform: translateY(-5px); }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn { padding: 16px 36px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.1rem; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 25px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px var(--primary-glow); }
+        .btn-secondary { background: transparent; color: var(--text); border: 2px solid var(--border); }
+        .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-5px); }
 
-        section { padding: 120px 8%; }
-        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
+        /* 3D Character */
+        .hero-character { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
+        .character-img {
+            width: 100%; max-width: 500px; height: auto;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.4));
+            z-index: 2; position: relative;
+        }
+        .character-glow {
+            position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.3; z-index: 1; border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.2; } 100% { transform: scale(1.2); opacity: 0.4; } }
+
+        /* Sections */
+        section { padding: 150px 8%; }
+        .section-title { font-size: 3rem; font-weight: 800; margin-bottom: 60px; letter-spacing: -1px; }
         .section-title span { color: var(--primary); }
 
-        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal { opacity: 0; transform: translateY(60px) scale(0.95); transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
         
+        /* 3D Tilt Cards */
         .card {
             background: var(--card-bg); border: 1px solid var(--border);
-            padding: 40px; border-radius: 20px;
-            position: relative; overflow: hidden;
-            transition: 0.4s; backdrop-filter: blur(10px);
+            padding: 50px; border-radius: 24px; position: relative;
+            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
         }
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
-            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.08), transparent 40%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 24px;
         }
         .card:hover::before { opacity: 1; }
-        .card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
         
-        .card-icon { font-size: 2.5rem; margin-bottom: 20px; }
-        .card h3 { font-size: 1.5rem; margin-bottom: 10px; font-weight: 700; }
-        .card p { color: var(--muted); font-size: 1rem; }
-        .card a { color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; transition: 0.3s; }
-        .card a:hover { text-shadow: 0 0 10px var(--primary); }
+        .card-icon { font-size: 3rem; margin-bottom: 25px; transform: translateZ(30px); }
+        .card h3 { font-size: 1.8rem; margin-bottom: 15px; font-weight: 700; transform: translateZ(20px); }
+        .card p { color: var(--muted); font-size: 1.2rem; transform: translateZ(10px); line-height: 1.8; }
+        .card a { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-block; margin-top: 25px; transition: 0.3s; font-size: 1.1rem;}
+        .card a:hover { text-shadow: 0 0 15px var(--primary); transform: translateX(10px); }
 
-        .skills-container { display: flex; flex-wrap: wrap; gap: 15px; }
+        .skills-container { display: flex; flex-wrap: wrap; gap: 20px; }
         .skill-pill {
             background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
-            padding: 10px 25px; border-radius: 50px; font-weight: 600; color: #a5b4fc;
-            transition: 0.3s;
+            padding: 12px 30px; border-radius: 50px; font-weight: 700; color: #a5b4fc;
+            transition: 0.3s; font-size: 1.1rem;
         }
-        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 20px var(--primary-glow); }
+        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 25px var(--primary-glow); }
 
-        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+        footer { text-align: center; padding: 50px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1.1rem; font-weight: 500;}
 
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 150px; }
+            .hero-subtitle { justify-content: center; }
+            .hero h1 { font-size: 4rem; }
+            .typing-text { margin: 0 auto 40px auto; }
+            .btn-group { justify-content: center; }
+            .hero-character { margin-top: 50px; }
+        }
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
             .nav-links { display: none; }
             .hero, section { padding-left: 5%; padding-right: 5%; }
-            .card { padding: 30px 20px; }
+            .card { padding: 35px 25px; }
+            .section-title { font-size: 2.2rem; }
+            .hero-character img { max-width: 350px; }
         }
     </style>
 </head>
@@ -108,44 +152,65 @@
     <nav>
         <div class="logo">Sharan<span>.</span></div>
         <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#family">Family</a>
-            <a href="#school">School</a>
-            <a href="social.html" style="color: var(--primary);">Social Feed</a>
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#skills" data-i18n="nav_skills">Skills</a>
+            <a href="#family" data-i18n="nav_family">Family</a>
+            <a href="#school" data-i18n="nav_school">School</a>
+            <a href="social.html" style="color: var(--primary);" data-i18n="nav_feed">Social Feed</a>
+            
+            <!-- Language Dropdown -->
+            <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="en">🇺🇸 English</option>
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ja">🇯🇵 日本語</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
         </div>
     </nav>
 
     <div class="hero">
-        <div class="hero-subtitle">Software Developer & Student</div>
-        <h1>Hi, I'm <span>Sharan Taj.</span></h1>
-        <div class="typing-text">
-            <span id="type-text"></span><span class="cursor"></span>
+        <div class="hero-content reveal active">
+            <div class="hero-subtitle" data-i18n="hero_subtitle">Software Developer & Student</div>
+            <h1>Hi, I'm <span>Sharan Taj.</span></h1>
+            <div class="typing-text">
+                <span id="type-text"></span><span class="cursor"></span>
+            </div>
+            <div class="btn-group">
+                <a href="#about" class="btn btn-primary" data-i18n="btn_explore">Explore My World</a>
+                <a href="social.html" class="btn btn-secondary" data-i18n="btn_feed">Visit Feed</a>
+            </div>
         </div>
-        <div class="btn-group">
-            <a href="#about" class="btn btn-primary">Explore My World</a>
-            <a href="social.html" class="btn btn-secondary">Visit Feed</a>
+        <div class="hero-character reveal active" style="transition-delay: 200ms;">
+            <div class="character-glow"></div>
+            <!-- 3D Character Avatar (You can replace this link with your own image) -->
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/boy-working-on-laptop-4470787-3722604.png" alt="Character" class="character-img">
         </div>
     </div>
 
     <section id="about">
-        <h2 class="section-title reveal">About <span>Me</span></h2>
+        <h2 class="section-title reveal" data-i18n="about_title">About <span>Me</span></h2>
         <div class="grid">
-            <div class="card reveal">
+            <div class="card reveal tilt">
                 <div class="card-icon">👤</div>
-                <h3>Who am I?</h3>
-                <p>I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.</p>
+                <h3 data-i18n="about_h3_1">Who am I?</h3>
+                <p data-i18n="about_p_1">I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.</p>
             </div>
-            <div class="card reveal" style="transition-delay: 100ms;">
+            <div class="card reveal tilt" style="transition-delay: 100ms;">
                 <div class="card-icon">⚜️</div>
-                <h3>Scout Leader</h3>
-                <p>As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.</p>
+                <h3 data-i18n="about_h3_2">Scout Leader</h3>
+                <p data-i18n="about_p_2">As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.</p>
             </div>
         </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title reveal">My <span>Skills</span></h2>
+        <h2 class="section-title reveal" data-i18n="skills_title">My <span>Skills</span></h2>
         <div class="skills-container reveal">
             <div class="skill-pill">HTML5</div>
             <div class="skill-pill">CSS3</div>
@@ -157,105 +222,198 @@
     </section>
 
     <section id="family">
-        <h2 class="section-title reveal">My <span>Family</span></h2>
+        <h2 class="section-title reveal" data-i18n="family_title">My <span>Family</span></h2>
         <div class="grid">
-            <div class="card reveal">
-                <h3>Father</h3>
-                <p><strong>Sohel Mohsin</strong><br>My constant support and inspiration.</p>
+            <div class="card reveal tilt">
+                <h3 data-i18n="family_father">Father</h3>
+                <p><strong>Sohel Mohsin</strong><br><span data-i18n="family_father_desc">My constant support and inspiration.</span></p>
             </div>
-            <div class="card reveal" style="transition-delay: 100ms;">
-                <h3>Mother</h3>
-                <p><strong>Fahmida Taj</strong><br>The kindest soul who shapes my life.</p>
+            <div class="card reveal tilt" style="transition-delay: 100ms;">
+                <h3 data-i18n="family_mother">Mother</h3>
+                <p><strong>Fahmida Taj</strong><br><span data-i18n="family_mother_desc">The kindest soul who shapes my life.</span></p>
             </div>
-            <div class="card reveal" style="transition-delay: 200ms;">
-                <h3>Brother</h3>
-                <p><strong>Shayan Taj</strong><br>My younger brother and my best friend.</p>
+            <div class="card reveal tilt" style="transition-delay: 200ms;">
+                <h3 data-i18n="family_brother">Brother</h3>
+                <p><strong>Shayan Taj</strong><br><span data-i18n="family_brother_desc">My younger brother and my best friend.</span></p>
             </div>
         </div>
     </section>
 
     <section id="school">
-        <h2 class="section-title reveal">My <span>Education</span></h2>
-        <div class="card reveal" style="max-width: 700px;">
-            <h3>Mirzapur Govt. S.K. Pilot Model High School</h3>
-            <p>Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
-            <a href="https://mgskpmhs.edu.bd/" target="_blank">🌐 Visit School Website →</a>
+        <h2 class="section-title reveal" data-i18n="school_title">My <span>Education</span></h2>
+        <div class="card reveal tilt" style="max-width: 800px;">
+            <h3 data-i18n="school_name">Mirzapur Govt. S.K. Pilot Model High School</h3>
+            <p data-i18n="school_desc">Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
+            <a href="https://mgskpmhs.edu.bd/" target="_blank" data-i18n="school_btn">🌐 Visit School Website →</a>
         </div>
     </section>
 
     <footer>
-        © 2026 Sharan Taj. Designed with ❤️
+        <span data-i18n="footer_text">© 2026 Sharan Taj. Designed with ❤️</span>
     </footer>
 
-    <!-- Auto Music Player (No Buttons) -->
+    <!-- Auto Music Player -->
     <audio id="bgMusic" loop preload="auto">
-        <!-- এখানে তোমার আপলোড করা song.mp3 এর লিংক -->
         <source src="song.mp3" type="audio/mpeg">
     </audio>
 
     <script>
-        // 1. Typing Animation
-        const text = "A passionate developer and scout leader crafting modern web experiences.";
+        // ==========================================
+        // 1. 10 Languages Translation Dictionary
+        // ==========================================
+        const translations = {
+            en: {
+                nav_about: "About", nav_skills: "Skills", nav_family: "Family", nav_school: "School", nav_feed: "Social Feed",
+                hero_subtitle: "Software Developer & Student",
+                hero_desc: "A passionate developer and scout leader crafting modern web experiences.",
+                btn_explore: "Explore My World", btn_feed: "Visit Feed",
+                about_title: "About <span>Me</span>",
+                about_h3_1: "Who am I?", about_p_1: "I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.",
+                about_h3_2: "Scout Leader", about_p_2: "As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.",
+                skills_title: "My <span>Skills</span>",
+                family_title: "My <span>Family</span>",
+                family_father: "Father", family_father_desc: "My constant support and inspiration.",
+                family_mother: "Mother", family_mother_desc: "The kindest soul who shapes my life.",
+                family_brother: "Brother", family_brother_desc: "My younger brother and my best friend.",
+                school_title: "My <span>Education</span>",
+                school_name: "Mirzapur Govt. S.K. Pilot Model High School",
+                school_desc: "Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.",
+                school_btn: "🌐 Visit School Website →",
+                footer_text: "© 2026 Sharan Taj. Designed with ❤️"
+            },
+            bn: {
+                nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_family: "পরিবার", nav_school: "বিদ্যালয়", nav_feed: "সোশ্যাল ফিড",
+                hero_subtitle: "সফটওয়্যার ডেভেলপার এবং শিক্ষার্থী",
+                hero_desc: "আধুনিক ওয়েব অ্যানিমেশন তৈরি করতে ভালোবাসি।",
+                btn_explore: "আমার জগৎ দেখুন", btn_feed: "ফিডে যান",
+                about_title: "আমার <span>পরিচিতি</span>",
+                about_h3_1: "আমি কে?", about_p_1: "আমি মির্জাপুর, টাঙ্গাইলের একজন ১৫ বছর বয়সী প্রযুক্তি প্রেমী। বর্তমানে নবম শ্রেণীতে (বিজ্ঞান) পড়ছি। ওয়েবসাইট তৈরি করতে আমার ভীষণ ভালো লাগে।",
+                about_h3_2: "স্কাউট লিডার", about_p_2: "বাংলাদেশ স্কাউটসের একজন গর্বিত পেট্রোল লিডার হিসেবে আমি শৃঙ্খলা, নেতৃত্ব এবং সমাজসেবার মূল্য শিখেছি।",
+                skills_title: "আমার <span>দক্ষতা</span>",
+                family_title: "আমার <span>পরিবার</span>",
+                family_father: "বাবা", family_father_desc: "আমার অবিচল সমর্থন ও প্রেরণা।",
+                family_mother: "মা", family_mother_desc: "সবচেয়ে দয়ালু আত্মা যিনি আমার জীবন গড়ে তোলেন।",
+                family_brother: "ভাই", family_brother_desc: "আমার ছোট ভাই এবং আমার সেরা বন্ধু।",
+                school_title: "আমার <span>শিক্ষা</span>",
+                school_name: "মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়",
+                school_desc: "১৯১৫ সালে প্রতিষ্ঠিত, এটি টাঙ্গাইলের সবচেয়ে ঐতিহাসিক ও মর্যাদাপূর্ণ স্কুলগুলোর মধ্যে একটি।",
+                school_btn: "🌐 স্কুলের ওয়েবসাইটে যান →",
+                footer_text: "© ২০২৬ শরণ তাজ। ডিজাইন করা হয়েছে ❤️ দিয়ে"
+            },
+            hi: { nav_about: "परिचय", nav_skills: "कौशल", nav_family: "परिवार", nav_school: "स्कूल", nav_feed: "सोशल फ़ीड", hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", hero_desc: "आधुनिक वेब अनुभव बनाना पसंद है।", btn_explore: "मेरी दुनिया देखें", btn_feed: "फ़ीड देखें", about_title: "मेरे <span>बारे में</span>", about_h3_1: "मैं कौन हूँ?", about_p_1: "मैं मिर्जापुर, टांगाइल से 15 साल का तकनीक प्रेमी हूँ। कक्षा 9 (विज्ञान) में पढ़ता हूँ।", about_h3_2: "स्काउट लीडर", about_p_2: "बांग्लादेश स्काउट्स में एक गर्वित पेट्रोल लीडर।", skills_title: "मेरे <span>कौशल</span>", family_title: "मेरा <span>परिवार</span>", family_father: "पिता", family_father_desc: "मेरा निरंतर समर्थन।", family_mother: "माता", family_mother_desc: "सबसे दयालु आत्मा।", family_brother: "भाई", family_brother_desc: "मेरा सबसे अच्छा दोस्त।", school_title: "मेरी <span>शिक्षा</span>", school_name: "मिर्जापुर सरकारी स्कूल", school_desc: "1915 में स्थापित, टांगाइल का सबसे ऐतिहासिक स्कूल।", school_btn: "🌐 स्कूल वेबसाइट देखें →", footer_text: "© 2026 शरण ताज।" },
+            ar: { nav_about: "من أنا", nav_skills: "مهارات", nav_family: "عائلة", nav_school: "مدرسة", nav_feed: "التغذية", hero_subtitle: "مطور برمجيات وطالب", hero_desc: "شغوف ببناء تجارب ويب حديثة.", btn_explore: "استكشف عالمي", btn_feed: "زيارة التغذية", about_title: "عن <span>نفسي</span>", about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل. أدرس في الصف التاسع.", about_h3_2: "قائد كشافة", about_p_2: "قائد دورية فخور في كشافة بنغلاديش.", skills_title: " <span>مهاراتي</span>", family_title: " <span>عائلتي</span>", family_father: "الأب", family_father_desc: "دعمي المستمر.", family_mother: "الأم", family_mother_desc: "أطيب روح.", family_brother: "الأخ", family_brother_desc: "أفضل صديق لي.", school_title: " <span>تعليمي</span>", school_name: "مدرسة ميرزابور الثانوية", school_desc: "تأسست عام 1915، وهي من أقدم المدارس.", school_btn: "🌐 زيارة موقع المدرسة →", footer_text: "© 2026 شاران تاج." },
+            es: { nav_about: "Acerca", nav_skills: "Habilidades", nav_family: "Familia", nav_school: "Escuela", nav_feed: "Social", hero_subtitle: "Desarrollador y Estudiante", hero_desc: "Creando experiencias web modernas.", btn_explore: "Explorar", btn_feed: "Ver Feed", about_title: "Sobre <span>Mí</span>", about_h3_1: "¿Quién soy?", about_p_1: "Tengo 15 años de Mirzapur, Tangail. Estudio en Clase 9.", about_h3_2: "Líder Scout", about_p_2: "Líder de Patrulla en Bangladesh Scouts.", skills_title: "Mis <span>Habilidades</span>", family_title: "Mi <span>Familia</span>", family_father: "Padre", family_father_desc: "Mi apoyo constante.", family_mother: "Madre", family_mother_desc: "La alma más amable.", family_brother: "Hermano", family_brother_desc: "Mi mejor amigo.", school_title: "Mi <span>Educación</span>", school_name: "Escuela Secundaria Mirzapur", school_desc: "Fundada en 1915, una escuela histórica.", school_btn: "🌐 Visitar Escuela →", footer_text: "© 2026 Sharan Taj." },
+            fr: { nav_about: "À propos", nav_skills: "Compétences", nav_family: "Famille", nav_school: "École", nav_feed: "Flux", hero_subtitle: "Développeur et Étudiant", hero_desc: "Créer des expériences web modernes.", btn_explore: "Explorer", btn_feed: "Voir le Flux", about_title: "À <span>Propos</span>", about_h3_1: "Qui suis-je?", about_p_1: "J'ai 15 ans, de Mirzapur, Tangail. En Classe 9.", about_h3_2: "Chef Scout", about_p_2: "Chef de Patrouille aux Scouts du Bangladesh.", skills_title: "Mes <span>Compétences</span>", family_title: "Ma <span>Famille</span>", family_father: "Père", family_father_desc: "Mon soutien.", family_mother: "Mère", family_mother_desc: "L'âme la plus gentille.", family_brother: "Frère", family_brother_desc: "Mon meilleur ami.", school_title: "Mon <span>Éducation</span>", school_name: "Lycée de Mirzapur", school_desc: "Fondée en 1915.", school_btn: "🌐 Visiter l'École →", footer_text: "© 2026 Sharan Taj." },
+            de: { nav_about: "Über", nav_skills: "Fähigkeiten", nav_family: "Familie", nav_school: "Schule", nav_feed: "Feed", hero_subtitle: "Entwickler & Student", hero_desc: "Moderne Web-Erlebnisse schaffen.", btn_explore: "Erkunden", btn_feed: "Feed ansehen", about_title: "Über <span>Mich</span>", about_h3_1: "Wer bin ich?", about_p_1: "Ich bin 15 Jahre alt aus Mirzapur. In Klasse 9.", about_h3_2: "Pfadfinderleiter", about_p_2: "Patrouillenleiter bei Bangladesh Scouts.", skills_title: "Meine <span>Fähigkeiten</span>", family_title: "Meine <span>Familie</span>", family_father: "Vater", family_father_desc: "Meine Unterstützung.", family_mother: "Mutter", family_mother_desc: "Die netteste Seele.", family_brother: "Bruder", family_brother_desc: "Mein bester Freund.", school_title: "Meine <span>Bildung</span>", school_name: "Mirzapur Gymnasium", school_desc: "Gegründet 1915.", school_btn: "🌐 Schule Besuchen →", footer_text: "© 2026 Sharan Taj." },
+            ja: { nav_about: "私について", nav_skills: "スキル", nav_family: "家族", nav_school: "学校", nav_feed: "フィード", hero_subtitle: "開発者＆学生", hero_desc: "モダンなウェブ体験を構築。", btn_explore: "探索する", btn_feed: "フィードへ", about_title: "私に<span>ついて</span>", about_h3_1: "私は誰？", about_p_1: "ミルザプール出身の15歳です。9年生です。", about_h3_2: "スカウトリーダー", about_p_2: "バングラデシュスカウトのリーダー。", skills_title: "私の<span>スキル</span>", family_title: "私の<span>家族</span>", family_father: "父", family_father_desc: "私の支え。", family_mother: "母", family_mother_desc: "最も優しい人。", family_brother: "弟", family_brother_desc: "親友。", school_title: "私の<span>教育</span>", school_name: "ミルザプール高校", school_desc: "1915年設立。", school_btn: "🌐 学校サイトへ →", footer_text: "© 2026 シャラン・タージ。" },
+            ru: { nav_about: "Обо мне", nav_skills: "Навыки", nav_family: "Семья", nav_school: "Школа", nav_feed: "Лента", hero_subtitle: "Разработчик и Студент", hero_desc: "Создаю современные веб-интерфейсы.", btn_explore: "Исследовать", btn_feed: "Смотреть Ленту", about_title: "Обо <span>мне</span>", about_h3_1: "Кто я?", about_p_1: "Мне 15 лет, из Мирзапура. Учусь в 9 классе.", about_h3_2: "Скаут-Лидер", about_p_2: "Лидер патруля скаутов Бангладеш.", skills_title: "Мои <span>Навыки</span>", family_title: "Моя <span>Семья</span>", family_father: "Отец", family_father_desc: "Моя поддержка.", family_mother: "Мать", family_mother_desc: "Самая добрая.", family_brother: "Брат", family_brother_desc: "Мой лучший друг.", school_title: "Мое <span>Образование</span>", school_name: "Школа Мирзапура", school_desc: "Основана в 1915 году.", school_btn: "🌐 Сайт Школы →", footer_text: "© 2026 Шаран Тадж." },
+            zh: { nav_about: "关于", nav_skills: "技能", nav_family: "家庭", nav_school: "学校", nav_feed: "社交", hero_subtitle: "开发者与学生", hero_desc: "构建现代网络体验。", btn_explore: "探索", btn_feed: "访问社交", about_title: "关于<span>我</span>", about_h3_1: "我是谁？", about_p_1: "我15岁，来自米尔扎普尔。九年级。", about_h3_2: "童军领袖", about_p_2: "孟加拉国童军巡逻队长。", skills_title: "我的<span>技能</span>", family_title: "我的<span>家庭</span>", family_father: "父亲", family_father_desc: "我的支持。", family_mother: "母亲", family_mother_desc: "最善良的人。", family_brother: "兄弟", family_brother_desc: "我最好的朋友。", school_title: "我的<span>教育</span>", school_name: "米尔扎普尔高中", school_desc: "成立于1915年。", school_btn: "🌐 访问学校网站 →", footer_text: "© 2026 沙兰·塔吉。" }
+        };
+
+        let currentLang = 'en';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    // Handle HTML inside span
+                    if (dict[key].includes('<span>')) {
+                        el.innerHTML = dict[key];
+                    } else {
+                        el.innerText = dict[key];
+                    }
+                }
+            });
+            // Restart typing animation for the new language
+            i = 0;
+            document.getElementById("type-text").innerHTML = "";
+            typingText = dict.hero_desc;
+            typeWriter();
+        }
+
+        // ==========================================
+        // 2. Typing Animation
+        // ==========================================
+        let typingText = translations['en'].hero_desc;
         let i = 0;
         function typeWriter() {
-            if (i < text.length) {
-                document.getElementById("type-text").innerHTML += text.charAt(i);
+            if (i < typingText.length) {
+                document.getElementById("type-text").innerHTML += typingText.charAt(i);
                 i++;
                 setTimeout(typeWriter, 50);
             }
         }
         setTimeout(typeWriter, 1000);
 
-        // 2. Scroll Reveal Animation
+        // ==========================================
+        // 3. Scroll Reveal Animation
+        // ==========================================
         window.addEventListener('scroll', reveal);
         function reveal() {
             var reveals = document.querySelectorAll('.reveal');
-            for (var i = 0; i < reveals.length; i++) {
+            for (var j = 0; j < reveals.length; j++) {
                 var windowheight = window.innerHeight;
-                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealtop = reveals[j].getBoundingClientRect().top;
                 var revealpoint = 100;
                 if (revealtop < windowheight - revealpoint) {
-                    reveals[i].classList.add('active');
+                    reveals[j].classList.add('active');
                 }
             }
         }
         reveal(); 
 
-        // 3. Hover Glow Effect
-        document.querySelectorAll('.card').forEach(card => {
+        // ==========================================
+        // 4. 3D Tilt Effect & Hover Glow
+        // ==========================================
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
             card.onmousemove = e => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
+                
+                // Glow Position
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
-            }
+
+                // 3D Tilt Math
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            };
+
+            card.onmouseleave = () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+            };
         });
 
-        // 4. Auto Music Play on First Click (Browser Security Bypass)
+        // ==========================================
+        // 5. Auto Music Play on First Click
+        // ==========================================
         const audio = document.getElementById('bgMusic');
         let hasPlayed = false;
 
         function playMusicOnFirstClick() {
             if (!hasPlayed) {
-                audio.play().then(() => {
-                    hasPlayed = true;
-                }).catch(e => {
-                    console.log("Playback blocked:", e);
-                });
+                audio.play().then(() => { hasPlayed = true; }).catch(e => console.log("Playback blocked:", e));
             }
         }
-
         document.addEventListener('click', playMusicOnFirstClick);
         document.addEventListener('touchstart', playMusicOnFirstClick);
 
-        // 5. Particle Background
+        // ==========================================
+        // 6. Particle Background
+        // ==========================================
         const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
         let particles = [];
-        for(let i=0; i<60; i++) {
+        for(let k=0; k<60; k++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
@@ -272,7 +430,7 @@
                 p.y += p.speedY;
                 if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
                 if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
-                ctx.fillStyle = 'rgba(99, 102, 241, 0.3)';
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fill();
