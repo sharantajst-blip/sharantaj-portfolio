@@ -13,7 +13,7 @@
             --text: #ffffff;
             --muted: #a1a1aa;
             --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.6);
+            --primary-glow: rgba(99, 102, 241, 0.8);
             --secondary: #ec4899;
             --card-bg: rgba(255, 255, 255, 0.03);
             --border: rgba(255, 255, 255, 0.1);
@@ -55,9 +55,28 @@
         .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
         .hero-subtitle::before { content: ''; width: 50px; height: 3px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
         
-        .hero h1 { font-size: 4.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 25px; }
-        .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        /* 🔴 গ্লোয়িং লাইটিং ইফেক্ট "Hi, I am Sharan" */
+        .hero h1 { 
+            font-size: 4.5rem; 
+            font-weight: 900; 
+            line-height: 1.1; 
+            letter-spacing: -2px; 
+            margin-bottom: 25px; 
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px var(--primary-glow);
+            animation: glow-pulse 2s infinite alternate;
+        }
+        .hero h1 span { 
+            background: linear-gradient(135deg, #fff, #818cf8, #ec4899); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
         
+        @keyframes glow-pulse {
+            0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.2), 0 0 20px rgba(99, 102, 241, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(236, 72, 153, 0.8); }
+        }
+
         .typing-text { color: var(--muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 40px; height: 80px; font-weight: 400; }
         .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0; } }
@@ -99,7 +118,6 @@
         .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
         .section-title span { color: var(--primary); }
 
-        /* 🔴 অ্যানিমেশন দূরত্ব আরও বাড়ানো হয়েছে (150px) এবং ডিলে বাড়ানো হয়েছে */
         .reveal { opacity: 0; transform: translateY(150px) scale(0.95); transition: opacity 1s ease, transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
 
@@ -134,6 +152,47 @@
         }
         .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.05); box-shadow: 0 0 20px var(--primary-glow); }
 
+        /* 🔴 কন্টাক্ট সেকশন এবং ইমেইল বাটন */
+        .contact-section {
+            text-align: center;
+            padding: 120px 8% 80px;
+        }
+        .email-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: border-glow 2s infinite alternate;
+        }
+        .email-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .email-btn:hover::before { left: 100%; }
+        .email-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.6);
+            border-color: var(--secondary);
+        }
+        @keyframes border-glow {
+            0% { border-color: var(--primary); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+            100% { border-color: var(--secondary); box-shadow: 0 0 40px rgba(236, 72, 153, 0.6); }
+        }
+        .contact-desc {
+            font-size: 1.2rem; color: var(--muted); max-width: 600px; margin: 0 auto;
+        }
+
         footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1rem; font-weight: 500;}
 
         @media (max-width: 1024px) {
@@ -144,6 +203,7 @@
             .btn-group { justify-content: center; }
             .character-frame { max-width: 300px; }
             .grid { grid-template-columns: 1fr; }
+            .email-btn { font-size: 1.2rem; padding: 15px 30px; }
         }
         @media (max-width: 768px) {
             .hero h1 { font-size: 3rem; }
@@ -166,7 +226,8 @@
             <a href="#journey" data-i18n="nav_journey">Journey</a>
             <a href="#family" data-i18n="nav_family">Family</a>
             <a href="#school" data-i18n="nav_school">School</a>
-            <a href="social.html" style="color: var(--primary);" data-i18n="nav_feed">Social Feed</a>
+            <a href="#contact" style="color: var(--primary);" data-i18n="nav_contact">Contact</a>
+            <a href="social.html" style="color: var(--secondary);" data-i18n="nav_feed">Social Feed</a>
             
             <!-- Language Dropdown -->
             <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
@@ -187,7 +248,8 @@
     <div class="hero">
         <div class="hero-content reveal active">
             <div class="hero-subtitle" data-i18n="hero_subtitle">Software Developer & Student</div>
-            <h1>Hi, I'm <span>Sharan Taj.</span></h1>
+            <!-- 🔴 গ্লোয়িং টাইটেল -->
+            <h1 data-i18n="hero_title">Hi, I am <span>Sharan Taj.</span></h1>
             <div class="typing-text">
                 <span id="type-text"></span><span class="cursor"></span>
             </div>
@@ -199,7 +261,6 @@
         <div class="hero-character reveal active" style="transition-delay: 200ms;">
             <div class="character-glow"></div>
             <div class="character-frame">
-                <!-- 🔴 তোমার আপলোড করা ছবি এখানে বসানো হয়েছে -->
                 <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="character-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
             </div>
         </div>
@@ -233,7 +294,6 @@
         </div>
     </section>
 
-    <!-- 🔴 নতুন যোগ করা সেকশন: My Journey -->
     <section id="journey">
         <h2 class="section-title reveal" data-i18n="journey_title">My <span>Journey</span></h2>
         <div class="grid">
@@ -282,6 +342,15 @@
         </div>
     </section>
 
+    <!-- 🔴 নতুন কন্টাক্ট সেকশন -->
+    <section id="contact" class="contact-section reveal">
+        <h2 class="section-title" data-i18n="contact_title">Let's <span>Connect</span></h2>
+        <p class="contact-desc" data-i18n="contact_desc">Have a project in mind or just want to say hi? Feel free to reach out to me anytime. I'm always open to discussing new ideas and opportunities!</p>
+        
+        <!-- 🔴 ইমেইল বাটন (ক্লিক করলে Gmail/Default Mail App ওপেন হবে) -->
+        <a href="mailto:sharantajst@gmail.com" class="email-btn" data-i18n="contact_btn">✉️ sharantajst@gmail.com</a>
+    </section>
+
     <footer>
         <span data-i18n="footer_text">© 2026 Sharan Taj. Designed with ❤️</span>
     </footer>
@@ -293,12 +362,13 @@
 
     <script>
         // ==========================================
-        // 1. 10 Languages Expanded Translation Dictionary
+        // 1. 10 Languages Translation Dictionary
         // ==========================================
         const translations = {
             en: {
-                nav_about: "About", nav_skills: "Skills", nav_journey: "Journey", nav_family: "Family", nav_school: "School", nav_feed: "Social Feed",
+                nav_about: "About", nav_skills: "Skills", nav_journey: "Journey", nav_family: "Family", nav_school: "School", nav_contact: "Contact", nav_feed: "Feed",
                 hero_subtitle: "Software Developer & Student",
+                hero_title: "Hi, I am <span>Sharan Taj.</span>",
                 hero_desc: "A passionate developer and scout leader crafting modern web experiences.",
                 btn_explore: "Explore My World", btn_feed: "Visit Feed",
                 about_title: "About <span>Me</span>",
@@ -317,11 +387,15 @@
                 school_name: "Mirzapur Govt. S.K. Pilot Model High School",
                 school_desc: "Established in 1915, Mirzapur Govt. S.K. Pilot Model High School is one of the most historic and prestigious educational institutions in Tangail. Being a student of such a legendary school fills me with immense pride. The environment here constantly inspires me to push my boundaries and excel in both academics and extracurricular activities. The rich history of this institution motivates me to leave my own mark in the world.",
                 school_btn: "🌐 Visit School Website →",
+                contact_title: "Let's <span>Connect</span>",
+                contact_desc: "Have a project in mind or just want to say hi? Feel free to reach out to me anytime. I'm always open to discussing new ideas and opportunities!",
+                contact_btn: "✉️ sharantajst@gmail.com",
                 footer_text: "© 2026 Sharan Taj. Designed with ❤️"
             },
             bn: {
-                nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_journey: "যাত্রা", nav_family: "পরিবার", nav_school: "বিদ্যালয়", nav_feed: "সোশ্যাল ফিড",
+                nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_journey: "যাত্রা", nav_family: "পরিবার", nav_school: "বিদ্যালয়", nav_contact: "যোগাযোগ", nav_feed: "সোশ্যাল ফিড",
                 hero_subtitle: "সফটওয়্যার ডেভেলপার এবং শিক্ষার্থী",
+                hero_title: "হ্যালো, আমি <span>শরণ তাজ।</span>",
                 hero_desc: "আমি একজন প্রযুক্তিপ্রেমী এবং আধুনিক ওয়েবসাইট তৈরি করতে ভালোবাসি।",
                 btn_explore: "আমার জগৎ দেখুন", btn_feed: "ফিডে যান",
                 about_title: "আমার <span>পরিচিতি</span>",
@@ -340,175 +414,226 @@
                 school_name: "মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়",
                 school_desc: "১৯১৫ সালে প্রতিষ্ঠিত, মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয় টাঙ্গাইলের অন্যতম ঐতিহাসিক ও মর্যাদাপূর্ণ শিক্ষাপ্রতিষ্ঠান। এমন একটি কিংবদন্তি স্কুলের ছাত্র হওয়া আমাকে অপরিসীম গর্বে ভরিয়ে দেয়। এখানকার পরিবেশ আমাকে ক্রমাগত আমার সীমা অতিক্রম করতে এবং একাডেমিক ও সহপাঠ্যক্রমিক উভয় ক্ষেত্রেই শ্রেষ্ঠত্ব অর্জন করতে অনুপ্রাণিত করে। এই প্রতিষ্ঠানের সমৃদ্ধ ইতিহাস আমাকে বিশ্বে আমার নিজের ছাপ রাখতে অনুপ্রাণিত করে।",
                 school_btn: "🌐 স্কুলের ওয়েবসাইটে যান →",
+                contact_title: "যোগাযোগ <span>করুন</span>",
+                contact_desc: "কোনো প্রজেক্টের আইডিয়া আছে বা শুধু হাই বলতে চান? নির্দ্বিধায় আমার সাথে যোগাযোগ করুন। নতুন আইডিয়া এবং সুযোগ নিয়ে আলোচনা করতে আমি সবসময় প্রস্তুত!",
+                contact_btn: "✉️ sharantajst@gmail.com",
                 footer_text: "© ২০২৬ শরণ তাজ। ডিজাইন করা হয়েছে ❤️ দিয়ে"
             },
             hi: { 
-                nav_about: "परिचय", nav_skills: "कौशल", nav_journey: "यात्रा", nav_family: "परिवार", nav_school: "स्कूल", nav_feed: "सोशल फ़ीड", 
-                hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", hero_desc: "एक भावुक डेवलपर और स्काउट लीडर जो आधुनिक वेब अनुभव बनाता है।", 
+                nav_about: "परिचय", nav_skills: "कौशल", nav_journey: "यात्रा", nav_family: "परिवार", nav_school: "स्कूल", nav_contact: "संपर्क", nav_feed: "फ़ीड", 
+                hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", 
+                hero_title: "नमस्ते, मैं <span>शरण ताज हूँ।</span>",
+                hero_desc: "एक भावुक डेवलपर और स्काउट लीडर जो आधुनिक वेब अनुभव बनाता है।", 
                 btn_explore: "मेरी दुनिया देखें", btn_feed: "फ़ीड देखें", 
                 about_title: "मेरे <span>बारे में</span>", 
-                about_h3_1: "मैं कौन हूँ?", about_p_1: "मैं मिर्जापुर, टांगाइल से 15 साल का तकनीक प्रेमी हूँ। कक्षा 9 (विज्ञान) में पढ़ता हूँ। मुझे वेब एप्लिकेशन बनाना और डिजिटल दुनिया का पता लगाना बहुत पसंद है। मेरी प्रोग्रामिंग यात्रा स्क्रीन के पीछे की चीजों के बारे में जिज्ञासा से शुरू हुई थी। आज, वह जिज्ञासा नई तकनीकों को सीखने और कोड के माध्यम से वास्तविक दुनिया की समस्याओं को हल करने के लिए एक आजीवन समर्पण में बदल गई है।", 
-                about_h3_2: "स्काउट लीडर", about_p_2: "बांग्लादेश स्काउट्स में एक गर्वित पेट्रोल लीडर के रूप में, मैंने अनुशासन, नेतृत्व और समुदाय की सेवा करने का सच्चा मूल्य सीखा है। स्काउटिंग ने मेरे चरित्र को आकार दिया है और मुझे धैर्य और जिम्मेदारी के साथ टीम का नेतृत्व करना सिखाया है। ये नेतृत्व कौशल न केवल मेरे स्काउट जीवन तक सीमित हैं, बल्कि मैं उन्हें हर दिन अपनी पढ़ाई और कोडिंग परियोजनाओं में लागू करता हूं।", 
+                about_h3_1: "मैं कौन हूँ?", about_p_1: "मैं मिर्जापुर, टांगाइल से 15 साल का तकनीक प्रेमी हूँ। कक्षा 9 (विज्ञान) में पढ़ता हूँ। मुझे वेब एप्लिकेशन बनाना और डिजिटल दुनिया का पता लगाना बहुत पसंद है। मेरी प्रोग्रामिंग यात्रा स्क्रीन के पीछे की चीजों के बारे में जिज्ञासा से शुरू हुई थी।", 
+                about_h3_2: "स्काउट लीडर", about_p_2: "बांग्लादेश स्काउट्स में एक गर्वित पेट्रोल लीडर के रूप में, मैंने अनुशासन, नेतृत्व और समुदाय की सेवा करने का सच्चा मूल्य सीखा है। स्काउटिंग ने मेरे चरित्र को आकार दिया है।", 
                 skills_title: "मेरे <span>कौशल</span>", 
                 journey_title: "मेरी <span>यात्रा</span>",
-                journey_h3_1: "शुरुआत", journey_p_1: "तकनीक की दुनिया में मेरी यात्रा तब शुरू हुई जब मैंने पहली बार कोड एडिटर खोला और HTML की अपनी पहली पंक्ति लिखी। यह एक साधारण हेडिंग टैग था, लेकिन हवा से कुछ बनाने की भावना जादुई थी।",
-                journey_h3_2: "निरंतर सीखना", journey_p_2: "मैं आजीवन सीखने में दृढ़ विश्वास रखता हूं। हर दिन, मैं कुछ नया सीखने की कोशिश करता हूं, चाहे वह नया जावास्क्रिप्ट फ्रेमवर्क हो, पायथन लाइब्रेरी हो या नया डिज़ाइन ट्रेंड। मैं सक्रिय रूप से कोडिंग चुनौतियों में भाग लेता हूं।",
-                journey_h3_3: "भविष्य के लक्ष्य", journey_p_3: "मेरा अंतिम लक्ष्य एक विश्व स्तरीय सॉफ्टवेयर इंजीनियर बनना है। मैं ऐसे एप्लिकेशन बनाने का सपना देखता हूं जो लोगों के जीवन में वास्तविक बदलाव लाएं। मैं हर दिन इन सपनों को साकार करने के लिए कड़ी मेहनत कर रहा हूं।",
+                journey_h3_1: "शुरुआत", journey_p_1: "तकनीक की दुनिया में मेरी यात्रा तब शुरू हुई जब मैंने पहली बार कोड एडिटर खोला और HTML की अपनी पहली पंक्ति लिखी।",
+                journey_h3_2: "निरंतर सीखना", journey_p_2: "मैं आजीवन सीखने में दृढ़ विश्वास रखता हूं। हर दिन, मैं कुछ नया सीखने की कोशिश करता हूं।",
+                journey_h3_3: "भविष्य के लक्ष्य", journey_p_3: "मेरा अंतिम लक्ष्य एक विश्व स्तरीय सॉफ्टवेयर इंजीनियर बनना है।",
                 family_title: "मेरा <span>परिवार</span>", 
-                family_father: "पिता", family_father_desc: "मेरे पिता मेरा निरंतर समर्थन और सबसे बड़ी प्रेरणा हैं। उन्होंने मुझे हमेशा अपने सपनों को पूरा करने के लिए प्रोत्साहित किया है।", 
-                family_mother: "माता", family_mother_desc: "मेरी माँ सबसे दयालु आत्मा हैं जो अपने अंतहीन प्यार से मेरा जीवन बनाती हैं। वही हैं जो परीक्षा के दौरान मेरे साथ जागती हैं।", 
-                family_brother: "भाई", family_brother_desc: "मेरा छोटा भाई सिर्फ एक भाई नहीं, मेरा सबसे अच्छा दोस्त है। हम रहस्यों से लेकर वीडियो गेम तक सब कुछ साझा करते हैं।", 
+                family_father: "पिता", family_father_desc: "मेरे पिता मेरा निरंतर समर्थन और सबसे बड़ी प्रेरणा हैं।", 
+                family_mother: "माता", family_mother_desc: "मेरी माँ सबसे दयालु आत्मा हैं जो अपने अंतहीन प्यार से मेरा जीवन बनाती हैं।", 
+                family_brother: "भाई", family_brother_desc: "मेरा छोटा भाई सिर्फ एक भाई नहीं, मेरा सबसे अच्छा दोस्त है।", 
                 school_title: "मेरी <span>शिक्षा</span>", 
                 school_name: "मिर्जापुर सरकारी एस.के. पायलट मॉडल हाई स्कूल", 
-                school_desc: "1915 में स्थापित, यह टांगाइल के सबसे ऐतिहासिक और प्रतिष्ठित स्कूलों में से एक है। ऐसे पौराणिक स्कूल का छात्र होने पर मुझे बहुत गर्व है। यहां का माहौल मुझे अपनी सीमाओं को पार करने के लिए प्रेरित करता है।", 
-                school_btn: "🌐 स्कूल वेबसाइट देखें →", footer_text: "© 2026 शरण ताज।" 
+                school_desc: "1915 में स्थापित, यह टांगाइल के सबसे ऐतिहासिक और प्रतिष्ठित स्कूलों में से एक है।", 
+                school_btn: "🌐 स्कूल वेबसाइट देखें →", 
+                contact_title: "संपर्क <span>करें</span>",
+                contact_desc: "कोई प्रोजेक्ट आइडिया है या बस नमस्ते कहना चाहते हैं? मुझसे संपर्क करें!",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 शरण ताज।" 
             },
             ar: { 
-                nav_about: "من أنا", nav_skills: "مهارات", nav_journey: "رحلة", nav_family: "عائلة", nav_school: "مدرسة", nav_feed: "التغذية", 
-                hero_subtitle: "مطور برمجيات وطالب", hero_desc: "مطور شغوف وقائد كشافة يصنع تجارب ويب حديثة.", 
+                nav_about: "من أنا", nav_skills: "مهارات", nav_journey: "رحلة", nav_family: "عائلة", nav_school: "مدرسة", nav_contact: "اتصال", nav_feed: "التغذية", 
+                hero_subtitle: "مطور برمجيات وطالب", 
+                hero_title: "مرحباً، أنا <span>شاران تاج.</span>",
+                hero_desc: "مطور شغوف وقائد كشافة يصنع تجارب ويب حديثة.", 
                 btn_explore: "استكشف عالمي", btn_feed: "زيارة التغذية", 
                 about_title: "عن <span>نفسي</span>", 
-                about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل، عمري 15 عامًا. أدرس في الصف التاسع (العلوم). لدي شغف عميق ببناء تطبيقات الويب واستكشاف العالم الرقمي. بدأت رحلتي في البرمجة بفضول بسيط حول كيفية عمل الأشياء خلف الشاشة. اليوم، تحول ذلك الفضول إلى تفانٍ مدى الحياة لتعلم تقنيات جديدة وحل مشاكل العالم الحقيقي من خلال الكود.", 
-                about_h3_2: "قائد كشافة", about_p_2: "بصفتي قائد دورية فخور في كشافة بنغلاديش، تعلمت الانضباط والقيادة والقيمة الحقيقية لخدمة المجتمع. شكّل التدريب الكشفي شخصيتي وعلمني كيفية قيادة فريق بالصبر والمسؤولية. لا تقتصر مهارات القيادة هذه على حياتي الكشفية فحسب، بل أطبقها كل يوم في دراستي ومشاريع البرمجة الخاصة بي.", 
+                about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل، عمري 15 عامًا. أدرس في الصف التاسع (العلوم). لدي شغف عميق ببناء تطبيقات الويب.", 
+                about_h3_2: "قائد كشافة", about_p_2: "بصفتي قائد دورية فخور في كشافة بنغلاديش، تعلمت الانضباط والقيادة والقيمة الحقيقية لخدمة المجتمع.", 
                 skills_title: " <span>مهاراتي</span>", 
                 journey_title: " <span>رحلتي</span>",
-                journey_h3_1: "البداية", journey_p_1: "بدأت رحلتي إلى عالم التكنولوجيا عندما فتحت محرر الأكواد وكتبت أول سطر من HTML. كان علامة عنوان بسيطة، لكن الشعور بإنشاء شيء من العدم كان ساحرًا.",
-                journey_h3_2: "التعلم المستمر", journey_p_2: "أنا مؤمن بشدة بالتعلم مدى الحياة. كل يوم، أحاول تعلم شيء جديد، سواء كان إطار عمل جافا سكريبت جديدًا أو مكتبة بايثون.",
-                journey_h3_3: "أهداف المستقبل", journey_p_3: "هدفي النهائي هو أن أصبح مهندس برمجيات عالمي المستوى. أحلم ببناء تطبيقات تحدث فرقًا حقيقيًا في حياة الناس. أعمل بجد كل يوم لتحويل هذه الأحلام إلى واقع.",
+                journey_h3_1: "البداية", journey_p_1: "بدأت رحلتي إلى عالم التكنولوجيا عندما فتحت محرر الأكواد وكتبت أول سطر من HTML.",
+                journey_h3_2: "التعلم المستمر", journey_p_2: "أنا مؤمن بشدة بالتعلم مدى الحياة. كل يوم، أحاول تعلم شيء جديد.",
+                journey_h3_3: "أهداف المستقبل", journey_p_3: "هدفي النهائي هو أن أصبح مهندس برمجيات عالمي المستوى.",
                 family_title: " <span>عائلتي</span>", 
-                family_father: "الأب", family_father_desc: "والدي هو دعمي المستمر وإلهامي الأكبر. لقد شجعني دائمًا على متابعة أحلامي.", 
-                family_mother: "الأم", family_mother_desc: "أمي هي أطيب روح تشكل حياتي بحبها اللامحدود. هي التي تسهر معي أثناء امتحاناتي.", 
-                family_brother: "الأخ", family_brother_desc: "أخي الصغير ليس مجرد شقيق بل أفضل صديق لي. نتشارك كل شيء.", 
+                family_father: "الأب", family_father_desc: "والدي هو دعمي المستمر وإلهامي الأكبر.", 
+                family_mother: "الأم", family_mother_desc: "أمي هي أطيب روح تشكل حياتي بحبها اللامحدود.", 
+                family_brother: "الأخ", family_brother_desc: "أخي الصغير ليس مجرد شقيق بل أفضل صديق لي.", 
                 school_title: " <span>تعليمي</span>", 
                 school_name: "مدرسة ميرزابور الثانوية", 
-                school_desc: "تأسست عام 1915، وهي من أعرق المدارس في تانغيل. كوني طالبًا في هذه المدرسة الأسطورية يملأني فخرًا كبيرًا. البيئة هنا تلهمني دائمًا لتجاوز حدودي.", 
-                school_btn: "🌐 زيارة موقع المدرسة →", footer_text: "© 2026 شاران تاج." 
+                school_desc: "تأسست عام 1915، وهي من أعرق المدارس في تانغيل.", 
+                school_btn: "🌐 زيارة موقع المدرسة →", 
+                contact_title: "دعنا <span>نتواصل</span>",
+                contact_desc: "هل لديك فكرة مشروع أو تريد فقط أن تقول مرحباً؟ لا تتردد في التواصل معي!",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 شاران تاج." 
             },
             es: { 
-                nav_about: "Acerca", nav_skills: "Habilidades", nav_journey: "Viaje", nav_family: "Familia", nav_school: "Escuela", nav_feed: "Social", 
-                hero_subtitle: "Desarrollador y Estudiante", hero_desc: "Un desarrollador apasionado y líder scout creando experiencias web modernas.", 
+                nav_about: "Acerca", nav_skills: "Habilidades", nav_journey: "Viaje", nav_family: "Familia", nav_school: "Escuela", nav_contact: "Contacto", nav_feed: "Social", 
+                hero_subtitle: "Desarrollador y Estudiante", 
+                hero_title: "Hola, soy <span>Sharan Taj.</span>",
+                hero_desc: "Un desarrollador apasionado y líder scout creando experiencias web modernas.", 
                 btn_explore: "Explorar", btn_feed: "Ver Feed", 
                 about_title: "Sobre <span>Mí</span>", 
-                about_h3_1: "¿Quién soy?", about_p_1: "Soy un entusiasta de la tecnología de 15 años de Mirzapur, Tangail. Actualmente estudio en Clase 9 (Ciencias). Tengo una profunda pasión por construir aplicaciones web y explorar el mundo digital. Mi viaje en la programación comenzó con una simple curiosidad. Hoy, esa curiosidad se ha convertido en una dedicación de por vida.", 
-                about_h3_2: "Líder Scout", about_p_2: "Como orgulloso Líder de Patrulla en Bangladesh Scouts, he aprendido disciplina, liderazgo y el verdadero valor de servir a la comunidad. El escultismo ha moldeado mi carácter y me ha enseñado a liderar un equipo con paciencia y responsabilidad. Aplico estas habilidades de liderazgo todos los días en mis estudios y proyectos.", 
+                about_h3_1: "¿Quién soy?", about_p_1: "Soy un entusiasta de la tecnología de 15 años de Mirzapur, Tangail. Actualmente estudio en Clase 9 (Ciencias).", 
+                about_h3_2: "Líder Scout", about_p_2: "Como orgulloso Líder de Patrulla en Bangladesh Scouts, he aprendido disciplina, liderazgo y el verdadero valor de servir a la comunidad.", 
                 skills_title: "Mis <span>Habilidades</span>", 
                 journey_title: "Mi <span>Viaje</span>",
-                journey_h3_1: "El Comienzo", journey_p_1: "Mi viaje al mundo de la tecnología comenzó cuando abrí un editor de código y escribí mi primera línea de HTML. Era una etiqueta simple, pero la sensación de crear algo de la nada fue mágica.",
-                journey_h3_2: "Aprendizaje Continuo", journey_p_2: "Creo firmemente en el aprendizaje permanente. Cada día intento aprender algo nuevo, ya sea un nuevo framework de JavaScript o una biblioteca de Python.",
-                journey_h3_3: "Metas Futuras", journey_p_3: "Mi objetivo final es convertirme en un Ingeniero de Software de clase mundial. Sueño con construir aplicaciones que marquen una diferencia real en la vida de las personas.",
+                journey_h3_1: "El Comienzo", journey_p_1: "Mi viaje al mundo de la tecnología comenzó cuando abrí un editor de código y escribí mi primera línea de HTML.",
+                journey_h3_2: "Aprendizaje Continuo", journey_p_2: "Creo firmemente en el aprendizaje permanente. Cada día intento aprender algo nuevo.",
+                journey_h3_3: "Metas Futuras", journey_p_3: "Mi objetivo final es convertirme en un Ingeniero de Software de clase mundial.",
                 family_title: "Mi <span>Familia</span>", 
-                family_father: "Padre", family_father_desc: "Mi padre es mi apoyo constante y mi mayor inspiración. Siempre me ha animado a perseguir mis sueños.", 
-                family_mother: "Madre", family_mother_desc: "Mi madre es el alma más bondadosa que da forma a mi vida con su amor infinito.", 
-                family_brother: "Hermano", family_brother_desc: "Mi hermano menor no es solo un hermano sino mi mejor amigo. Compartimos todo.", 
+                family_father: "Padre", family_father_desc: "Mi padre es mi apoyo constante y mi mayor inspiración.", 
+                family_mother: "Madre", family_mother_desc: "Mi madre es el alma más bondadosa que da forma a mi vida.", 
+                family_brother: "Hermano", family_brother_desc: "Mi hermano menor no es solo un hermano sino mi mejor amigo.", 
                 school_title: "Mi <span>Educación</span>", 
                 school_name: "Escuela Secundaria Mirzapur", 
-                school_desc: "Fundada en 1915, es una de las instituciones educativas más históricas y prestigiosas de Tangail. Ser estudiante de esta escuela legendaria me llena de inmenso orgullo.", 
-                school_btn: "🌐 Visitar Escuela →", footer_text: "© 2026 Sharan Taj." 
+                school_desc: "Fundada en 1915, es una de las instituciones educativas más históricas y prestigiosas de Tangail.", 
+                school_btn: "🌐 Visitar Escuela →", 
+                contact_title: "Vamos a <span>Conectar</span>",
+                contact_desc: "¿Tienes un proyecto en mente o solo quieres saludar? ¡No dudes en contactarme!",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 Sharan Taj." 
             },
             fr: { 
-                nav_about: "À propos", nav_skills: "Compétences", nav_journey: "Voyage", nav_family: "Famille", nav_school: "École", nav_feed: "Flux", 
-                hero_subtitle: "Développeur et Étudiant", hero_desc: "Un développeur passionné et chef scout créant des expériences web modernes.", 
+                nav_about: "À propos", nav_skills: "Compétences", nav_journey: "Voyage", nav_family: "Famille", nav_school: "École", nav_contact: "Contact", nav_feed: "Flux", 
+                hero_subtitle: "Développeur et Étudiant", 
+                hero_title: "Salut, je suis <span>Sharan Taj.</span>",
+                hero_desc: "Un développeur passionné et chef scout créant des expériences web modernes.", 
                 btn_explore: "Explorer", btn_feed: "Voir le Flux", 
                 about_title: "À <span>Propos</span>", 
-                about_h3_1: "Qui suis-je?", about_p_1: "Je suis un passionné de technologie de 15 ans de Mirzapur, Tangail. Actuellement en Classe 9 (Sciences). J'ai une profonde passion pour la création d'applications web et l'exploration du monde numérique. Mon parcours dans la programmation a commencé par une simple curiosité.", 
-                about_h3_2: "Chef Scout", about_p_2: "En tant que fier chef de patrouille aux Scouts du Bangladesh, j'ai appris la discipline, le leadership et la vraie valeur de servir la communauté. Le scoutisme a façonné mon caractère et m'a appris à diriger une équipe avec patience et responsabilité.", 
+                about_h3_1: "Qui suis-je?", about_p_1: "Je suis un passionné de technologie de 15 ans de Mirzapur, Tangail. Actuellement en Classe 9 (Sciences).", 
+                about_h3_2: "Chef Scout", about_p_2: "En tant que fier chef de patrouille aux Scouts du Bangladesh, j'ai appris la discipline, le leadership et la vraie valeur de servir la communauté.", 
                 skills_title: "Mes <span>Compétences</span>", 
                 journey_title: "Mon <span>Voyage</span>",
-                journey_h3_1: "Le Début", journey_p_1: "Mon voyage dans le monde de la technologie a commencé lorsque j'ai ouvert un éditeur de code et écrit ma toute première ligne de HTML. C'était une simple balise, mais le sentiment de créer quelque chose à partir de rien était magique.",
-                journey_h3_2: "Apprentissage Continu", journey_p_2: "Je crois fermement à l'apprentissage tout au long de la vie. Chaque jour, j'essaie d'apprendre quelque chose de nouveau, que ce soit un nouveau framework JavaScript ou une bibliothèque Python.",
-                journey_h3_3: "Objectifs Futurs", journey_p_3: "Mon objectif ultime est de devenir un ingénieur logiciel de classe mondiale. Je rêve de créer des applications qui font une véritable différence dans la vie des gens.",
+                journey_h3_1: "Le Début", journey_p_1: "Mon voyage dans le monde de la technologie a commencé lorsque j'ai ouvert un éditeur de code et écrit ma toute première ligne de HTML.",
+                journey_h3_2: "Apprentissage Continu", journey_p_2: "Je crois fermement à l'apprentissage tout au long de la vie. Chaque jour, j'essaie d'apprendre quelque chose de nouveau.",
+                journey_h3_3: "Objectifs Futurs", journey_p_3: "Mon objectif ultime est de devenir un ingénieur logiciel de classe mondiale.",
                 family_title: "Ma <span>Famille</span>", 
-                family_father: "Père", family_father_desc: "Mon père est mon soutien constant et ma plus grande inspiration. Il m'a toujours encouragé à poursuivre mes rêves.", 
-                family_mother: "Mère", family_mother_desc: "Ma mère est l'âme la plus gentille qui façonne ma vie avec son amour infini.", 
-                family_brother: "Frère", family_brother_desc: "Mon jeune frère n'est pas seulement un frère mais mon meilleur ami. Nous partageons tout.", 
+                family_father: "Père", family_father_desc: "Mon père est mon soutien constant et ma plus grande inspiration.", 
+                family_mother: "Mère", family_mother_desc: "Ma mère est l'âme la plus gentille qui façonne ma vie.", 
+                family_brother: "Frère", family_brother_desc: "Mon jeune frère n'est pas seulement un frère mais mon meilleur ami.", 
                 school_title: "Mon <span>Éducation</span>", 
                 school_name: "Lycée de Mirzapur", 
-                school_desc: "Fondé en 1915, c'est l'un des établissements d'enseignement les plus historiques et prestigieux de Tangail. Être étudiant dans cette école légendaire me remplit d'une immense fierté.", 
-                school_btn: "🌐 Visiter l'École →", footer_text: "© 2026 Sharan Taj." 
+                school_desc: "Fondé en 1915, c'est l'un des établissements d'enseignement les plus historiques et prestigieux de Tangail.", 
+                school_btn: "🌐 Visiter l'École →", 
+                contact_title: "Entrons en <span>Contact</span>",
+                contact_desc: "Vous avez un projet en tête ou vous voulez juste dire bonjour ? N'hésitez pas à me contacter !",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 Sharan Taj." 
             },
             de: { 
-                nav_about: "Über", nav_skills: "Fähigkeiten", nav_journey: "Reise", nav_family: "Familie", nav_school: "Schule", nav_feed: "Feed", 
-                hero_subtitle: "Entwickler & Student", hero_desc: "Ein leidenschaftlicher Entwickler und Pfadfinderleiter, der moderne Web-Erlebnisse schafft.", 
+                nav_about: "Über", nav_skills: "Fähigkeiten", nav_journey: "Reise", nav_family: "Familie", nav_school: "Schule", nav_contact: "Kontakt", nav_feed: "Feed", 
+                hero_subtitle: "Entwickler & Student", 
+                hero_title: "Hallo, ich bin <span>Sharan Taj.</span>",
+                hero_desc: "Ein leidenschaftlicher Entwickler und Pfadfinderleiter, der moderne Web-Erlebnisse schafft.", 
                 btn_explore: "Erkunden", btn_feed: "Feed ansehen", 
                 about_title: "Über <span>Mich</span>", 
-                about_h3_1: "Wer bin ich?", about_p_1: "Ich bin ein 15-jähriger Technikbegeisterter aus Mirzapur, Tangail. Derzeit besuche ich die Klasse 9 (Wissenschaft). Ich habe eine tiefe Leidenschaft für die Entwicklung von Webanwendungen und die Erkundung der digitalen Welt. Meine Reise in die Programmierung begann mit einfacher Neugier.", 
-                about_h3_2: "Pfadfinderleiter", about_p_2: "Als stolzer Patrouillenleiter bei Bangladesh Scouts habe ich Disziplin, Führung und den wahren Wert des Dienstes an der Gemeinschaft gelernt. Die Pfadfinderarbeit hat meinen Charakter geprägt und mir beigebracht, ein Team mit Geduld und Verantwortung zu führen.", 
+                about_h3_1: "Wer bin ich?", about_p_1: "Ich bin ein 15-jähriger Technikbegeisterter aus Mirzapur, Tangail. Derzeit besuche ich die Klasse 9 (Wissenschaft).", 
+                about_h3_2: "Pfadfinderleiter", about_p_2: "Als stolzer Patrouillenleiter bei Bangladesh Scouts habe ich Disziplin, Führung und den wahren Wert des Dienstes an der Gemeinschaft gelernt.", 
                 skills_title: "Meine <span>Fähigkeiten</span>", 
                 journey_title: "Meine <span>Reise</span>",
-                journey_h3_1: "Der Anfang", journey_p_1: "Meine Reise in die Welt der Technologie begann, als ich zum ersten Mal einen Code-Editor öffnete und meine allererste HTML-Zeile schrieb. Es war ein einfaches Überschriften-Tag, aber das Gefühl, etwas aus dem Nichts zu erschaffen, war magisch.",
-                journey_h3_2: "Kontinuierliches Lernen", journey_p_2: "Ich glaube fest an lebenslanges Lernen. Jeden Tag versuche ich, etwas Neues zu lernen, sei es ein neues JavaScript-Framework oder eine Python-Bibliothek.",
-                journey_h3_3: "Zukünftige Ziele", journey_p_3: "Mein ultimatives Ziel ist es, ein erstklassiger Softwareentwickler zu werden. Ich träume davon, Anwendungen zu entwickeln, die einen echten Unterschied im Leben der Menschen machen.",
+                journey_h3_1: "Der Anfang", journey_p_1: "Meine Reise in die Welt der Technologie begann, als ich zum ersten Mal einen Code-Editor öffnete und meine allererste HTML-Zeile schrieb.",
+                journey_h3_2: "Kontinuierliches Lernen", journey_p_2: "Ich glaube fest an lebenslanges Lernen. Jeden Tag versuche ich, etwas Neues zu lernen.",
+                journey_h3_3: "Zukünftige Ziele", journey_p_3: "Mein ultimatives Ziel ist es, ein erstklassiger Softwareentwickler zu werden.",
                 family_title: "Meine <span>Familie</span>", 
-                family_father: "Vater", family_father_desc: "Mein Vater ist meine ständige Unterstützung und meine größte Inspiration. Er hat mich immer ermutigt, meine Träume zu verfolgen.", 
-                family_mother: "Mutter", family_mother_desc: "Meine Mutter ist die netteste Seele, die mein Leben mit ihrer endlosen Liebe prägt.", 
-                family_brother: "Bruder", family_brother_desc: "Mein jüngerer Bruder ist nicht nur ein Geschwisterkind, sondern mein bester Freund. Wir teilen alles.", 
+                family_father: "Vater", family_father_desc: "Mein Vater ist meine ständige Unterstützung und meine größte Inspiration.", 
+                family_mother: "Mutter", family_mother_desc: "Meine Mutter ist die netteste Seele, die mein Leben prägt.", 
+                family_brother: "Bruder", family_brother_desc: "Mein jüngerer Bruder ist nicht nur ein Geschwisterkind, sondern mein bester Freund.", 
                 school_title: "Meine <span>Bildung</span>", 
                 school_name: "Mirzapur Gymnasium", 
-                school_desc: "Die 1915 gegründete Mirzapur Govt. S.K. Pilot Model High School ist eine der historischsten und prestigeträchtigsten Bildungseinrichtungen in Tangail. Schüler dieser legendären Schule zu sein, erfüllt mich mit großem Stolz.", 
-                school_btn: "🌐 Schule Besuchen →", footer_text: "© 2026 Sharan Taj." 
+                school_desc: "Die 1915 gegründete Mirzapur Govt. S.K. Pilot Model High School ist eine der historischsten und prestigeträchtigsten Bildungseinrichtungen in Tangail.", 
+                school_btn: "🌐 Schule Besuchen →", 
+                contact_title: "Lass uns <span>Verbinden</span>",
+                contact_desc: "Haben Sie ein Projekt im Sinn oder möchten Sie einfach nur Hallo sagen? Kontaktieren Sie mich!",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 Sharan Taj." 
             },
             ja: { 
-                nav_about: "私について", nav_skills: "スキル", nav_journey: "旅", nav_family: "家族", nav_school: "学校", nav_feed: "フィード", 
-                hero_subtitle: "開発者＆学生", hero_desc: "モダンなウェブ体験を構築する情熱的な開発者兼スカウトリーダー。", 
+                nav_about: "私について", nav_skills: "スキル", nav_journey: "旅", nav_family: "家族", nav_school: "学校", nav_contact: "連絡先", nav_feed: "フィード", 
+                hero_subtitle: "開発者＆学生", 
+                hero_title: "こんにちは、<span>シャラン・タージ</span>です。",
+                hero_desc: "モダンなウェブ体験を構築する情熱的な開発者兼スカウトリーダー。", 
                 btn_explore: "探索する", btn_feed: "フィードへ", 
                 about_title: "私に<span>ついて</span>", 
-                about_h3_1: "私は誰？", about_p_1: "私はミルザプール、タンガイル出身の15歳のテクノロジー愛好家です。現在、9年生（理科）です。ウェブアプリケーションの構築とデジタル世界の探求に深い情熱を持っています。私のプログラミングの旅は、画面の裏側で物事がどのように機能するかという単純な好奇心から始まりました。", 
-                about_h3_2: "スカウトリーダー", about_p_2: "バングラデシュスカウトの誇り高きパトロールリーダーとして、私は規律、リーダーシップ、そして地域社会に奉仕することの真の価値を学びました。スカウト活動は私の性格を形成し、忍耐と責任を持ってチームを率いる方法を教えてくれました。", 
+                about_h3_1: "私は誰？", about_p_1: "私はミルザプール、タンガイル出身の15歳のテクノロジー愛好家です。現在、9年生（理科）です。", 
+                about_h3_2: "スカウトリーダー", about_p_2: "バングラデシュスカウトの誇り高きパトロールリーダーとして、私は規律、リーダーシップを学びました。", 
                 skills_title: "私の<span>スキル</span>", 
                 journey_title: "私の<span>旅</span>",
-                journey_h3_1: "始まり", journey_p_1: "テクノロジーの世界への私の旅は、初めてコードエディタを開き、HTMLの最初の行を書いたときに始まりました。それは単純な見出しタグでしたが、何もないところから何かを作り出す感覚は魔法のようでした。",
-                journey_h3_2: "継続的な学習", journey_p_2: "私は生涯学習を固く信じています。毎日、新しいJavaScriptフレームワークであれ、Pythonライブラリであれ、何か新しいことを学ぶようにしています。",
-                journey_h3_3: "将来の目標", journey_p_3: "私の最終目標は、世界クラスのソフトウェアエンジニアになることです。人々の生活に真の違いを生み出すアプリケーションを構築することを夢見ています。",
+                journey_h3_1: "始まり", journey_p_1: "テクノロジーの世界への私の旅は、初めてコードエディタを開き、HTMLの最初の行を書いたときに始まりました。",
+                journey_h3_2: "継続的な学習", journey_p_2: "私は生涯学習を固く信じています。毎日、何か新しいことを学ぶようにしています。",
+                journey_h3_3: "将来の目標", journey_p_3: "私の最終目標は、世界クラスのソフトウェアエンジニアになることです。",
                 family_title: "私の<span>家族</span>", 
-                family_father: "父", family_father_desc: "父は私の絶え間ない支えであり、最大のインスピレーションです。いつも夢を追いかけるように励ましてくれます。", 
-                family_mother: "母", family_mother_desc: "母は無限の愛で私の人生を形作る最も優しい人です。試験の間、私と一緒に起きていてくれます。", 
-                family_brother: "弟", family_brother_desc: "弟は単なる兄弟ではなく、私の親友です。秘密からビデオゲームまで何でも共有しています。", 
+                family_father: "父", family_father_desc: "父は私の絶え間ない支えであり、最大のインスピレーションです。", 
+                family_mother: "母", family_mother_desc: "母は無限の愛で私の人生を形作る最も優しい人です。", 
+                family_brother: "弟", family_brother_desc: "弟は単なる兄弟ではなく、私の親友です。", 
                 school_title: "私の<span>教育</span>", 
                 school_name: "ミルザプール政府S.K.パイロットモデル高校", 
-                school_desc: "1915年に設立されたミルザプール政府S.K.パイロットモデル高校は、タンガイルで最も歴史があり、権威ある教育機関の一つです。この伝説的な学校の生徒であることは、私に大きな誇りを与えます。", 
-                school_btn: "🌐 学校サイトへ →", footer_text: "© 2026 シャラン・タージ。" 
+                school_desc: "1915年に設立されたミルザプール政府S.K.パイロットモデル高校は、タンガイルで最も歴史があり、権威ある教育機関の一つです。", 
+                school_btn: "🌐 学校サイトへ →", 
+                contact_title: "つながり<span>ましょう</span>",
+                contact_desc: "プロジェクトのアイデアがありますか、それともただこんにちはと言いたいだけですか？お気軽にご連絡ください！",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 シャラン・タージ。" 
             },
             ru: { 
-                nav_about: "Обо мне", nav_skills: "Навыки", nav_journey: "Путь", nav_family: "Семья", nav_school: "Школа", nav_feed: "Лента", 
-                hero_subtitle: "Разработчик и Студент", hero_desc: "Страстный разработчик и скаут-лидер, создающий современные веб-интерфейсы.", 
+                nav_about: "Обо мне", nav_skills: "Навыки", nav_journey: "Путь", nav_family: "Семья", nav_school: "Школа", nav_contact: "Контакты", nav_feed: "Лента", 
+                hero_subtitle: "Разработчик и Студент", 
+                hero_title: "Привет, я <span>Шаран Тадж.</span>",
+                hero_desc: "Страстный разработчик и скаут-лидер, создающий современные веб-интерфейсы.", 
                 btn_explore: "Исследовать", btn_feed: "Смотреть Ленту", 
                 about_title: "Обо <span>мне</span>", 
-                about_h3_1: "Кто я?", about_p_1: "Я 15-летний энтузиаст технологий из Мирзапура, Тангайл. Учусь в 9 классе (наука). У меня глубокая страсть к созданию веб-приложений и исследованию цифрового мира. Мой путь в программирование начался с простого любопытства о том, как все работает за экраном.", 
-                about_h3_2: "Скаут-Лидер", about_p_2: "Как гордый лидер патруля в скаутах Бангладеш, я научился дисциплине, лидерству и истинной ценности служения обществу. Скаутинг сформировал мой характер и научил меня руководить командой с терпением и ответственностью.", 
+                about_h3_1: "Кто я?", about_p_1: "Я 15-летний энтузиаст технологий из Мирзапура, Тангайл. Учусь в 9 классе (наука).", 
+                about_h3_2: "Скаут-Лидер", about_p_2: "Как гордый лидер патруля в скаутах Бангладеш, я научился дисциплине, лидерству и истинной ценности служения обществу.", 
                 skills_title: "Мои <span>Навыки</span>", 
                 journey_title: "Мой <span>Путь</span>",
-                journey_h3_1: "Начало", journey_p_1: "Мой путь в мир технологий начался, когда я впервые открыл редактор кода и написал свою первую строку HTML. Это был простой тег заголовка, но ощущение создания чего-то из ничего было волшебным.",
-                journey_h3_2: "Непрерывное обучение", journey_p_2: "Я твердо верю в обучение на протяжении всей жизни. Каждый день я стараюсь узнать что-то новое, будь то новый фреймворк JavaScript или библиотека Python.",
-                journey_h3_3: "Цели на будущее", journey_p_3: "Моя конечная цель — стать разработчиком программного обеспечения мирового класса. Я мечтаю создавать приложения, которые действительно меняют жизнь людей к лучшему.",
+                journey_h3_1: "Начало", journey_p_1: "Мой путь в мир технологий начался, когда я впервые открыл редактор кода и написал свою первую строку HTML.",
+                journey_h3_2: "Непрерывное обучение", journey_p_2: "Я твердо верю в обучение на протяжении всей жизни. Каждый день я стараюсь узнать что-то новое.",
+                journey_h3_3: "Цели на будущее", journey_p_3: "Моя конечная цель — стать разработчиком программного обеспечения мирового класса.",
                 family_title: "Моя <span>Семья</span>", 
-                family_father: "Отец", family_father_desc: "Мой отец — моя постоянная поддержка и величайшее вдохновение. Он всегда поощрял меня следовать своим мечтам.", 
-                family_mother: "Мать", family_mother_desc: "Моя мама — самая добрая душа, которая формирует мою жизнь своей бесконечной любовью.", 
-                family_brother: "Брат", family_brother_desc: "Мой младший брат — не просто брат, а мой лучший друг. Мы делим все вместе.", 
+                family_father: "Отец", family_father_desc: "Мой отец — моя постоянная поддержка и величайшее вдохновение.", 
+                family_mother: "Мать", family_mother_desc: "Моя мама — самая добрая душа, которая формирует мою жизнь.", 
+                family_brother: "Брат", family_brother_desc: "Мой младший брат — не просто брат, а мой лучший друг.", 
                 school_title: "Мое <span>Образование</span>", 
                 school_name: "Школа Мирзапура", 
-                school_desc: "Основанная в 1915 году, Mirzapur Govt. S.K. Pilot Model High School является одним из самых исторических и престижных учебных заведений Тангайла. Быть учеником этой легендарной школы — огромная гордость.", 
-                school_btn: "🌐 Сайт Школы →", footer_text: "© 2026 Шаран Тадж." 
+                school_desc: "Основанная в 1915 году, Mirzapur Govt. S.K. Pilot Model High School является одним из самых исторических и престижных учебных заведений Тангайла.", 
+                school_btn: "🌐 Сайт Школы →", 
+                contact_title: "Давайте <span>Свяжемся</span>",
+                contact_desc: "Есть идея проекта или просто хотите поздороваться? Не стесняйтесь обращаться ко мне!",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 Шаран Тадж." 
             },
             zh: { 
-                nav_about: "关于", nav_skills: "技能", nav_journey: "旅程", nav_family: "家庭", nav_school: "学校", nav_feed: "社交", 
-                hero_subtitle: "开发者与学生", hero_desc: "一位充满激情的开发者兼童军领袖，致力于构建现代网络体验。", 
+                nav_about: "关于", nav_skills: "技能", nav_journey: "旅程", nav_family: "家庭", nav_school: "学校", nav_contact: "联系", nav_feed: "社交", 
+                hero_subtitle: "开发者与学生", 
+                hero_title: "你好，我是<span>沙兰·塔吉。</span>",
+                hero_desc: "一位充满激情的开发者兼童军领袖，致力于构建现代网络体验。", 
                 btn_explore: "探索", btn_feed: "访问社交", 
                 about_title: "关于<span>我</span>", 
-                about_h3_1: "我是谁？", about_p_1: "我是来自米尔扎普尔、坦盖尔的15岁技术爱好者。目前在九年级（理科）就读。我对构建网络应用程序和探索数字世界有着深厚的热情。我的编程之旅始于对屏幕背后事物运作方式的好奇。", 
-                about_h3_2: "童军领袖", about_p_2: "作为孟加拉国童军自豪的巡逻队长，我学会了纪律、领导力以及服务社区的真谛。童军活动塑造了我的性格，并教会了我如何以耐心和责任心带领团队。", 
+                about_h3_1: "我是谁？", about_p_1: "我是来自米尔扎普尔、坦盖尔的15岁技术爱好者。目前在九年级（理科）就读。", 
+                about_h3_2: "童军领袖", about_p_2: "作为孟加拉国童军自豪的巡逻队长，我学会了纪律、领导力以及服务社区的真谛。", 
                 skills_title: "我的<span>技能</span>", 
                 journey_title: "我的<span>旅程</span>",
-                journey_h3_1: "开始", journey_p_1: "我的科技之旅始于第一次打开代码编辑器并写下第一行 HTML。那只是一个简单的标题标签，但凭空创造事物的感觉却非常神奇。",
-                journey_h3_2: "持续学习", journey_p_2: "我坚信终身学习。每天我都会尝试学习新东西，无论是新的 JavaScript 框架还是 Python 库。",
-                journey_h3_3: "未来目标", journey_p_3: "我的最终目标是成为一名世界级的软件工程师。我梦想构建能真正改变人们生活的应用程序。",
+                journey_h3_1: "开始", journey_p_1: "我的科技之旅始于第一次打开代码编辑器并写下第一行 HTML。",
+                journey_h3_2: "持续学习", journey_p_2: "我坚信终身学习。每天我都会尝试学习新东西。",
+                journey_h3_3: "未来目标", journey_p_3: "我的最终目标是成为一名世界级的软件工程师。",
                 family_title: "我的<span>家庭</span>", 
-                family_father: "父亲", family_father_desc: "我的父亲是我坚定的支持者和最大的灵感来源。他总是鼓励我追求梦想。", 
+                family_father: "父亲", family_father_desc: "我的父亲是我坚定的支持者和最大的灵感来源。", 
                 family_mother: "母亲", family_mother_desc: "我的母亲是最善良的人，她用无尽的爱塑造了我的生活。", 
-                family_brother: "兄弟", family_brother_desc: "我的弟弟不仅是兄弟，更是我最好的朋友。我们分享一切。", 
+                family_brother: "兄弟", family_brother_desc: "我的弟弟不仅是兄弟，更是我最好的朋友。", 
                 school_title: "我的<span>教育</span>", 
                 school_name: "米尔扎普尔政府S.K.试点模范高中", 
-                school_desc: "米尔扎普尔政府S.K.试点模范高中成立于1915年，是坦盖尔最具历史底蕴和声望的教育机构之一。作为这所传奇学校的学生，我感到无比自豪。", 
-                school_btn: "🌐 访问学校网站 →", footer_text: "© 2026 沙兰·塔吉。" 
+                school_desc: "米尔扎普尔政府S.K.试点模范高中成立于1915年，是坦盖尔最具历史底蕴和声望的教育机构之一。", 
+                school_btn: "🌐 访问学校网站 →", 
+                contact_title: "让我们<span>联系</span>",
+                contact_desc: "有项目想法还是只想打个招呼？随时联系我！",
+                contact_btn: "✉️ sharantajst@gmail.com",
+                footer_text: "© 2026 沙兰·塔吉。" 
             }
         };
 
