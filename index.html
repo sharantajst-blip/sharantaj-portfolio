@@ -22,149 +22,136 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
         html { scroll-behavior: smooth; }
         
-        /* 🔴 বডি এবং গ্লোবাল ফন্ট সাইজ অনেক বড় করা হয়েছে */
-        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; font-size: 22px; }
+        /* 🔴 লেখা আগের মতো নরমাল সাইজ করা হয়েছে */
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.7; font-size: 16px; }
 
-        /* Particle Background */
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
         /* Navbar */
         nav {
-            position: fixed; top: 0; width: 100%; padding: 25px 8%;
+            position: fixed; top: 0; width: 100%; padding: 20px 8%;
             display: flex; justify-content: space-between; align-items: center;
             background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border); z-index: 1000;
         }
-        .logo { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -1px; }
         .logo span { color: var(--primary); }
-        .nav-links { display: flex; gap: 35px; align-items: center; }
-        .nav-links a { color: var(--muted); text-decoration: none; font-size: 1.2rem; font-weight: 600; transition: 0.3s; }
-        .nav-links a:hover { color: var(--text); text-shadow: 0 0 15px var(--primary); }
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 1rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--text); text-shadow: 0 0 10px var(--primary); }
         
         /* Language Selector */
         .lang-select {
-            background: transparent; color: var(--text); border: 2px solid var(--border);
-            padding: 10px 15px; border-radius: 10px; font-family: 'Inter'; font-size: 1.1rem;
+            background: transparent; color: var(--text); border: 1px solid var(--border);
+            padding: 8px 12px; border-radius: 8px; font-family: 'Inter'; font-size: 0.95rem;
             cursor: pointer; outline: none; transition: 0.3s; font-weight: 600;
         }
         .lang-select:hover { border-color: var(--primary); }
         .lang-select option { background: var(--bg); color: var(--text); }
 
         /* Hero Section */
-        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 150px 8% 50px 8%; gap: 60px; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 120px 8% 50px 8%; gap: 50px; }
         .hero-content { flex: 1.2; }
         
-        .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.6rem; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
-        .hero-subtitle::before { content: ''; width: 60px; height: 4px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+        .hero-subtitle::before { content: ''; width: 50px; height: 3px; background: var(--primary); box-shadow: 0 0 15px var(--primary); }
         
-        /* 🔴 হিরো টাইটেল অনেক বড় */
-        .hero h1 { font-size: 7rem; font-weight: 900; line-height: 1.1; letter-spacing: -3px; margin-bottom: 30px; }
+        .hero h1 { font-size: 4.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -2px; margin-bottom: 25px; }
         .hero h1 span { background: linear-gradient(135deg, #fff, #818cf8, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         
-        /* 🔴 টাইপিং টেক্সট বড় */
-        .typing-text { color: var(--muted); font-size: 1.8rem; max-width: 750px; margin-bottom: 50px; height: 100px; font-weight: 400; line-height: 1.5;}
-        .cursor { display: inline-block; width: 4px; background-color: var(--primary); animation: blink 1s infinite; }
+        .typing-text { color: var(--muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 40px; height: 80px; font-weight: 400; }
+        .cursor { display: inline-block; width: 3px; background-color: var(--primary); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .btn-group { display: flex; gap: 25px; flex-wrap: wrap; }
-        .btn { padding: 20px 45px; border-radius: 15px; font-weight: 800; text-decoration: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.3rem; letter-spacing: 1px; }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 30px var(--primary-glow); }
-        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 50px var(--primary-glow); }
-        .btn-secondary { background: transparent; color: var(--text); border: 3px solid var(--border); }
-        .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-5px); }
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn { padding: 15px 32px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.3s; font-size: 1.05rem; }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 10px 30px var(--primary-glow); }
+        .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-4px); }
 
-        /* 3D Character (Using User's Image) */
-        .hero-character { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; }
-        
+        /* 3D Character Frame */
+        .hero-character { flex: 0.8; display: flex; justify-content: center; align-items: center; position: relative; }
         .character-frame {
-            position: relative; width: 100%; max-width: 450px; aspect-ratio: 1/1;
-            border-radius: 50%; padding: 10px;
+            position: relative; width: 100%; max-width: 380px; aspect-ratio: 1/1;
+            border-radius: 50%; padding: 8px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             animation: float 6s ease-in-out infinite;
-            box-shadow: 0 0 60px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
             z-index: 2;
         }
-        
         .character-img {
             width: 100%; height: 100%; object-fit: cover;
             border-radius: 50%; background: var(--bg);
-            border: 5px solid var(--bg); /* Inner border */
+            border: 4px solid var(--bg);
         }
-        
         .character-glow {
             position: absolute; width: 120%; height: 120%;
             background: radial-gradient(circle, var(--secondary) 0%, transparent 60%);
             opacity: 0.4; z-index: 1; border-radius: 50%;
             animation: pulse 4s ease-in-out infinite alternate;
         }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
         @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.2; } 100% { transform: scale(1.1); opacity: 0.5; } }
 
         /* Sections */
-        section { padding: 150px 8%; }
+        section { padding: 100px 8%; }
         
-        /* 🔴 সেকশন টাইটেল অনেক বড় */
-        .section-title { font-size: 4.5rem; font-weight: 900; margin-bottom: 70px; letter-spacing: -2px; }
-        .section-title span { color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); }
+        .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
+        .section-title span { color: var(--primary); }
 
-        .reveal { opacity: 0; transform: translateY(80px) scale(0.95); transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal { opacity: 0; transform: translateY(50px) scale(0.98); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
         
         /* 3D Tilt Cards */
         .card {
             background: var(--card-bg); border: 1px solid var(--border);
-            padding: 60px; border-radius: 30px; position: relative;
-            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 24px; position: relative;
+            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(10px);
             transform-style: preserve-3d;
         }
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.08), transparent 40%);
-            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 30px;
+            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 24px;
         }
         .card:hover::before { opacity: 1; }
-        .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 40px 80px rgba(0,0,0,0.7); }
+        .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
         
-        .card-icon { font-size: 4rem; margin-bottom: 30px; transform: translateZ(40px); }
-        .card h3 { font-size: 2.5rem; margin-bottom: 20px; font-weight: 800; transform: translateZ(30px); letter-spacing: -1px; }
-        /* 🔴 কার্ডের ভেতরের লেখা বড় */
-        .card p { color: var(--muted); font-size: 1.5rem; transform: translateZ(20px); line-height: 1.8; }
-        .card a { color: var(--primary); text-decoration: none; font-weight: 800; display: inline-block; margin-top: 30px; transition: 0.3s; font-size: 1.4rem;}
-        .card a:hover { text-shadow: 0 0 20px var(--primary); transform: translateX(10px); }
+        .card-icon { font-size: 2.5rem; margin-bottom: 20px; transform: translateZ(30px); }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 700; transform: translateZ(20px); }
+        /* 🔴 লেখার পরিমাণ বাড়ানো হয়েছে, লাইন স্পেসিং ঠিক রাখা হয়েছে */
+        .card p { color: var(--muted); font-size: 1.05rem; transform: translateZ(10px); line-height: 1.8; text-align: justify; }
+        .card a { color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 20px; transition: 0.3s; font-size: 1.05rem;}
+        .card a:hover { text-shadow: 0 0 10px var(--primary); transform: translateX(5px); }
 
-        /* Skills */
-        .skills-container { display: flex; flex-wrap: wrap; gap: 25px; }
+        .skills-container { display: flex; flex-wrap: wrap; gap: 15px; }
         .skill-pill {
-            background: rgba(99, 102, 241, 0.1); border: 2px solid rgba(99, 102, 241, 0.4);
-            padding: 15px 40px; border-radius: 50px; font-weight: 800; color: #a5b4fc;
-            transition: 0.3s; font-size: 1.5rem; letter-spacing: 1px;
+            background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 10px 25px; border-radius: 50px; font-weight: 600; color: #a5b4fc;
+            transition: 0.3s; font-size: 1rem;
         }
-        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.1); box-shadow: 0 0 30px var(--primary-glow); }
+        .skill-pill:hover { background: var(--primary); color: #fff; transform: scale(1.05); box-shadow: 0 0 20px var(--primary-glow); }
 
-        footer { text-align: center; padding: 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1.3rem; font-weight: 600;}
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 1rem; font-weight: 500;}
 
-        /* Responsive adjustments */
-        @media (max-width: 1200px) {
-            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; gap: 30px; }
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 120px; gap: 40px; }
             .hero-subtitle { justify-content: center; }
-            .hero h1 { font-size: 5rem; }
-            .typing-text { margin: 0 auto 40px auto; font-size: 1.5rem; height: 80px; }
+            .hero h1 { font-size: 3.5rem; }
+            .typing-text { margin: 0 auto 30px auto; height: 100px; }
             .btn-group { justify-content: center; }
-            .character-frame { max-width: 350px; }
+            .character-frame { max-width: 300px; }
             .grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3.5rem; }
+            .hero h1 { font-size: 3rem; }
             .nav-links { display: none; }
             .hero, section { padding-left: 5%; padding-right: 5%; }
-            .section-title { font-size: 3rem; }
-            .card { padding: 40px 30px; }
-            .card p { font-size: 1.2rem; }
-            .card h3 { font-size: 2rem; }
-            .character-frame { max-width: 280px; }
-            .btn { padding: 15px 30px; font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .card { padding: 30px 20px; }
         }
     </style>
 </head>
@@ -224,12 +211,12 @@
             <div class="card reveal tilt">
                 <div class="card-icon">👤</div>
                 <h3 data-i18n="about_h3_1">Who am I?</h3>
-                <p data-i18n="about_p_1">I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.</p>
+                <p data-i18n="about_p_1">I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world. My journey into programming started with a simple curiosity about how things work behind the screen. Today, that curiosity has grown into a lifelong dedication to learning new technologies and solving real-world problems through code. I believe that technology can change lives, and I want to be at the forefront of that change.</p>
             </div>
             <div class="card reveal tilt" style="transition-delay: 100ms;">
                 <div class="card-icon">⚜️</div>
                 <h3 data-i18n="about_h3_2">Scout Leader</h3>
-                <p data-i18n="about_p_2">As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.</p>
+                <p data-i18n="about_p_2">As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the true value of serving the community. Scouting has shaped my character and taught me how to lead a team with patience and responsibility. Whether it's organizing a camp or helping a fellow scout, I always try to give my best. These leadership skills are not just limited to my scouting life; I apply them every day in my academics, my coding projects, and my relationships with others.</p>
             </div>
         </div>
     </section>
@@ -251,15 +238,15 @@
         <div class="grid">
             <div class="card reveal tilt">
                 <h3 data-i18n="family_father">Father</h3>
-                <p><strong>Sohel Mohsin</strong><br><span data-i18n="family_father_desc">My constant support and inspiration.</span></p>
+                <p><strong>Sohel Mohsin</strong><br><span data-i18n="family_father_desc">My father is my constant support and biggest inspiration. He has always encouraged me to pursue my dreams and taught me the values of hard work and honesty. His guidance helps me navigate through life's challenges.</span></p>
             </div>
             <div class="card reveal tilt" style="transition-delay: 100ms;">
                 <h3 data-i18n="family_mother">Mother</h3>
-                <p><strong>Fahmida Taj</strong><br><span data-i18n="family_mother_desc">The kindest soul who shapes my life.</span></p>
+                <p><strong>Fahmida Taj</strong><br><span data-i18n="family_mother_desc">My mother is the kindest soul who shapes my life with her endless love and care. She is the one who stays awake with me during my exams and celebrates my smallest victories. Her sacrifices and prayers are the foundation of my success.</span></p>
             </div>
             <div class="card reveal tilt" style="transition-delay: 200ms;">
                 <h3 data-i18n="family_brother">Brother</h3>
-                <p><strong>Shayan Taj</strong><br><span data-i18n="family_brother_desc">My younger brother and my best friend.</span></p>
+                <p><strong>Shayan Taj</strong><br><span data-i18n="family_brother_desc">My younger brother is not just a sibling but my best friend. We share everything from secrets to video games. He brings immense joy to our home, and I always try to be a good role model for him.</span></p>
             </div>
         </div>
     </section>
@@ -268,7 +255,7 @@
         <h2 class="section-title reveal" data-i18n="school_title">My <span>Education</span></h2>
         <div class="card reveal tilt" style="max-width: 900px;">
             <h3 data-i18n="school_name">Mirzapur Govt. S.K. Pilot Model High School</h3>
-            <p data-i18n="school_desc">Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.</p>
+            <p data-i18n="school_desc">Established in 1915, Mirzapur Govt. S.K. Pilot Model High School is one of the most historic and prestigious educational institutions in Tangail. Being a student of such a legendary school fills me with immense pride. The environment here constantly inspires me to push my boundaries and excel in both academics and extracurricular activities. The rich history of this institution motivates me to leave my own mark in the world.</p>
             <a href="https://mgskpmhs.edu.bd/" target="_blank" data-i18n="school_btn">🌐 Visit School Website →</a>
         </div>
     </section>
@@ -284,7 +271,7 @@
 
     <script>
         // ==========================================
-        // 1. 10 Languages Translation Dictionary
+        // 1. 10 Languages Expanded Translation Dictionary
         // ==========================================
         const translations = {
             en: {
@@ -293,46 +280,174 @@
                 hero_desc: "A passionate developer and scout leader crafting modern web experiences.",
                 btn_explore: "Explore My World", btn_feed: "Visit Feed",
                 about_title: "About <span>Me</span>",
-                about_h3_1: "Who am I?", about_p_1: "I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world.",
-                about_h3_2: "Scout Leader", about_p_2: "As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the value of serving the community. It shapes my character every day.",
+                about_h3_1: "Who am I?", about_p_1: "I am a 15-year-old tech enthusiast from Mirzapur, Tangail. Currently studying in Class 9 (Science), I have a deep passion for building web applications and exploring the digital world. My journey into programming started with a simple curiosity about how things work behind the screen. Today, that curiosity has grown into a lifelong dedication to learning new technologies and solving real-world problems through code. I believe that technology can change lives, and I want to be at the forefront of that change.",
+                about_h3_2: "Scout Leader", about_p_2: "As a proud Patrol Leader in Bangladesh Scouts, I have learned discipline, leadership, and the true value of serving the community. Scouting has shaped my character and taught me how to lead a team with patience and responsibility. Whether it's organizing a camp or helping a fellow scout, I always try to give my best. These leadership skills are not just limited to my scouting life; I apply them every day in my academics, my coding projects, and my relationships with others.",
                 skills_title: "My <span>Skills</span>",
                 family_title: "My <span>Family</span>",
-                family_father: "Father", family_father_desc: "My constant support and inspiration.",
-                family_mother: "Mother", family_mother_desc: "The kindest soul who shapes my life.",
-                family_brother: "Brother", family_brother_desc: "My younger brother and my best friend.",
+                family_father: "Father", family_father_desc: "My father is my constant support and biggest inspiration. He has always encouraged me to pursue my dreams and taught me the values of hard work and honesty. His guidance helps me navigate through life's challenges.",
+                family_mother: "Mother", family_mother_desc: "My mother is the kindest soul who shapes my life with her endless love and care. She is the one who stays awake with me during my exams and celebrates my smallest victories. Her sacrifices and prayers are the foundation of my success.",
+                family_brother: "Brother", family_brother_desc: "My younger brother is not just a sibling but my best friend. We share everything from secrets to video games. He brings immense joy to our home, and I always try to be a good role model for him.",
                 school_title: "My <span>Education</span>",
                 school_name: "Mirzapur Govt. S.K. Pilot Model High School",
-                school_desc: "Established in 1915, this is one of the most historic and prestigious schools in Tangail. I am proud to be a student here.",
+                school_desc: "Established in 1915, Mirzapur Govt. S.K. Pilot Model High School is one of the most historic and prestigious educational institutions in Tangail. Being a student of such a legendary school fills me with immense pride. The environment here constantly inspires me to push my boundaries and excel in both academics and extracurricular activities. The rich history of this institution motivates me to leave my own mark in the world.",
                 school_btn: "🌐 Visit School Website →",
                 footer_text: "© 2026 Sharan Taj. Designed with ❤️"
             },
             bn: {
                 nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_family: "পরিবার", nav_school: "বিদ্যালয়", nav_feed: "সোশ্যাল ফিড",
                 hero_subtitle: "সফটওয়্যার ডেভেলপার এবং শিক্ষার্থী",
-                hero_desc: "আধুনিক ওয়েব অ্যানিমেশন তৈরি করতে ভালোবাসি।",
+                hero_desc: "আমি একজন প্রযুক্তিপ্রেমী এবং আধুনিক ওয়েবসাইট তৈরি করতে ভালোবাসি।",
                 btn_explore: "আমার জগৎ দেখুন", btn_feed: "ফিডে যান",
                 about_title: "আমার <span>পরিচিতি</span>",
-                about_h3_1: "আমি কে?", about_p_1: "আমি মির্জাপুর, টাঙ্গাইলের একজন ১৫ বছর বয়সী প্রযুক্তি প্রেমী। বর্তমানে নবম শ্রেণীতে (বিজ্ঞান) পড়ছি। ওয়েবসাইট তৈরি করতে আমার ভীষণ ভালো লাগে।",
-                about_h3_2: "স্কাউট লিডার", about_p_2: "বাংলাদেশ স্কাউটসের একজন গর্বিত পেট্রোল লিডার হিসেবে আমি শৃঙ্খলা, নেতৃত্ব এবং সমাজসেবার মূল্য শিখেছি।",
+                about_h3_1: "আমি কে?", about_p_1: "আমি মির্জাপুর, টাঙ্গাইলের একজন ১৫ বছর বয়সী প্রযুক্তি প্রেমী। বর্তমানে নবম শ্রেণীতে (বিজ্ঞান) পড়ছি। ওয়েবসাইট তৈরি এবং ডিজিটাল জগৎ explore করতে আমার ভীষণ ভালো লাগে। পর্দার আড়ালে জিনিসগুলো কীভাবে কাজ করে, সেই কৌতূহল থেকেই আমার প্রোগ্রামিং জগতে পদচারণা। আজ সেই কৌতূহল নতুন প্রযুক্তি শেখা এবং কোডের মাধ্যমে বাস্তব সমস্যা সমাধানের এক আজীবন dedication-এ পরিণত হয়েছে। আমি বিশ্বাস করি প্রযুক্তি জীবন বদলে দিতে পারে, এবং আমি সেই পরিবর্তনের অংশ হতে চাই।",
+                about_h3_2: "স্কাউট লিডার", about_p_2: "বাংলাদেশ স্কাউটসের একজন গর্বিত পেট্রোল লিডার হিসেবে আমি শৃঙ্খলা, নেতৃত্ব এবং সমাজসেবার প্রকৃত মূল্য শিখেছি। স্কাউটিং আমার চরিত্র গঠন করেছে এবং ধৈর্য ও দায়িত্বের সাথে একটি দলকে কীভাবে পরিচালনা করতে হয় তা শিখিয়েছে। ক্যাম্প আয়োজন হোক বা fellow scout-কে সাহায্য করা, আমি সবসময় আমার সর্বোচ্চটা দেওয়ার চেষ্টা করি। এই নেতৃত্বের গুণাবলী শুধু স্কাউটিংয়েই সীমাবদ্ধ নয়; আমি প্রতিদিন আমার পড়াশোনা, কোডিং প্রকল্প এবং অন্যদের সাথে আমার সম্পর্কে এগুলো প্রয়োগ করি।",
                 skills_title: "আমার <span>দক্ষতা</span>",
                 family_title: "আমার <span>পরিবার</span>",
-                family_father: "বাবা", family_father_desc: "আমার অবিচল সমর্থন ও প্রেরণা।",
-                family_mother: "মা", family_mother_desc: "সবচেয়ে দয়ালু আত্মা যিনি আমার জীবন গড়ে তোলেন।",
-                family_brother: "ভাই", family_brother_desc: "আমার ছোট ভাই এবং আমার সেরা বন্ধু।",
+                family_father: "বাবা", family_father_desc: "আমার বাবা আমার অবিচল সমর্থন এবং সবচেয়ে বড় প্রেরণা। তিনি সবসময় আমার স্বপ্ন অনুসরণ করতে উৎসাহিত করেছেন এবং আমাকে কঠোর পরিশ্রম ও সততার মূল্য শিখিয়েছেন। তাঁর নির্দেশনা আমাকে জীবনের চ্যালেঞ্জগুলো মোকাবেলা করতে সাহায্য করে।",
+                family_mother: "মা", family_mother_desc: "আমার মা সবচেয়ে দয়ালু আত্মা, যিনি তাঁর অন্তহীন ভালোবাসা ও যত্ন দিয়ে আমার জীবন গড়ে তোলেন। তিনিই পরীক্ষার সময় আমার সাথে জেগে থাকেন এবং আমার ছোট ছোট জয়গুলো উদযাপন করেন। তাঁর ত্যাগ ও প্রার্থনাই আমার সফলতার ভিত্তি।",
+                family_brother: "ভাই", family_brother_desc: "আমার ছোট ভাই শুধু একজন সহোদর নয়, আমার সেরা বন্ধু। আমরা গোপন কথা থেকে শুরু করে ভিডিও গেমস—সবকিছু শেয়ার করি। সে আমাদের ঘরে অপরিসীম আনন্দ নিয়ে আসে, এবং আমি সবসময় তার জন্য একটি ভালো রোল মডেল হওয়ার চেষ্টা করি।",
                 school_title: "আমার <span>শিক্ষা</span>",
                 school_name: "মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়",
-                school_desc: "১৯১৫ সালে প্রতিষ্ঠিত, এটি টাঙ্গাইলের সবচেয়ে ঐতিহাসিক ও মর্যাদাপূর্ণ স্কুলগুলোর মধ্যে একটি।",
+                school_desc: "১৯১৫ সালে প্রতিষ্ঠিত, মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয় টাঙ্গাইলের অন্যতম ঐতিহাসিক ও মর্যাদাপূর্ণ শিক্ষাপ্রতিষ্ঠান। এমন একটি কিংবদন্তি স্কুলের ছাত্র হওয়া আমাকে অপরিসীম গর্বে ভরিয়ে দেয়। এখানকার পরিবেশ আমাকে ক্রমাগত আমার সীমা অতিক্রম করতে এবং একাডেমিক ও সহপাঠ্যক্রমিক উভয় ক্ষেত্রেই শ্রেষ্ঠত্ব অর্জন করতে অনুপ্রাণিত করে। এই প্রতিষ্ঠানের সমৃদ্ধ ইতিহাস আমাকে বিশ্বে আমার নিজের ছাপ রাখতে অনুপ্রাণিত করে।",
                 school_btn: "🌐 স্কুলের ওয়েবসাইটে যান →",
                 footer_text: "© ২০২৬ শরণ তাজ। ডিজাইন করা হয়েছে ❤️ দিয়ে"
             },
-            hi: { nav_about: "परिचय", nav_skills: "कौशल", nav_family: "परिवार", nav_school: "स्कूल", nav_feed: "सोशल फ़ीड", hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", hero_desc: "आधुनिक वेब अनुभव बनाना पसंद है।", btn_explore: "मेरी दुनिया देखें", btn_feed: "फ़ीड देखें", about_title: "मेरे <span>बारे में</span>", about_h3_1: "मैं कौन हूँ?", about_p_1: "मैं मिर्जापुर, टांगाइल से 15 साल का तकनीक प्रेमी हूँ। कक्षा 9 (विज्ञान) में पढ़ता हूँ।", about_h3_2: "स्काउट लीडर", about_p_2: "बांग्लादेश स्काउट्स में एक गर्वित पेट्रोल लीडर।", skills_title: "मेरे <span>कौशल</span>", family_title: "मेरा <span>परिवार</span>", family_father: "पिता", family_father_desc: "मेरा निरंतर समर्थन।", family_mother: "माता", family_mother_desc: "सबसे दयालु आत्मा।", family_brother: "भाई", family_brother_desc: "मेरा सबसे अच्छा दोस्त।", school_title: "मेरी <span>शिक्षा</span>", school_name: "मिर्जापुर सरकारी स्कूल", school_desc: "1915 में स्थापित, टांगाइल का सबसे ऐतिहासिक स्कूल।", school_btn: "🌐 स्कूल वेबसाइट देखें →", footer_text: "© 2026 शरण ताज।" },
-            ar: { nav_about: "من أنا", nav_skills: "مهارات", nav_family: "عائلة", nav_school: "مدرسة", nav_feed: "التغذية", hero_subtitle: "مطور برمجيات وطالب", hero_desc: "شغوف ببناء تجارب ويب حديثة.", btn_explore: "استكشف عالمي", btn_feed: "زيارة التغذية", about_title: "عن <span>نفسي</span>", about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل. أدرس في الصف التاسع.", about_h3_2: "قائد كشافة", about_p_2: "قائد دورية فخور في كشافة بنغلاديش.", skills_title: " <span>مهاراتي</span>", family_title: " <span>عائلتي</span>", family_father: "الأب", family_father_desc: "دعمي المستمر.", family_mother: "الأم", family_mother_desc: "أطيب روح.", family_brother: "الأخ", family_brother_desc: "أفضل صديق لي.", school_title: " <span>تعليمي</span>", school_name: "مدرسة ميرزابور الثانوية", school_desc: "تأسست عام 1915، وهي من أقدم المدارس.", school_btn: "🌐 زيارة موقع المدرسة →", footer_text: "© 2026 شاران تاج." },
-            es: { nav_about: "Acerca", nav_skills: "Habilidades", nav_family: "Familia", nav_school: "Escuela", nav_feed: "Social", hero_subtitle: "Desarrollador y Estudiante", hero_desc: "Creando experiencias web modernas.", btn_explore: "Explorar", btn_feed: "Ver Feed", about_title: "Sobre <span>Mí</span>", about_h3_1: "¿Quién soy?", about_p_1: "Tengo 15 años de Mirzapur, Tangail. Estudio en Clase 9.", about_h3_2: "Líder Scout", about_p_2: "Líder de Patrulla en Bangladesh Scouts.", skills_title: "Mis <span>Habilidades</span>", family_title: "Mi <span>Familia</span>", family_father: "Padre", family_father_desc: "Mi apoyo constante.", family_mother: "Madre", family_mother_desc: "La alma más amable.", family_brother: "Hermano", family_brother_desc: "Mi mejor amigo.", school_title: "Mi <span>Educación</span>", school_name: "Escuela Secundaria Mirzapur", school_desc: "Fundada en 1915, una escuela histórica.", school_btn: "🌐 Visitar Escuela →", footer_text: "© 2026 Sharan Taj." },
-            fr: { nav_about: "À propos", nav_skills: "Compétences", nav_family: "Famille", nav_school: "École", nav_feed: "Flux", hero_subtitle: "Développeur et Étudiant", hero_desc: "Créer des expériences web modernes.", btn_explore: "Explorer", btn_feed: "Voir le Flux", about_title: "À <span>Propos</span>", about_h3_1: "Qui suis-je?", about_p_1: "J'ai 15 ans, de Mirzapur, Tangail. En Classe 9.", about_h3_2: "Chef Scout", about_p_2: "Chef de Patrouille aux Scouts du Bangladesh.", skills_title: "Mes <span>Compétences</span>", family_title: "Ma <span>Famille</span>", family_father: "Père", family_father_desc: "Mon soutien.", family_mother: "Mère", family_mother_desc: "L'âme la plus gentille.", family_brother: "Frère", family_brother_desc: "Mon meilleur ami.", school_title: "Mon <span>Éducation</span>", school_name: "Lycée de Mirzapur", school_desc: "Fondée en 1915.", school_btn: "🌐 Visiter l'École →", footer_text: "© 2026 Sharan Taj." },
-            de: { nav_about: "Über", nav_skills: "Fähigkeiten", nav_family: "Familie", nav_school: "Schule", nav_feed: "Feed", hero_subtitle: "Entwickler & Student", hero_desc: "Moderne Web-Erlebnisse schaffen.", btn_explore: "Erkunden", btn_feed: "Feed ansehen", about_title: "Über <span>Mich</span>", about_h3_1: "Wer bin ich?", about_p_1: "Ich bin 15 Jahre alt aus Mirzapur. In Klasse 9.", about_h3_2: "Pfadfinderleiter", about_p_2: "Patrouillenleiter bei Bangladesh Scouts.", skills_title: "Meine <span>Fähigkeiten</span>", family_title: "Meine <span>Familie</span>", family_father: "Vater", family_father_desc: "Meine Unterstützung.", family_mother: "Mutter", family_mother_desc: "Die netteste Seele.", family_brother: "Bruder", family_brother_desc: "Mein bester Freund.", school_title: "Meine <span>Bildung</span>", school_name: "Mirzapur Gymnasium", school_desc: "Gegründet 1915.", school_btn: "🌐 Schule Besuchen →", footer_text: "© 2026 Sharan Taj." },
-            ja: { nav_about: "私について", nav_skills: "スキル", nav_family: "家族", nav_school: "学校", nav_feed: "フィード", hero_subtitle: "開発者＆学生", hero_desc: "モダンなウェブ体験を構築。", btn_explore: "探索する", btn_feed: "フィードへ", about_title: "私に<span>ついて</span>", about_h3_1: "私は誰？", about_p_1: "ミルザプール出身の15歳です。9年生です。", about_h3_2: "スカウトリーダー", about_p_2: "バングラデシュスカウトのリーダー。", skills_title: "私の<span>スキル</span>", family_title: "私の<span>家族</span>", family_father: "父", family_father_desc: "私の支え。", family_mother: "母", family_mother_desc: "最も優しい人。", family_brother: "弟", family_brother_desc: "親友。", school_title: "私の<span>教育</span>", school_name: "ミルザプール高校", school_desc: "1915年設立。", school_btn: "🌐 学校サイトへ →", footer_text: "© 2026 シャラン・タージ。" },
-            ru: { nav_about: "Обо мне", nav_skills: "Навыки", nav_family: "Семья", nav_school: "Школа", nav_feed: "Лента", hero_subtitle: "Разработчик и Студент", hero_desc: "Создаю современные веб-интерфейсы.", btn_explore: "Исследовать", btn_feed: "Смотреть Ленту", about_title: "Обо <span>мне</span>", about_h3_1: "Кто я?", about_p_1: "Мне 15 лет, из Мирзапура. Учусь в 9 классе.", about_h3_2: "Скаут-Лидер", about_p_2: "Лидер патруля скаутов Бангладеш.", skills_title: "Мои <span>Навыки</span>", family_title: "Моя <span>Семья</span>", family_father: "Отец", family_father_desc: "Моя поддержка.", family_mother: "Мать", family_mother_desc: "Самая добрая.", family_brother: "Брат", family_brother_desc: "Мой лучший друг.", school_title: "Мое <span>Образование</span>", school_name: "Школа Мирзапура", school_desc: "Основана в 1915 году.", school_btn: "🌐 Сайт Школы →", footer_text: "© 2026 Шаран Тадж." },
-            zh: { nav_about: "关于", nav_skills: "技能", nav_family: "家庭", nav_school: "学校", nav_feed: "社交", hero_subtitle: "开发者与学生", hero_desc: "构建现代网络体验。", btn_explore: "探索", btn_feed: "访问社交", about_title: "关于<span>我</span>", about_h3_1: "我是谁？", about_p_1: "我15岁，来自米尔扎普尔。九年级。", about_h3_2: "童军领袖", about_p_2: "孟加拉国童军巡逻队长。", skills_title: "我的<span>技能</span>", family_title: "我的<span>家庭</span>", family_father: "父亲", family_father_desc: "我的支持。", family_mother: "母亲", family_mother_desc: "最善良的人。", family_brother: "兄弟", family_brother_desc: "我最好的朋友。", school_title: "我的<span>教育</span>", school_name: "米尔扎普尔高中", school_desc: "成立于1915年。", school_btn: "🌐 访问学校网站 →", footer_text: "© 2026 沙兰·塔吉。" }
+            hi: { 
+                nav_about: "परिचय", nav_skills: "कौशल", nav_family: "परिवार", nav_school: "स्कूल", nav_feed: "सोशल फ़ीड", 
+                hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", hero_desc: "एक भावुक डेवलपर और स्काउट लीडर जो आधुनिक वेब अनुभव बनाता है।", 
+                btn_explore: "मेरी दुनिया देखें", btn_feed: "फ़ीड देखें", 
+                about_title: "मेरे <span>बारे में</span>", 
+                about_h3_1: "मैं कौन हूँ?", about_p_1: "मैं मिर्जापुर, टांगाइल से 15 साल का तकनीक प्रेमी हूँ। कक्षा 9 (विज्ञान) में पढ़ता हूँ। मुझे वेब एप्लिकेशन बनाना और डिजिटल दुनिया का पता लगाना बहुत पसंद है। मेरी प्रोग्रामिंग यात्रा स्क्रीन के पीछे की चीजों के बारे में जिज्ञासा से शुरू हुई थी। आज, वह जिज्ञासा नई तकनीकों को सीखने और कोड के माध्यम से वास्तविक दुनिया की समस्याओं को हल करने के लिए एक आजीवन समर्पण में बदल गई है।", 
+                about_h3_2: "स्काउट लीडर", about_p_2: "बांग्लादेश स्काउट्स में एक गर्वित पेट्रोल लीडर के रूप में, मैंने अनुशासन, नेतृत्व और समुदाय की सेवा करने का सच्चा मूल्य सीखा है। स्काउटिंग ने मेरे चरित्र को आकार दिया है और मुझे धैर्य और जिम्मेदारी के साथ टीम का नेतृत्व करना सिखाया है। ये नेतृत्व कौशल न केवल मेरे स्काउट जीवन तक सीमित हैं, बल्कि मैं उन्हें हर दिन अपनी पढ़ाई और कोडिंग परियोजनाओं में लागू करता हूं।", 
+                skills_title: "मेरे <span>कौशल</span>", 
+                family_title: "मेरा <span>परिवार</span>", 
+                family_father: "पिता", family_father_desc: "मेरे पिता मेरा निरंतर समर्थन और सबसे बड़ी प्रेरणा हैं। उन्होंने मुझे हमेशा अपने सपनों को पूरा करने के लिए प्रोत्साहित किया है।", 
+                family_mother: "माता", family_mother_desc: "मेरी माँ सबसे दयालु आत्मा हैं जो अपने अंतहीन प्यार से मेरा जीवन बनाती हैं। वही हैं जो परीक्षा के दौरान मेरे साथ जागती हैं।", 
+                family_brother: "भाई", family_brother_desc: "मेरा छोटा भाई सिर्फ एक भाई नहीं, मेरा सबसे अच्छा दोस्त है। हम रहस्यों से लेकर वीडियो गेम तक सब कुछ साझा करते हैं।", 
+                school_title: "मेरी <span>शिक्षा</span>", 
+                school_name: "मिर्जापुर सरकारी एस.के. पायलट मॉडल हाई स्कूल", 
+                school_desc: "1915 में स्थापित, यह टांगाइल के सबसे ऐतिहासिक और प्रतिष्ठित स्कूलों में से एक है। ऐसे पौराणिक स्कूल का छात्र होने पर मुझे बहुत गर्व है। यहां का माहौल मुझे अपनी सीमाओं को पार करने के लिए प्रेरित करता है।", 
+                school_btn: "🌐 स्कूल वेबसाइट देखें →", footer_text: "© 2026 शरण ताज।" 
+            },
+            ar: { 
+                nav_about: "من أنا", nav_skills: "مهارات", nav_family: "عائلة", nav_school: "مدرسة", nav_feed: "التغذية", 
+                hero_subtitle: "مطور برمجيات وطالب", hero_desc: "مطور شغوف وقائد كشافة يصنع تجارب ويب حديثة.", 
+                btn_explore: "استكشف عالمي", btn_feed: "زيارة التغذية", 
+                about_title: "عن <span>نفسي</span>", 
+                about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل، عمري 15 عامًا. أدرس في الصف التاسع (العلوم). لدي شغف عميق ببناء تطبيقات الويب واستكشاف العالم الرقمي. بدأت رحلتي في البرمجة بفضول بسيط حول كيفية عمل الأشياء خلف الشاشة. اليوم، تحول ذلك الفضول إلى تفانٍ مدى الحياة لتعلم تقنيات جديدة وحل مشاكل العالم الحقيقي من خلال الكود.", 
+                about_h3_2: "قائد كشافة", about_p_2: "بصفتي قائد دورية فخور في كشافة بنغلاديش، تعلمت الانضباط والقيادة والقيمة الحقيقية لخدمة المجتمع. شكّل التدريب الكشفي شخصيتي وعلمني كيفية قيادة فريق بالصبر والمسؤولية. لا تقتصر مهارات القيادة هذه على حياتي الكشفية فحسب، بل أطبقها كل يوم في دراستي ومشاريع البرمجة الخاصة بي.", 
+                skills_title: " <span>مهاراتي</span>", 
+                family_title: " <span>عائلتي</span>", 
+                family_father: "الأب", family_father_desc: "والدي هو دعمي المستمر وإلهامي الأكبر. لقد شجعني دائمًا على متابعة أحلامي.", 
+                family_mother: "الأم", family_mother_desc: "أمي هي أطيب روح تشكل حياتي بحبها اللامحدود. هي التي تسهر معي أثناء امتحاناتي.", 
+                family_brother: "الأخ", family_brother_desc: "أخي الصغير ليس مجرد شقيق بل أفضل صديق لي. نتشارك كل شيء.", 
+                school_title: " <span>تعليمي</span>", 
+                school_name: "مدرسة ميرزابور الثانوية", 
+                school_desc: "تأسست عام 1915، وهي من أعرق المدارس في تانغيل. كوني طالبًا في هذه المدرسة الأسطورية يملأني فخرًا كبيرًا. البيئة هنا تلهمني دائمًا لتجاوز حدودي.", 
+                school_btn: "🌐 زيارة موقع المدرسة →", footer_text: "© 2026 شاران تاج." 
+            },
+            es: { 
+                nav_about: "Acerca", nav_skills: "Habilidades", nav_family: "Familia", nav_school: "Escuela", nav_feed: "Social", 
+                hero_subtitle: "Desarrollador y Estudiante", hero_desc: "Un desarrollador apasionado y líder scout creando experiencias web modernas.", 
+                btn_explore: "Explorar", btn_feed: "Ver Feed", 
+                about_title: "Sobre <span>Mí</span>", 
+                about_h3_1: "¿Quién soy?", about_p_1: "Soy un entusiasta de la tecnología de 15 años de Mirzapur, Tangail. Actualmente estudio en Clase 9 (Ciencias). Tengo una profunda pasión por construir aplicaciones web y explorar el mundo digital. Mi viaje en la programación comenzó con una simple curiosidad. Hoy, esa curiosidad se ha convertido en una dedicación de por vida.", 
+                about_h3_2: "Líder Scout", about_p_2: "Como orgulloso Líder de Patrulla en Bangladesh Scouts, he aprendido disciplina, liderazgo y el verdadero valor de servir a la comunidad. El escultismo ha moldeado mi carácter y me ha enseñado a liderar un equipo con paciencia y responsabilidad. Aplico estas habilidades de liderazgo todos los días en mis estudios y proyectos.", 
+                skills_title: "Mis <span>Habilidades</span>", 
+                family_title: "Mi <span>Familia</span>", 
+                family_father: "Padre", family_father_desc: "Mi padre es mi apoyo constante y mi mayor inspiración. Siempre me ha animado a perseguir mis sueños.", 
+                family_mother: "Madre", family_mother_desc: "Mi madre es el alma más bondadosa que da forma a mi vida con su amor infinito.", 
+                family_brother: "Hermano", family_brother_desc: "Mi hermano menor no es solo un hermano sino mi mejor amigo. Compartimos todo.", 
+                school_title: "Mi <span>Educación</span>", 
+                school_name: "Escuela Secundaria Mirzapur", 
+                school_desc: "Fundada en 1915, es una de las instituciones educativas más históricas y prestigiosas de Tangail. Ser estudiante de esta escuela legendaria me llena de inmenso orgullo.", 
+                school_btn: "🌐 Visitar Escuela →", footer_text: "© 2026 Sharan Taj." 
+            },
+            fr: { 
+                nav_about: "À propos", nav_skills: "Compétences", nav_family: "Famille", nav_school: "École", nav_feed: "Flux", 
+                hero_subtitle: "Développeur et Étudiant", hero_desc: "Un développeur passionné et chef scout créant des expériences web modernes.", 
+                btn_explore: "Explorer", btn_feed: "Voir le Flux", 
+                about_title: "À <span>Propos</span>", 
+                about_h3_1: "Qui suis-je?", about_p_1: "Je suis un passionné de technologie de 15 ans de Mirzapur, Tangail. Actuellement en Classe 9 (Sciences). J'ai une profonde passion pour la création d'applications web et l'exploration du monde numérique. Mon parcours dans la programmation a commencé par une simple curiosité.", 
+                about_h3_2: "Chef Scout", about_p_2: "En tant que fier chef de patrouille aux Scouts du Bangladesh, j'ai appris la discipline, le leadership et la vraie valeur de servir la communauté. Le scoutisme a façonné mon caractère et m'a appris à diriger une équipe avec patience et responsabilité.", 
+                skills_title: "Mes <span>Compétences</span>", 
+                family_title: "Ma <span>Famille</span>", 
+                family_father: "Père", family_father_desc: "Mon père est mon soutien constant et ma plus grande inspiration. Il m'a toujours encouragé à poursuivre mes rêves.", 
+                family_mother: "Mère", family_mother_desc: "Ma mère est l'âme la plus gentille qui façonne ma vie avec son amour infini.", 
+                family_brother: "Frère", family_brother_desc: "Mon jeune frère n'est pas seulement un frère mais mon meilleur ami. Nous partageons tout.", 
+                school_title: "Mon <span>Éducation</span>", 
+                school_name: "Lycée de Mirzapur", 
+                school_desc: "Fondé en 1915, c'est l'un des établissements d'enseignement les plus historiques et prestigieux de Tangail. Être étudiant dans cette école légendaire me remplit d'une immense fierté.", 
+                school_btn: "🌐 Visiter l'École →", footer_text: "© 2026 Sharan Taj." 
+            },
+            de: { 
+                nav_about: "Über", nav_skills: "Fähigkeiten", nav_family: "Familie", nav_school: "Schule", nav_feed: "Feed", 
+                hero_subtitle: "Entwickler & Student", hero_desc: "Ein leidenschaftlicher Entwickler und Pfadfinderleiter, der moderne Web-Erlebnisse schafft.", 
+                btn_explore: "Erkunden", btn_feed: "Feed ansehen", 
+                about_title: "Über <span>Mich</span>", 
+                about_h3_1: "Wer bin ich?", about_p_1: "Ich bin ein 15-jähriger Technikbegeisterter aus Mirzapur, Tangail. Derzeit besuche ich die Klasse 9 (Wissenschaft). Ich habe eine tiefe Leidenschaft für die Entwicklung von Webanwendungen und die Erkundung der digitalen Welt. Meine Reise in die Programmierung begann mit einfacher Neugier.", 
+                about_h3_2: "Pfadfinderleiter", about_p_2: "Als stolzer Patrouillenleiter bei Bangladesh Scouts habe ich Disziplin, Führung und den wahren Wert des Dienstes an der Gemeinschaft gelernt. Die Pfadfinderarbeit hat meinen Charakter geprägt und mir beigebracht, ein Team mit Geduld und Verantwortung zu führen.", 
+                skills_title: "Meine <span>Fähigkeiten</span>", 
+                family_title: "Meine <span>Familie</span>", 
+                family_father: "Vater", family_father_desc: "Mein Vater ist meine ständige Unterstützung und meine größte Inspiration. Er hat mich immer ermutigt, meine Träume zu verfolgen.", 
+                family_mother: "Mutter", family_mother_desc: "Meine Mutter ist die netteste Seele, die mein Leben mit ihrer endlosen Liebe prägt.", 
+                family_brother: "Bruder", family_brother_desc: "Mein jüngerer Bruder ist nicht nur ein Geschwisterkind, sondern mein bester Freund. Wir teilen alles.", 
+                school_title: "Meine <span>Bildung</span>", 
+                school_name: "Mirzapur Gymnasium", 
+                school_desc: "Die 1915 gegründete Mirzapur Govt. S.K. Pilot Model High School ist eine der historischsten und prestigeträchtigsten Bildungseinrichtungen in Tangail. Schüler dieser legendären Schule zu sein, erfüllt mich mit großem Stolz.", 
+                school_btn: "🌐 Schule Besuchen →", footer_text: "© 2026 Sharan Taj." 
+            },
+            ja: { 
+                nav_about: "私について", nav_skills: "スキル", nav_family: "家族", nav_school: "学校", nav_feed: "フィード", 
+                hero_subtitle: "開発者＆学生", hero_desc: "モダンなウェブ体験を構築する情熱的な開発者兼スカウトリーダー。", 
+                btn_explore: "探索する", btn_feed: "フィードへ", 
+                about_title: "私に<span>ついて</span>", 
+                about_h3_1: "私は誰？", about_p_1: "私はミルザプール、タンガイル出身の15歳のテクノロジー愛好家です。現在、9年生（理科）です。ウェブアプリケーションの構築とデジタル世界の探求に深い情熱を持っています。私のプログラミングの旅は、画面の裏側で物事がどのように機能するかという単純な好奇心から始まりました。", 
+                about_h3_2: "スカウトリーダー", about_p_2: "バングラデシュスカウトの誇り高きパトロールリーダーとして、私は規律、リーダーシップ、そして地域社会に奉仕することの真の価値を学びました。スカウト活動は私の性格を形成し、忍耐と責任を持ってチームを率いる方法を教えてくれました。", 
+                skills_title: "私の<span>スキル</span>", 
+                family_title: "私の<span>家族</span>", 
+                family_father: "父", family_father_desc: "父は私の絶え間ない支えであり、最大のインスピレーションです。いつも夢を追いかけるように励ましてくれます。", 
+                family_mother: "母", family_mother_desc: "母は無限の愛で私の人生を形作る最も優しい人です。試験の間、私と一緒に起きていてくれます。", 
+                family_brother: "弟", family_brother_desc: "弟は単なる兄弟ではなく、私の親友です。秘密からビデオゲームまで何でも共有しています。", 
+                school_title: "私の<span>教育</span>", 
+                school_name: "ミルザプール政府S.K.パイロットモデル高校", 
+                school_desc: "1915年に設立されたミルザプール政府S.K.パイロットモデル高校は、タンガイルで最も歴史があり、権威ある教育機関の一つです。この伝説的な学校の生徒であることは、私に大きな誇りを与えます。", 
+                school_btn: "🌐 学校サイトへ →", footer_text: "© 2026 シャラン・タージ。" 
+            },
+            ru: { 
+                nav_about: "Обо мне", nav_skills: "Навыки", nav_family: "Семья", nav_school: "Школа", nav_feed: "Лента", 
+                hero_subtitle: "Разработчик и Студент", hero_desc: "Страстный разработчик и скаут-лидер, создающий современные веб-интерфейсы.", 
+                btn_explore: "Исследовать", btn_feed: "Смотреть Ленту", 
+                about_title: "Обо <span>мне</span>", 
+                about_h3_1: "Кто я?", about_p_1: "Я 15-летний энтузиаст технологий из Мирзапура, Тангайл. Учусь в 9 классе (наука). У меня глубокая страсть к созданию веб-приложений и исследованию цифрового мира. Мой путь в программирование начался с простого любопытства о том, как все работает за экраном.", 
+                about_h3_2: "Скаут-Лидер", about_p_2: "Как гордый лидер патруля в скаутах Бангладеш, я научился дисциплине, лидерству и истинной ценности служения обществу. Скаутинг сформировал мой характер и научил меня руководить командой с терпением и ответственностью.", 
+                skills_title: "Мои <span>Навыки</span>", 
+                family_title: "Моя <span>Семья</span>", 
+                family_father: "Отец", family_father_desc: "Мой отец — моя постоянная поддержка и величайшее вдохновение. Он всегда поощрял меня следовать своим мечтам.", 
+                family_mother: "Мать", family_mother_desc: "Моя мама — самая добрая душа, которая формирует мою жизнь своей бесконечной любовью.", 
+                family_brother: "Брат", family_brother_desc: "Мой младший брат — не просто брат, а мой лучший друг. Мы делим все вместе.", 
+                school_title: "Мое <span>Образование</span>", 
+                school_name: "Школа Мирзапура", 
+                school_desc: "Основанная в 1915 году, Mirzapur Govt. S.K. Pilot Model High School является одним из самых исторических и престижных учебных заведений Тангайла. Быть учеником этой легендарной школы — огромная гордость.", 
+                school_btn: "🌐 Сайт Школы →", footer_text: "© 2026 Шаран Тадж." 
+            },
+            zh: { 
+                nav_about: "关于", nav_skills: "技能", nav_family: "家庭", nav_school: "学校", nav_feed: "社交", 
+                hero_subtitle: "开发者与学生", hero_desc: "一位充满激情的开发者兼童军领袖，致力于构建现代网络体验。", 
+                btn_explore: "探索", btn_feed: "访问社交", 
+                about_title: "关于<span>我</span>", 
+                about_h3_1: "我是谁？", about_p_1: "我是来自米尔扎普尔、坦盖尔的15岁技术爱好者。目前在九年级（理科）就读。我对构建网络应用程序和探索数字世界有着深厚的热情。我的编程之旅始于对屏幕背后事物运作方式的好奇。", 
+                about_h3_2: "童军领袖", about_p_2: "作为孟加拉国童军自豪的巡逻队长，我学会了纪律、领导力以及服务社区的真谛。童军活动塑造了我的性格，并教会了我如何以耐心和责任心带领团队。", 
+                skills_title: "我的<span>技能</span>", 
+                family_title: "我的<span>家庭</span>", 
+                family_father: "父亲", family_father_desc: "我的父亲是我坚定的支持者和最大的灵感来源。他总是鼓励我追求梦想。", 
+                family_mother: "母亲", family_mother_desc: "我的母亲是最善良的人，她用无尽的爱塑造了我的生活。", 
+                family_brother: "兄弟", family_brother_desc: "我的弟弟不仅是兄弟，更是我最好的朋友。我们分享一切。", 
+                school_title: "我的<span>教育</span>", 
+                school_name: "米尔扎普尔政府S.K.试点模范高中", 
+                school_desc: "米尔扎普尔政府S.K.试点模范高中成立于1915年，是坦盖尔最具历史底蕴和声望的教育机构之一。作为这所传奇学校的学生，我感到无比自豪。", 
+                school_btn: "🌐 访问学校网站 →", footer_text: "© 2026 沙兰·塔吉。" 
+            }
         };
 
         function changeLanguage(lang) {
