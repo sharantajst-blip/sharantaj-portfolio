@@ -9,8 +9,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #f0f2f5; display: flex; justify-content: center; min-height: 100vh; padding: 20px 0; }
         .fb-container { width: 100%; max-width: 650px; margin: 0 15px; }
-        
-        /* Post Card Styles */
         .post-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 20px; }
         .fb-header { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #e4e6eb; }
         .fb-profile-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 12px; border: 2px solid #1877f2; }
@@ -30,10 +28,9 @@
         .comment-item .avatar { width: 32px; height: 32px; border-radius: 50%; background: #1877f2; color: white; display: flex; justify-content: center; align-items: center; font-size: 14px; font-weight: bold; }
         .comment-item .text-bubble { background: #f0f2f5; padding: 8px 12px; border-radius: 18px; font-size: 14px; color: #050505; }
         .comment-item .text-bubble strong { display: block; font-size: 13px; margin-bottom: 2px; }
-        
-        /* Error Message Style */
-        .error-box { background: #ffebee; color: #c62828; padding: 20px; border-radius: 8px; text-align: center; font-weight: bold; }
+        .error-box { background: #ffebee; color: #c62828; padding: 20px; border-radius: 8px; text-align: center; font-weight: bold; border: 1px solid #ef9a9a; }
         .loading { text-align: center; padding: 50px; color: #65676b; font-size: 18px; }
+        .debug-info { background: #fff3e0; color: #e65100; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 10px; text-align: left; }
     </style>
 </head>
 <body>
@@ -43,9 +40,19 @@
     </div>
 
     <script>
-        // 🔴 এখানে তোমার Supabase URL এবং Key বসাও 🔴
+        // 🔴 তোমার Supabase URL এবং Key এখানে বসাও 🔴
         const SUPABASE_URL = 'https://owrinoiwdafslsdbxmvxo.supabase.co';
         const SUPABASE_ANON_KEY = 'তোমার_পুরো_ANON_কী_এখানে_বসাও'; 
+
+        // Config চেক
+        if (SUPABASE_ANON_KEY === 'তোমার_পুরো_ANON_কী_এখানে_বসাও') {
+            document.getElementById('feed-container').innerHTML = `
+                <div class="error-box">
+                    ❌ তুমি এখনো Supabase ANON KEY বসাও নি!<br><br>
+                    Supabase ড্যাশবোর্ড -> Project Settings -> API -> anon public কী কপি করে কোডে বসাও।
+                </div>`;
+            throw new Error("Missing ANON_KEY");
+        }
 
         const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -53,22 +60,36 @@
             const container = document.getElementById('feed-container');
             
             try {
-                // ডেটাবেস থেকে পোস্ট আনা
-                const { data: posts, error } = await supabase.from('posts').select('*').order('created_at', { ascending: false });
+                const { data: posts, error } = await supabase
+                    .from('posts')
+                    .select('*')
+                    .order('created_at', { ascending: false });
                 
                 if (error) throw error;
 
                 if (!posts || posts.length === 0) {
-                    container.innerHTML = `<div class="error-box">ডেটাবেসে কোনো পোস্ট নেই। Supabase SQL Editor-এ গিয়ে একটি পোস্ট ইনসার্ট করো।</div>`;
+                    container.innerHTML = `
+                        <div class="error-box">
+                            ⚠️ ডেটাবেসে কোনো পোস্ট নেই।<br><br>
+                            Supabase SQL Editor-এ গিয়ে একটি পোস্ট ইনসার্ট করো:<br>
+                            <code style="background:#fff;padding:5px;display:block;margin-top:10px;">insert into posts (content) values ('Hello World!');</code>
+                        </div>`;
                     return;
                 }
 
-                container.innerHTML = ''; // লোডিং টেক্সট মুছে ফেলা
+                container.innerHTML = '';
 
                 for (let post of posts) {
-                    // লাইক এবং কমেন্ট আনা
-                    const { count: likeCount } = await supabase.from('likes').select('*', { count: 'exact', head: true }).eq('post_id', post.id);
-                    const { data: comments } = await supabase.from('comments').select('*').eq('post_id', post.id).order('created_at', { ascending: true });
+                    const { count: likeCount } = await supabase
+                        .from('likes')
+                        .select('*', { count: 'exact', head: true })
+                        .eq('post_id', post.id);
+                        
+                    const { data: comments } = await supabase
+                        .from('comments')
+                        .select('*')
+                        .eq('post_id', post.id)
+                        .order('created_at', { ascending: true });
 
                     const postHTML = `
                         <div class="post-card">
@@ -110,16 +131,30 @@
                     container.innerHTML += postHTML;
                 }
             } catch (err) {
-                // কোনো এরর হলে স্ক্রিনে লাল রঙে দেখাবে
-                container.innerHTML = `<div class="error-box">❌ Error: ${err.message} <br><br>API Key অথবা Supabase RLS পারমিশন চেক করুন।</div>`;
-                console.error(err);
+                container.innerHTML = `
+                    <div class="error-box">
+                        ❌ Error: ${err.message}<br><br>
+                        <div class="debug-info">
+                            <strong>সম্ভাব্য কারণ:</strong><br>
+                            1. API Key ভুল বা অসম্পূর্ণ<br>
+                            2. Supabase RLS পারমিশন দেওয়া হয়নি (SELECT Policy)<br>
+                            3. টেবিলের নাম ভুল (posts, likes, comments)<br>
+                            4. ইন্টারনেট সমস্যা
+                        </div>
+                    </div>`;
+                console.error("Supabase Error:", err);
             }
         }
 
         async function toggleLike(postId) {
             const userName = "Sharan Taj"; 
             try {
-                const { data: existingLike } = await supabase.from('likes').select('*').eq('post_id', postId).eq('user_name', userName).single();
+                const { data: existingLike, error: checkError } = await supabase
+                    .from('likes')
+                    .select('*')
+                    .eq('post_id', postId)
+                    .eq('user_name', userName)
+                    .single();
 
                 if (existingLike) {
                     await supabase.from('likes').delete().eq('id', existingLike.id);
@@ -131,9 +166,12 @@
                     document.getElementById(`likeBtn-${postId}`).innerHTML = '❤️ Liked';
                 }
 
-                const { count } = await supabase.from('likes').select('*', { count: 'exact', head: true }).eq('post_id', postId);
+                const { count } = await supabase
+                    .from('likes')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('post_id', postId);
                 document.getElementById(`likeCount-${postId}`).innerText = `❤️ ${count} Likes`;
-            } catch (e) { alert("লাইক দিতে সমস্যা হচ্ছে: " + e.message); }
+            } catch (e) { alert("লাইক দিতে সমস্যা: " + e.message); }
         }
 
         function focusComment(postId) {
@@ -163,9 +201,12 @@
                     commentList.appendChild(newComment);
                     input.value = '';
 
-                    const { count } = await supabase.from('comments').select('*', { count: 'exact', head: true }).eq('post_id', postId);
+                    const { count } = await supabase
+                        .from('comments')
+                        .select('*', { count: 'exact', head: true })
+                        .eq('post_id', postId);
                     document.getElementById(`commentCount-${postId}`).innerText = `${count} Comments`;
-                } catch (e) { alert("কমেন্ট করতে সমস্যা হচ্ছে: " + e.message); }
+                } catch (e) { alert("কমেন্ট করতে সমস্যা: " + e.message); }
             }
         }
 
