@@ -36,6 +36,7 @@
 
         /* ==========================================
            🔴 PRELOADER: BD FLAG FLOW + DOT TO WHITE
+           (SLOW & SMOOTH VERSION)
         ========================================== */
         #preloader {
             position: fixed;
@@ -45,51 +46,54 @@
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            background: #004d38;
+            background: #003d2b;
+            transition: opacity 0.8s ease;
         }
 
         /* বাংলাদেশের পতাকার ব্লার ও ফ্লোয়িং ব্যাকগ্রাউন্ড */
         .bd-flag-bg {
             position: absolute;
-            inset: -20%;
+            inset: -25%;
             background: #006a4e;
-            filter: blur(35px);
-            animation: flagWave 6s ease-in-out infinite alternate;
+            filter: blur(45px);
+            animation: flagWave 8s ease-in-out infinite alternate;
+            will-change: transform, filter;
         }
 
         .bd-flag-bg::before {
             content: '';
             position: absolute;
-            width: 38vmin;
-            height: 38vmin;
+            width: 42vmin;
+            height: 42vmin;
             background: #f42a41;
             border-radius: 50%;
             top: 50%;
             left: 45%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 80px #f42a41;
-            animation: redCircleFlow 4s ease-in-out infinite alternate;
+            box-shadow: 0 0 100px #f42a41;
+            animation: redCircleFlow 5s ease-in-out infinite alternate;
+            will-change: transform, opacity;
         }
 
-        /* Wave overlay for flowing effect */
+        /* Soft wave sheen for flowing effect */
         .bd-flag-bg::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(120deg, rgba(0,0,0,0.4) 0%, rgba(255,255,255,0.08) 40%, rgba(0,0,0,0.5) 100%);
+            background: linear-gradient(120deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.12) 40%, rgba(0,0,0,0.5) 100%);
             background-size: 200% 200%;
-            animation: waveSheen 3s linear infinite;
+            animation: waveSheen 4.5s linear infinite;
         }
 
         @keyframes flagWave {
             0% { transform: scale(1) rotate(-2deg) skewY(-2deg); }
             50% { transform: scale(1.08) rotate(2deg) skewY(2deg); }
-            100% { transform: scale(1.15) rotate(-1deg) skewY(-1deg); }
+            100% { transform: scale(1.18) rotate(-1deg) skewY(-1deg); }
         }
 
         @keyframes redCircleFlow {
-            0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.85; }
-            100% { transform: translate(-45%, -52%) scale(1.08); opacity: 1; }
+            0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.8; }
+            100% { transform: translate(-44%, -53%) scale(1.08); opacity: 1; }
         }
 
         @keyframes waveSheen {
@@ -102,17 +106,23 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            width: 260px;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            width: 280px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
         .loader-logo {
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             font-weight: 900;
             color: #fff;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             letter-spacing: -1px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            text-shadow: 0 4px 25px rgba(0,0,0,0.5);
+            animation: logoBreath 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoBreath {
+            0% { opacity: 0.9; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1.02); }
         }
 
         .loader-logo span { color: #ffbe76; }
@@ -123,8 +133,9 @@
             background: rgba(255,255,255,0.2);
             border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             backdrop-filter: blur(5px);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
         }
 
         .loader-progress {
@@ -132,15 +143,16 @@
             height: 100%;
             background: #ffffff;
             border-radius: 10px;
-            box-shadow: 0 0 15px #fff;
-            transition: width 0.1s linear;
+            box-shadow: 0 0 20px #fff, 0 0 40px #ffbe76;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .loader-percent {
-            font-size: 1rem;
+            font-size: 1.05rem;
             color: #ffffff;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         /* ডট থেকে সাদা পেজ এক্সপোজ হওয়ার লেয়ার */
@@ -151,6 +163,7 @@
             z-index: 5;
             clip-path: circle(0px at 50% 50%);
             pointer-events: none;
+            will-change: clip-path;
         }
 
         /* ডট সেন্টার পয়েন্ট */
@@ -162,37 +175,37 @@
             border-radius: 50%;
             z-index: 6;
             transform: scale(0);
-            box-shadow: 0 0 25px #ffffff;
-            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 25px #ffffff, 0 0 60px #ffbe76;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         /* Stage 1: Loading done -> Dot appears */
         #preloader.stage-dot .loader-ui {
             opacity: 0;
-            transform: scale(0.9);
+            transform: scale(0.92);
         }
         #preloader.stage-dot .bd-flag-bg {
-            filter: blur(50px) brightness(0.5);
-            transition: filter 0.4s ease;
+            filter: blur(60px) brightness(0.45);
+            transition: filter 0.8s ease;
         }
         #preloader.stage-dot .center-dot {
-            transform: scale(1.4);
+            transform: scale(1.6);
         }
 
         /* Stage 2: Dot expands to full white screen */
         #preloader.stage-white .center-dot {
             transform: scale(0);
-            transition: transform 0.1s;
+            transition: transform 0.2s;
         }
         #preloader.stage-white .white-reveal {
             clip-path: circle(150vmax at 50% 50%);
-            transition: clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+            transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.175, 1);
         }
 
         /* Stage 3: Expose main portfolio */
         #preloader.stage-expose {
             opacity: 0;
-            transition: opacity 0.6s ease;
+            transition: opacity 0.9s ease;
             pointer-events: none;
         }
 
@@ -237,7 +250,7 @@
             margin-bottom: 25px; 
             color: #fff;
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px var(--primary-glow);
-            animation: glow-pulse 2s infinite alternate;
+            animation: glow-pulse 2.5s infinite alternate;
         }
         .hero h1 span { 
             background: linear-gradient(135deg, #fff, #818cf8, #ec4899); 
@@ -247,17 +260,17 @@
         
         @keyframes glow-pulse {
             0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.2), 0 0 20px rgba(99, 102, 241, 0.5); }
-            100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(236, 72, 153, 0.8); }
+            100% { text-shadow: 0 0 25px rgba(255, 255, 255, 0.4), 0 0 50px rgba(236, 72, 153, 0.8); }
         }
 
         .hero-desc { color: var(--muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 40px; font-weight: 400; min-height: 60px;}
 
         .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
-        .btn { padding: 15px 32px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.3s; font-size: 1.05rem; }
+        .btn { padding: 15px 32px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 1.05rem; }
         .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
-        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 10px 30px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 10px 35px var(--primary-glow); }
         .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-        .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-4px); }
+        .btn-secondary:hover { background: var(--card-bg); border-color: var(--text); transform: translateY(-5px); }
 
         /* 3D Character Frame */
         .hero-character { flex: 0.8; display: flex; justify-content: center; align-items: center; position: relative; }
@@ -265,7 +278,7 @@
             position: relative; width: 100%; max-width: 380px; aspect-ratio: 1/1;
             border-radius: 50%; padding: 8px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            animation: float 6s ease-in-out infinite;
+            animation: float 7s ease-in-out infinite;
             box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
             z-index: 2;
         }
@@ -278,9 +291,9 @@
             position: absolute; width: 120%; height: 120%;
             background: radial-gradient(circle, var(--secondary) 0%, transparent 60%);
             opacity: 0.4; z-index: 1; border-radius: 50%;
-            animation: pulse 4s ease-in-out infinite alternate;
+            animation: pulse 5s ease-in-out infinite alternate;
         }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
         @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.2; } 100% { transform: scale(1.1); opacity: 0.5; } }
 
         /* Sections */
@@ -288,7 +301,7 @@
         .section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; }
         .section-title span { color: var(--primary); }
 
-        .reveal { opacity: 0; transform: translateY(100px) scale(0.95); transition: opacity 1s ease, transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .reveal { opacity: 0; transform: translateY(100px) scale(0.95); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
@@ -297,13 +310,13 @@
         .card {
             background: var(--card-bg); border: 1px solid var(--border);
             padding: 40px; border-radius: 24px; position: relative;
-            transition: transform 0.1s ease, border-color 0.3s; backdrop-filter: blur(10px);
+            transition: transform 0.2s ease-out, border-color 0.4s; backdrop-filter: blur(10px);
             transform-style: preserve-3d;
         }
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.08), transparent 40%);
-            opacity: 0; transition: opacity 0.5s; pointer-events: none; border-radius: 24px;
+            opacity: 0; transition: opacity 0.6s; pointer-events: none; border-radius: 24px;
         }
         .card:hover::before { opacity: 1; }
         .card:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
@@ -339,7 +352,7 @@
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
             border: 2px solid var(--primary); border-radius: 50px; box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
             transition: all 0.4s ease; position: relative; overflow: hidden;
-            animation: border-glow 2s infinite alternate;
+            animation: border-glow 2.5s infinite alternate;
         }
         .email-btn::before {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
@@ -377,7 +390,7 @@
 </head>
 <body class="loading-active">
 
-    <!-- 🔴 PRELOADER: BD Flag Blur + Dot to White Expose -->
+    <!-- 🔴 PRELOADER: BD Flag Blur + Slow Smooth Dot-to-White Reveal -->
     <div id="preloader">
         <div class="bd-flag-bg"></div>
         <div class="loader-ui">
@@ -530,7 +543,7 @@
 
     <script>
         // ==========================================
-        // 0. PRELOADER ANIMATION LOGIC
+        // 0. SLOW & SMOOTH PRELOADER LOGIC
         // ==========================================
         let loadProgress = 0;
         const progressBar = document.getElementById('loaderProgress');
@@ -538,39 +551,40 @@
         const preloader = document.getElementById('preloader');
 
         const loadInterval = setInterval(() => {
-            loadProgress += Math.floor(Math.random() * 12) + 6;
+            // ধীরে ধীরে বাড়বে (প্রায় ৪ সেকেন্ড সময় লাগবে)
+            loadProgress += Math.random() * 3.5 + 1.2;
             if (loadProgress >= 100) {
                 loadProgress = 100;
                 clearInterval(loadInterval);
                 progressBar.style.width = '100%';
                 percentText.innerText = '100%';
 
-                // 1. পতাকার ওপর লোডিং শেষ -> মাঝখানে সাদা ডট আসবে
+                // Stage 1: পতাকার ওপর লোডিং শেষ -> মাঝখানে সাদা ডট আসবে (800ms delay)
                 setTimeout(() => {
                     preloader.classList.add('stage-dot');
-                }, 200);
+                }, 800);
 
-                // 2. ডট থেকে পুরো পেজ সাদা হয়ে এক্সপোজ হবে
+                // Stage 2: ডট থেকে পুরো পেজ সাদা হয়ে এক্সপোজ হবে (1600ms delay)
                 setTimeout(() => {
                     preloader.classList.add('stage-white');
-                }, 750);
+                }, 1600);
 
-                // 3. সাদা পর্দা সরে গিয়ে মূল পোর্টফোলিও ওপেন হবে
+                // Stage 3: সাদা পর্দা মসৃণভাবে সরে গিয়ে মূল পোর্টফোলিও ওপেন হবে (3200ms delay)
                 setTimeout(() => {
                     preloader.classList.add('stage-expose');
                     document.body.classList.remove('loading-active');
-                    reveal(); // টাইপিং ও স্ক্রল রিভিল ট্রিগার
-                }, 1700);
+                    reveal();
+                }, 3200);
 
-                // 4. সম্পূর্ণ সরিয়ে ফেলা
+                // Stage 4: সম্পূর্ণ সরিয়ে ফেলা (4500ms delay)
                 setTimeout(() => {
                     preloader.style.display = 'none';
-                }, 2400);
+                }, 4500);
             } else {
                 progressBar.style.width = loadProgress + '%';
-                percentText.innerText = loadProgress + '%';
+                percentText.innerText = Math.floor(loadProgress) + '%';
             }
-        }, 70);
+        }, 100); // প্রতি ১০০ মিলিসেকেন্ড পর আপডেট হবে
 
         // ==========================================
         // 1. 10 Languages Translation Dictionary
@@ -916,10 +930,10 @@
         }
         animateParticles();
 
-        // Initialize default language once preloader nears finish
+        // Language initialize near finish
         setTimeout(() => {
             changeLanguage('en');
-        }, 1650);
+        }, 3100);
     </script>
 </body>
 </html>
