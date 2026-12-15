@@ -20,7 +20,6 @@
             --cursor-color: #6366f1;
         }
 
-        /* ===== থিম মোড (Light/Dark বাদ) ===== */
         body.theme-cyberpunk {
             --bg: #12001f;
             --primary: #ff00ff;
@@ -63,14 +62,11 @@
 
         body.loading-active { overflow: hidden; }
 
-        /* ===== কাস্টম কার্সর ===== */
+        /* কাস্টম কার্সর */
         .cursor-dot, .cursor-ring {
-            position: fixed;
-            top: 0; left: 0;
-            pointer-events: none;
-            border-radius: 50%;
-            z-index: 999999;
-            transform: translate(-50%, -50%);
+            position: fixed; top: 0; left: 0;
+            pointer-events: none; border-radius: 50%;
+            z-index: 999999; transform: translate(-50%, -50%);
         }
         .cursor-dot {
             width: 8px; height: 8px;
@@ -93,7 +89,7 @@
             .cursor-dot, .cursor-ring { display: none; }
         }
 
-        /* ===== প্রিলোডার (আগের মতোই) ===== */
+        /* প্রিলোডার */
         #preloader {
             position: fixed; inset: 0; z-index: 100000;
             display: flex; justify-content: center; align-items: center;
@@ -147,7 +143,7 @@
         #preloader.stage-white .white-reveal { clip-path: circle(150vmax at 50% 50%); transition: clip-path 1.3s cubic-bezier(0.77, 0, 0.175, 1); }
         #preloader.stage-expose { opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
 
-        /* ===== মেইন স্টাইল ===== */
+        /* মেইন স্টাইল */
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
         nav {
@@ -170,7 +166,6 @@
         .settings-select:hover { border-color: var(--primary); }
         .settings-select option { background: #111; color: #fff; }
 
-        /* Hero */
         .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 120px 8% 80px 8%; gap: 50px; }
         .hero-content { flex: 1.2; }
         .hero-subtitle { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
@@ -216,21 +211,21 @@
         .card a { color: var(--primary); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; transition: 0.3s; font-size: 1rem; }
         .card a:hover { text-shadow: 0 0 10px var(--primary); transform: translateX(5px); }
 
-        /* ===== স্কিল প্রোগ্রেস বার ===== */
+        /* স্কিল প্রোগ্রেস বার */
         .skills-container { display: flex; flex-direction: column; gap: 20px; max-width: 700px; }
         .skill-row { display: flex; flex-direction: column; gap: 8px; }
         .skill-info { display: flex; justify-content: space-between; font-weight: 600; font-size: 1rem; }
         .skill-bar { width: 100%; height: 10px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
         .skill-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 10px; transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 0 15px var(--primary-glow); }
 
-        /* ===== প্রজেক্ট শোকেস ===== */
+        /* প্রজেক্ট শোকেস */
         .filter-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
         .filter-btn { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 8px 18px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: 0.3s; }
         .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
         .project-card { display: flex; flex-direction: column; }
         .project-tag { font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
 
-        /* ===== গ্যালারি ===== */
+        /* গ্যালারি */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
         .gallery-item { border-radius: 18px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); transition: 0.3s; }
         .gallery-item:hover { transform: scale(1.03); border-color: var(--primary); }
@@ -240,12 +235,12 @@
         .lightbox img { max-width: 90%; max-height: 85vh; border-radius: 15px; }
         .lightbox-close { position: absolute; top: 25px; right: 35px; font-size: 40px; color: #fff; cursor: pointer; }
 
-        /* ===== Now Playing + ভিজিটর ===== */
+        /* Now Playing উইজেট (ভিজিটর কাউন্টার বাদ) */
         .widgets { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
         .widget { background: var(--card-bg); border: 1px solid var(--border); padding: 15px 22px; border-radius: 15px; font-size: 0.95rem; color: var(--muted); display: flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); }
         .widget strong { color: var(--text); }
 
-        /* ===== কন্টাক্ট ===== */
+        /* কন্টাক্ট */
         .contact-section { text-align: center; padding: 100px 8%; }
         .email-btn { display: inline-block; margin-top: 25px; padding: 18px 45px; font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1)); border: 2px solid var(--primary); border-radius: 50px; box-shadow: 0 0 30px rgba(99, 102, 241, 0.4); transition: all 0.4s ease; position: relative; overflow: hidden; animation: border-glow 2.5s infinite alternate; }
         .email-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 0 50px rgba(236, 72, 153, 0.6); border-color: var(--secondary); }
@@ -253,7 +248,7 @@
         .contact-desc { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto; }
         footer { text-align: center; padding: 35px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.95rem; }
 
-        /* ===== কমান্ড প্যালেট ===== */
+        /* কমান্ড প্যালেট */
         .cmd-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 300000; display: none; justify-content: center; align-items: flex-start; padding-top: 15vh; }
         .cmd-overlay.open { display: flex; }
         .cmd-box { background: #111; border: 1px solid var(--border); border-radius: 16px; width: 90%; max-width: 500px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
@@ -286,7 +281,7 @@
     <div class="cursor-dot"></div>
     <div class="cursor-ring"></div>
 
-    <!-- প্রিলোডার (BD Flag + Dot Reveal) -->
+    <!-- প্রিলোডার -->
     <div id="preloader">
         <div class="bd-flag-bg"></div>
         <div class="loader-ui">
@@ -313,14 +308,12 @@
             <a href="#contact" style="color: var(--primary);" data-i18n="nav_contact">Contact</a>
             <a href="social.html" style="color: var(--secondary);" data-i18n="nav_feed">Social Feed</a>
             
-            <!-- থিম সিলেক্টর (Light/Dark বাদ, ৩টি প্রিমিয়াম মোড) -->
             <select class="settings-select" id="themeSelect" onchange="changeTheme(this.value)">
                 <option value="cyberpunk">🎨 Cyberpunk</option>
                 <option value="aurora">🌊 Aurora</option>
                 <option value="crimson">🌅 Sunset</option>
             </select>
 
-            <!-- কালার স্যুইচার (ডাইনামিক অ্যাকসেন্ট) -->
             <select class="settings-select" id="colorSelect" onchange="changeAccent(this.value)">
                 <option value="purple">🟣 Purple</option>
                 <option value="cyan">🔵 Cyan</option>
@@ -328,7 +321,6 @@
                 <option value="sunset">🟠 Sunset</option>
             </select>
 
-            <!-- ভাষা -->
             <select class="settings-select" id="langSelect" onchange="changeLanguage(this.value)">
                 <option value="en">🇺🇸 English</option>
                 <option value="bn">🇧🇩 বাংলা</option>
@@ -353,9 +345,8 @@
                 <a href="#about" class="btn btn-primary" data-i18n="btn_explore">Explore My World</a>
                 <a href="social.html" class="btn btn-secondary" data-i18n="btn_feed">Visit Feed</a>
             </div>
-            <!-- উইজেটস: ভিজিটর কাউন্টার + Now Playing -->
+            <!-- Now Playing উইজেট (ভিজিটর কাউন্টার বাদ দেওয়া হয়েছে) -->
             <div class="widgets">
-                <div class="widget">👁️ <strong id="visitorCount">0</strong> Visitors</div>
                 <div class="widget">🎧 <strong>Now:</strong> Coding late night</div>
             </div>
         </div>
@@ -375,7 +366,6 @@
         </div>
     </section>
 
-    <!-- স্কিল প্রোগ্রেস বার -->
     <section id="skills">
         <h2 class="section-title reveal" data-i18n="skills_title">My <span>Skills</span></h2>
         <div class="skills-container reveal">
@@ -387,7 +377,6 @@
         </div>
     </section>
 
-    <!-- প্রজেক্ট শোকেস + ফিল্টার -->
     <section id="projects">
         <h2 class="section-title reveal" data-i18n="projects_title">My <span>Projects</span></h2>
         <div class="filter-btns reveal">
@@ -420,7 +409,6 @@
         </div>
     </section>
 
-    <!-- ফটো গ্যালারি + লাইটবক্স -->
     <section id="gallery">
         <h2 class="section-title reveal" data-i18n="gallery_title">My <span>Gallery</span></h2>
         <div class="gallery-grid reveal">
@@ -465,13 +453,11 @@
 
     <footer><span data-i18n="footer_text">© 2026 Sharan Taj. Designed with ❤️</span></footer>
 
-    <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox()">
         <span class="lightbox-close">&times;</span>
         <img id="lightboxImg" src="" alt="Zoom">
     </div>
 
-    <!-- Command Palette Modal -->
     <div class="cmd-overlay" id="cmdPalette" onclick="if(event.target===this) toggleCmd()">
         <div class="cmd-box">
             <input type="text" class="cmd-input" id="cmdInput" placeholder="Search section... (Ctrl+K)" oninput="filterCmd()">
@@ -484,7 +470,7 @@
     </audio>
 
     <script>
-        // ===== 0. প্রিলোডার (আগের মতো, ধীর ও স্মুথ) =====
+        // প্রিলোডার
         let loadProgress = 0;
         const progressBar = document.getElementById('loaderProgress');
         const percentText = document.getElementById('loaderPercent');
@@ -511,7 +497,7 @@
             }
         }, 100);
 
-        // ===== 1. কাস্টম কার্সর =====
+        // কাস্টম কার্সর
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorRing = document.querySelector('.cursor-ring');
         document.addEventListener('mousemove', e => {
@@ -525,7 +511,7 @@
             el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
         });
 
-        // ===== 2. থিম ও কালার স্যুইচার =====
+        // থিম ও কালার স্যুইচার
         function changeTheme(theme) {
             document.body.classList.remove('theme-cyberpunk', 'theme-aurora', 'theme-crimson');
             document.body.classList.add('theme-' + theme);
@@ -545,12 +531,7 @@
             localStorage.setItem('portfolio_accent', color);
         }
 
-        // ===== 3. ভিজিটর কাউন্টার (লোকাল) =====
-        let visits = parseInt(localStorage.getItem('visitor_count') || '0') + 1;
-        localStorage.setItem('visitor_count', visits);
-        document.getElementById('visitorCount').innerText = visits;
-
-        // ===== 4. প্রজেক্ট ফিল্টার =====
+        // প্রজেক্ট ফিল্টার
         function filterProjects(category, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -560,7 +541,7 @@
             });
         }
 
-        // ===== 5. লাইটবক্স =====
+        // লাইটবক্স
         function openLightbox(src) {
             document.getElementById('lightboxImg').src = src;
             document.getElementById('lightbox').classList.add('open');
@@ -569,7 +550,7 @@
             document.getElementById('lightbox').classList.remove('open');
         }
 
-        // ===== 6. স্কিল বার অ্যানিমেশন =====
+        // স্কিল বার
         function animateSkillBars() {
             document.querySelectorAll('.skill-fill').forEach(bar => {
                 const target = bar.getAttribute('data-width');
@@ -577,7 +558,7 @@
             });
         }
 
-        // ===== 7. কমান্ড প্যালেট (Ctrl+K) =====
+        // কমান্ড প্যালেট
         const cmdSections = ['About', 'Skills', 'Projects', 'Gallery', 'Journey', 'Family', 'School', 'Contact'];
         function toggleCmd() {
             const cmd = document.getElementById('cmdPalette');
@@ -610,7 +591,7 @@
             }
         });
 
-        // ===== 8. ভাষা ডিকশনারি (১০টি ভাষা, আগের মতোই) =====
+        // ভাষা ডিকশনারি (১০টি ভাষা)
         const translations = {
             en: {
                 nav_about: "About", nav_skills: "Skills", nav_projects: "Projects", nav_gallery: "Gallery", nav_journey: "Journey", nav_family: "Family", nav_school: "School", nav_contact: "Contact", nav_feed: "Social Feed",
@@ -646,7 +627,6 @@
                 school_desc: "১৯১৫ সালে প্রতিষ্ঠিত, মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয় টাঙ্গাইলের অন্যতম ঐতিহাসিক ও মর্যাদাপূর্ণ শিক্ষাপ্রতিষ্ঠান। এমন একটি কিংবদন্তি স্কুলের ছাত্র হওয়া আমাকে অপরিসীম গর্বে ভরিয়ে দেয়। এখানকার পরিবেশ আমাকে ক্রমাগত আমার সীমা অতিক্রম করতে এবং একাডেমিক ও সহপাঠ্যক্রমিক উভয় ক্ষেত্রেই শ্রেষ্ঠত্ব অর্জন করতে অনুপ্রাণিত করে। এই প্রতিষ্ঠানের সমৃদ্ধ ইতিহাস আমাকে বিশ্বে আমার নিজের ছাপ রাখতে অনুপ্রাণিত করে।",
                 school_btn: "🌐 স্কুলের ওয়েবসাইটে যান →", contact_title: "যোগাযোগ <span>করুন</span>", contact_desc: "কোনো প্রজেক্টের আইডিয়া আছে বা শুধু হাই বলতে চান? নির্দ্বিধায় আমার সাথে যোগাযোগ করুন।", contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© ২০২৬ শরণ তাজ। ডিজাইন করা হয়েছে ❤️ দিয়ে"
             },
-            // হিন্দি (हैलो)
             hi: {
                 nav_about: "परिचय", nav_skills: "कौशल", nav_projects: "प्रोजेक्ट्स", nav_gallery: "गैलरी", nav_journey: "यात्रा", nav_family: "परिवार", nav_school: "स्कूल", nav_contact: "संपर्क", nav_feed: "फ़ीड",
                 hero_subtitle: "सॉफ्टवेयर डेवलपर और छात्र", hero_title: "हैलो, मैं <span>शरण ताज हूँ।</span>", hero_desc: "एक भावुक डेवलपर और स्काउट लीडर जो आधुनिक वेब अनुभव बनाता है।",
@@ -663,7 +643,6 @@
                 school_title: "मेरी <span>शिक्षा</span>", school_name: "मिर्जापुर सरकारी एस.के. पायलट मॉडल हाई स्कूल", school_desc: "1915 में स्थापित, यह टांगाइल के सबसे ऐतिहासिक और प्रतिष्ठित स्कूलों में से एक है।", school_btn: "🌐 स्कूल वेबसाइट देखें →",
                 contact_title: "संपर्क <span>करें</span>", contact_desc: "कोई प्रोजेक्ट आइडिया है या बस नमस्ते कहना चाहते हैं? मुझसे संपर्क करें!", contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 शरण ताज।"
             },
-            // বাকি ভাষাগুলো (ar, es, fr, de, ja, ru, zh) আগের মতোই সংক্ষিপ্ত
             ar: { nav_about: "من أنا", nav_skills: "مهارات", nav_projects: "المشاريع", nav_gallery: "معرض الصور", nav_journey: "رحلة", nav_family: "عائلة", nav_school: "مدرسة", nav_contact: "اتصال", nav_feed: "التغذية", hero_subtitle: "مطور برمجيات وطالب", hero_title: "مرحباً، أنا <span>شاران تاج.</span>", hero_desc: "مطور شغوف وقائد كشافة يصنع تجارب ويب حديثة.", btn_explore: "استكشف عالمي", btn_feed: "زيارة التغذية", about_title: "عن <span>نفسي</span>", about_h3_1: "من أنا؟", about_p_1: "أنا شاب من ميرزابور، تانغيل، عمري 15 عامًا. أدرس في الصف التاسع (العلوم).", about_h3_2: "قائد كشافة", about_p_2: "بصفتي قائد دورية فخور في كشافة بنغلاديش، تعلمت الانضباط والقيادة.", skills_title: " <span>مهاراتي</span>", projects_title: " <span>مشاريعي</span>", gallery_title: " <span>معرضي</span>", journey_title: " <span>رحلتي</span>", journey_h3_1: "البداية", journey_p_1: "بدأت رحلتي إلى عالم التكنولوجيا عندما فتحت محرر الأكواد وكتبت أول سطر من HTML.", journey_h3_2: "التعلم المستمر", journey_p_2: "أنا مؤمن بشدة بالتعلم مدى الحياة. كل يوم، أحاول تعلم شيء جديد.", journey_h3_3: "أهداف المستقبل", journey_p_3: "هدفي النهائي هو أن أصبح مهندس برمجيات عالمي المستوى.", family_title: " <span>عائلتي</span>", family_father: "الأب", family_father_desc: "والدي هو دعمي المستمر وإلهامي الأكبر.", family_mother: "الأم", family_mother_desc: "أمي هي أطيب روح تشكل حياتي بحبها اللامحدود.", family_brother: "الأخ", family_brother_desc: "أخي الصغير ليس مجرد شقيق بل أفضل صديق لي.", school_title: " <span>تعليمي</span>", school_name: "مدرسة ميرزابور الثانوية", school_desc: "تأسست عام 1915، وهي من أعرق المدارس في تانغيل.", school_btn: "🌐 زيارة موقع المدرسة →", contact_title: "دعنا <span>نتواصل</span>", contact_desc: "هل لديك فكرة مشروع أو تريد فقط أن تقول مرحباً؟", contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 شاران تاج." },
             es: { nav_about: "Acerca", nav_skills: "Habilidades", nav_projects: "Proyectos", nav_gallery: "Galería", nav_journey: "Viaje", nav_family: "Familia", nav_school: "Escuela", nav_contact: "Contacto", nav_feed: "Social", hero_subtitle: "Desarrollador y Estudiante", hero_title: "Hola, soy <span>Sharan Taj.</span>", hero_desc: "Un desarrollador apasionado y líder scout creando experiencias web modernas.", btn_explore: "Explorar", btn_feed: "Ver Feed", about_title: "Sobre <span>Mí</span>", about_h3_1: "¿Quién soy?", about_p_1: "Soy un entusiasta de la tecnología de 15 años de Mirzapur, Tangail.", about_h3_2: "Líder Scout", about_p_2: "Como orgulloso Líder de Patrulla en Bangladesh Scouts, he aprendido disciplina y liderazgo.", skills_title: "Mis <span>Habilidades</span>", projects_title: "Mis <span>Proyectos</span>", gallery_title: "Mi <span>Galería</span>", journey_title: "Mi <span>Viaje</span>", journey_h3_1: "El Comienzo", journey_p_1: "Mi viaje al mundo de la tecnología comenzó cuando abrí un editor de código y escribí mi primera línea de HTML.", journey_h3_2: "Aprendizaje Continuo", journey_p_2: "Creo firmemente en el aprendizaje permanente. Cada día intento aprender algo nuevo.", journey_h3_3: "Metas Futuras", journey_p_3: "Mi objetivo final es convertirme en un Ingeniero de Software de clase mundial.", family_title: "Mi <span>Familia</span>", family_father: "Padre", family_father_desc: "Mi padre es mi apoyo constante y mi mayor inspiración.", family_mother: "Madre", family_mother_desc: "Mi madre es el alma más bondadosa que da forma a mi vida.", family_brother: "Hermano", family_brother_desc: "Mi hermano menor no es solo un hermano sino mi mejor amigo.", school_title: "Mi <span>Educación</span>", school_name: "Escuela Secundaria Mirzapur", school_desc: "Fundada en 1915, es una de las instituciones educativas más históricas de Tangail.", school_btn: "🌐 Visitar Escuela →", contact_title: "Vamos a <span>Conectar</span>", contact_desc: "¿Tienes un proyecto en mente o solo quieres saludar? ¡No dudes en contactarme!", contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj." },
             fr: { nav_about: "À propos", nav_skills: "Compétences", nav_projects: "Projets", nav_gallery: "Galerie", nav_journey: "Voyage", nav_family: "Famille", nav_school: "École", nav_contact: "Contact", nav_feed: "Flux", hero_subtitle: "Développeur et Étudiant", hero_title: "Salut, je suis <span>Sharan Taj.</span>", hero_desc: "Un développeur passionné et chef scout créant des expériences web modernes.", btn_explore: "Explorer", btn_feed: "Voir le Flux", about_title: "À <span>Propos</span>", about_h3_1: "Qui suis-je?", about_p_1: "Je suis un passionné de technologie de 15 ans de Mirzapur, Tangail.", about_h3_2: "Chef Scout", about_p_2: "En tant que fier chef de patrouille aux Scouts du Bangladesh, j'ai appris la discipline et le leadership.", skills_title: "Mes <span>Compétences</span>", projects_title: "Mes <span>Projets</span>", gallery_title: "Ma <span>Galerie</span>", journey_title: "Mon <span>Voyage</span>", journey_h3_1: "Le Début", journey_p_1: "Mon voyage dans le monde de la technologie a commencé lorsque j'ai ouvert un éditeur de code et écrit ma première ligne de HTML.", journey_h3_2: "Apprentissage Continu", journey_p_2: "Je crois fermement à l'apprentissage tout au long de la vie. Chaque jour, j'essaie d'apprendre quelque chose de nouveau.", journey_h3_3: "Objectifs Futurs", journey_p_3: "Mon objectif ultime est de devenir un ingénieur logiciel de classe mondiale.", family_title: "Ma <span>Famille</span>", family_father: "Père", family_father_desc: "Mon père est mon soutien constant et ma plus grande inspiration.", family_mother: "Mère", family_mother_desc: "Ma mère est l'âme la plus gentille qui façonne ma vie.", family_brother: "Frère", family_brother_desc: "Mon jeune frère n'est pas seulement un frère mais mon meilleur ami.", school_title: "Mon <span>Éducation</span>", school_name: "Lycée de Mirzapur", school_desc: "Fondé en 1915, c'est l'un des établissements les plus historiques de Tangail.", school_btn: "🌐 Visiter l'École →", contact_title: "Entrons en <span>Contact</span>", contact_desc: "Vous avez un projet en tête ou vous voulez juste dire bonjour ? N'hésitez pas à me contacter.", contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj." },
@@ -743,13 +722,11 @@
                             typeText(el);
                         }
                     });
-                    // animate skill bars when in view
                     if (reveals[j].querySelector('.skill-fill')) animateSkillBars();
                 }
             }
         }
 
-        // 3D Tilt on cards
         document.querySelectorAll('.card').forEach(card => {
             card.onmousemove = e => {
                 const rect = card.getBoundingClientRect();
@@ -768,7 +745,6 @@
             };
         });
 
-        // Auto Music
         const audio = document.getElementById('bgMusic');
         let hasPlayed = false;
         function playMusicOnFirstClick() {
@@ -779,7 +755,6 @@
         document.addEventListener('click', playMusicOnFirstClick);
         document.addEventListener('touchstart', playMusicOnFirstClick);
 
-        // Particles
         const canvas = document.getElementById('particles-js');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
@@ -801,7 +776,6 @@
         }
         animateParticles();
 
-        // Restore saved settings
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('portfolio_theme_mode') || 'cyberpunk';
             changeTheme(savedTheme);
