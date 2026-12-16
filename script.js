@@ -1,29 +1,40 @@
-// ===== প্রিলোডার =====
-let loadProgress = 0;
-const progressBar = document.getElementById('loaderProgress');
-const percentText = document.getElementById('loaderPercent');
+// ===== স্মার্ট প্রিলোডার (প্রথম ভিজিটে একবার, পরে স্কিপ) =====
 const preloader = document.getElementById('preloader');
+const hasSeenIntro = sessionStorage.getItem('portfolio_intro_seen') === 'true';
 
-const loadInterval = setInterval(() => {
-    loadProgress += Math.random() * 3.5 + 1.2;
-    if (loadProgress >= 100) {
-        loadProgress = 100;
-        clearInterval(loadInterval);
-        progressBar.style.width = '100%';
-        percentText.innerText = '100%';
-        setTimeout(() => preloader.classList.add('stage-dot'), 800);
-        setTimeout(() => preloader.classList.add('stage-white'), 1600);
-        setTimeout(() => {
-            preloader.classList.add('stage-expose');
-            document.body.classList.remove('loading-active');
-            reveal();
-        }, 3200);
-        setTimeout(() => preloader.style.display = 'none', 4500);
-    } else {
-        progressBar.style.width = loadProgress + '%';
-        percentText.innerText = Math.floor(loadProgress) + '%';
-    }
-}, 100);
+if (hasSeenIntro) {
+    preloader.style.display = 'none';
+    document.body.classList.remove('loading-active');
+    reveal();
+} else {
+    let loadProgress = 0;
+    const progressBar = document.getElementById('loaderProgress');
+    const percentText = document.getElementById('loaderPercent');
+
+    const loadInterval = setInterval(() => {
+        loadProgress += Math.random() * 3.5 + 1.2;
+        if (loadProgress >= 100) {
+            loadProgress = 100;
+            clearInterval(loadInterval);
+            progressBar.style.width = '100%';
+            percentText.innerText = '100%';
+            setTimeout(() => preloader.classList.add('stage-dot'), 800);
+            setTimeout(() => preloader.classList.add('stage-white'), 1600);
+            setTimeout(() => {
+                preloader.classList.add('stage-expose');
+                document.body.classList.remove('loading-active');
+                reveal();
+            }, 3200);
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                sessionStorage.setItem('portfolio_intro_seen', 'true');
+            }, 4500);
+        } else {
+            progressBar.style.width = loadProgress + '%';
+            percentText.innerText = Math.floor(loadProgress) + '%';
+        }
+    }, 100);
+}
 
 // ===== কাস্টম কার্সর =====
 const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -354,5 +365,10 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('colorSelect').value = savedAccent;
     const savedLang = localStorage.getItem('portfolio_lang') || 'en';
     document.getElementById('langSelect').value = savedLang;
-    setTimeout(() => changeLanguage(savedLang), 3100);
+
+    if (sessionStorage.getItem('portfolio_intro_seen') === 'true') {
+        changeLanguage(savedLang);
+    } else {
+        setTimeout(() => changeLanguage(savedLang), 3100);
+    }
 });
