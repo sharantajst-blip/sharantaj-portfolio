@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Privacy Policy | Sharan Taj</title>
+    <link rel="icon" href="SHARANTAJWEB.jpg" type="image/jpeg">
+    <meta name="description" content="Privacy Policy for Sharan Taj's portfolio website. Learn how your data is handled.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --text: #ffffff;
+            --muted: #a1a1aa;
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --card-bg: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, #1a0b2e, #050505 70%);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 40px 5%;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 300px; height: 300px; background: var(--primary); top: -80px; left: -80px; }
+        .orb-2 { width: 280px; height: 280px; background: var(--secondary); bottom: -80px; right: -80px; animation-delay: -3s; }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -40px) scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: var(--text);
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .last-updated {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(24px, 4vw, 40px);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s ease;
+        }
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .card h2 {
+            font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .card ul {
+            color: var(--muted);
+            padding-left: 22px;
+            margin-top: 10px;
+        }
+        .card li {
+            margin-bottom: 8px;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        .highlight {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .contact-box p {
+            margin-bottom: 14px;
+        }
+        .contact-box a {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 20px rgba(99,102,241,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-box a:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 35px rgba(236,72,153,0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 25px 5%; }
+            .card { padding: 20px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated: December 2026</p>
+
+        <div class="card">
+            <h2>📌 Introduction</h2>
+            <p>Welcome to my portfolio website. This Privacy Policy explains how I handle your information when you visit <span class="highlight">sharantaj.podu.dev</span>. I respect your privacy and keep things simple—this site is a personal portfolio, and I do not collect personal data.</p>
+        </div>
+
+        <div class="card">
+            <h2>📊 Information I Collect</h2>
+            <p>This website is a static portfolio. I <span class="highlight">do not collect, store, or share any personal information</span> from visitors.</p>
+            <ul>
+                <li><strong>No cookies</strong> are set by this website.</li>
+                <li><strong>No analytics or tracking scripts</strong> are used.</li>
+                <li><strong>No forms</strong> are present that collect personal data.</li>
+                <li><strong>No user accounts</strong> or logins exist on this site.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🌐 Third-Party Services</h2>
+            <p>This site loads fonts from Google Fonts and may load icons from external CDNs. These services may collect non-personal technical data (like IP address) as part of their normal operation. Please refer to their own privacy policies for details.</p>
+        </div>
+
+        <div class="card">
+            <h2>🔒 Data Security</h2>
+            <p>Since I do not collect any personal data, there is no stored data to protect. Your privacy is naturally protected by the design of this website.</p>
+        </div>
+
+        <div class="card">
+            <h2>👶 Children's Privacy</h2>
+            <p>This website is safe for all ages. I do not knowingly collect information from anyone, including children under 13.</p>
+        </div>
+
+        <div class="card">
+            <h2>📝 Changes to This Policy</h2>
+            <p>I may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date.</p>
+        </div>
+
+        <div class="contact-box">
+            <p>If you have any questions about this Privacy Policy, feel free to reach out:</p>
+            <a href="mailto:sharantajst@gmail.com">✉️ sharantajst@gmail.com</a>
+        </div>
+
+        <footer>
+            © 2026 Sharan Taj. Designed with ❤️
+        </footer>
+    </div>
+
+</body>
+</html>
