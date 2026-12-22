@@ -18,12 +18,7 @@
             --border: rgba(255,255,255,0.1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
 
         body {
             background: radial-gradient(circle at 20% 20%, #1a0b2e, #050505 70%);
@@ -35,146 +30,63 @@
             overflow-x: hidden;
         }
 
-        /* Background orbs */
-        .orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.4;
-            z-index: 0;
-            pointer-events: none;
-            animation: floatOrb 10s ease-in-out infinite alternate;
-        }
+        .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 0; pointer-events: none; animation: floatOrb 10s ease-in-out infinite alternate; }
         .orb-1 { width: 300px; height: 300px; background: var(--primary); top: -80px; left: -80px; }
         .orb-2 { width: 280px; height: 280px; background: var(--secondary); bottom: -80px; right: -80px; animation-delay: -3s; }
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -40px) scale(1.2); }
-        }
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -40px) scale(1.2); } }
 
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-        }
+        .container { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
 
         .back-link {
-            display: inline-block;
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            margin-bottom: 30px;
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
+            display: inline-block; color: var(--muted); text-decoration: none;
+            font-size: 0.9rem; margin-bottom: 30px; padding: 8px 16px;
+            border-radius: 10px; border: 1px solid var(--border); transition: all 0.3s ease;
         }
-        .back-link:hover {
-            color: var(--text);
-            border-color: var(--primary);
-            background: var(--card-bg);
-        }
+        .back-link:hover { color: var(--text); border-color: var(--primary); background: var(--card-bg); }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 2.8rem);
-            font-weight: 900;
-            margin-bottom: 10px;
+            font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; margin-bottom: 10px;
             background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        .last-updated {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 40px;
-        }
+        .last-updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 40px; }
 
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: clamp(24px, 4vw, 40px);
-            margin-bottom: 24px;
-            backdrop-filter: blur(10px);
-            transition: border-color 0.3s ease;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 20px; padding: clamp(24px, 4vw, 40px);
+            margin-bottom: 24px; backdrop-filter: blur(10px); transition: border-color 0.3s ease;
         }
-        .card:hover {
-            border-color: rgba(99, 102, 241, 0.4);
-        }
+        .card:hover { border-color: rgba(99, 102, 241, 0.4); }
 
         .card h2 {
-            font-size: clamp(1.2rem, 2.8vw, 1.5rem);
-            font-weight: 700;
-            margin-bottom: 14px;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size: clamp(1.2rem, 2.8vw, 1.5rem); font-weight: 700;
+            margin-bottom: 14px; color: var(--primary); display: flex; align-items: center; gap: 10px;
         }
 
-        .card p {
-            color: var(--muted);
-            font-size: clamp(0.95rem, 2vw, 1.05rem);
-            margin-bottom: 12px;
-            text-align: justify;
-        }
-
-        .card ul {
-            color: var(--muted);
-            padding-left: 22px;
-            margin-top: 10px;
-        }
-        .card li {
-            margin-bottom: 8px;
-            font-size: clamp(0.95rem, 2vw, 1.05rem);
-        }
-
-        .highlight {
-            color: var(--text);
-            font-weight: 600;
-        }
+        .card p { color: var(--muted); font-size: clamp(0.95rem, 2vw, 1.05rem); margin-bottom: 12px; text-align: justify; }
+        .card ul { color: var(--muted); padding-left: 22px; margin-top: 10px; }
+        .card li { margin-bottom: 8px; font-size: clamp(0.95rem, 2vw, 1.05rem); }
+        .highlight { color: var(--text); font-weight: 600; }
 
         .contact-box {
             background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
             border: 1px solid rgba(99,102,241,0.3);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-            margin-top: 30px;
+            border-radius: 16px; padding: 24px; text-align: center; margin-top: 30px;
         }
-        .contact-box p {
-            margin-bottom: 14px;
-        }
+        .contact-box p { margin-bottom: 14px; }
         .contact-box a {
-            display: inline-block;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: 700;
-            text-decoration: none;
-            color: #fff;
+            display: inline-block; padding: 12px 28px; border-radius: 50px;
+            font-weight: 700; text-decoration: none; color: #fff;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             box-shadow: 0 0 20px rgba(99,102,241,0.4);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .contact-box a:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 35px rgba(236,72,153,0.6);
-        }
+        .contact-box a:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 35px rgba(236,72,153,0.6); }
 
-        footer {
-            text-align: center;
-            padding: 30px 0;
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-top: 20px;
-        }
+        footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.9rem; margin-top: 20px; }
 
-        @media (max-width: 600px) {
-            body { padding: 25px 5%; }
-            .card { padding: 20px 18px; }
-        }
+        @media (max-width: 600px) { body { padding: 25px 5%; } .card { padding: 20px 18px; } }
     </style>
 </head>
 <body>
@@ -222,6 +134,12 @@
         <div class="card">
             <h2>📝 Changes to This Policy</h2>
             <p>I may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date.</p>
+        </div>
+
+        <!-- New section added above contact box -->
+        <div class="card">
+            <h2>📬 Contact for Privacy Concerns</h2>
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how your data is handled, please reach out to me directly via email. I will respond as soon as possible.</p>
         </div>
 
         <div class="contact-box">
