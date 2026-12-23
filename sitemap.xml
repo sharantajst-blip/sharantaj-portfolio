@@ -7,6 +7,18 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://sharantaj.podu.dev/projects.html</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://sharantaj.podu.dev/blog.html</loc>
+        <lastmod>2026-12-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://sharantaj.podu.dev/privacy.html</loc>
         <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
