@@ -368,3 +368,33 @@ window.addEventListener('DOMContentLoaded', () => {
     if (sessionStorage.getItem('portfolio_intro_seen') === 'true') changeLanguage(savedLang);
     else setTimeout(() => changeLanguage(savedLang), 3100);
 });
+// ===== Contact Form AJAX Submit =====
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = contactForm.querySelector('button');
+        const originalText = btn.innerText;
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+            });
+            if (response.ok) {
+                showToast('✅ Message sent successfully!');
+                contactForm.reset();
+            } else {
+                showToast('❌ Failed to send. Please try again.');
+            }
+        } catch (err) {
+            showToast('❌ Network error. Please try again.');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = originalText;
+        }
+    });
+}
