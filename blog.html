@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Sharan Taj</title>
+    <link rel="icon" href="SHARANTAJWEB.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050505; --text:#fff; --muted:#a1a1aa; --primary:#6366f1; --secondary:#ec4899; --card-bg:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.1); }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+        body { background:radial-gradient(circle at 20% 20%,#1a0b2e,#050505 70%); color:var(--text); line-height:1.8; padding:40px 5%; min-height:100vh; }
+        .container { max-width:850px; margin:0 auto; }
+        .back-link { display:inline-block; color:var(--muted); text-decoration:none; font-size:0.9rem; margin-bottom:30px; padding:8px 16px; border-radius:10px; border:1px solid var(--border); transition:0.3s; }
+        .back-link:hover { color:var(--text); border-color:var(--primary); background:var(--card-bg); }
+        h1 { font-size:clamp(2rem,5vw,2.8rem); font-weight:900; margin-bottom:10px; background:linear-gradient(135deg,#fff,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { color:var(--muted); margin-bottom:40px; }
+        .post { background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:clamp(24px,4vw,36px); margin-bottom:24px; backdrop-filter:blur(10px); transition:0.3s; }
+        .post:hover { border-color:rgba(99,102,241,0.4); }
+        .post-date { color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:8px; }
+        .post h2 { font-size:clamp(1.3rem,3vw,1.6rem); margin-bottom:10px; }
+        .post p { color:var(--muted); font-size:clamp(0.95rem,2vw,1.05rem); text-align:justify; }
+        footer { text-align:center; padding:30px 0; color:var(--muted); font-size:0.9rem; margin-top:20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        <h1>My Blog</h1>
+        <p class="subtitle">Thoughts, coding tips, and stories from my journey</p>
+
+        <article class="post">
+            <div class="post-date">December 20, 2026</div>
+            <h2>Why I Love Web Development</h2>
+            <p>Web development allows me to turn ideas into reality. From designing a simple page to building full-fledged applications, every line of code teaches me something new. In this post, I share what inspired me to start coding and why I keep going...</p>
+        </article>
+
+        <article class="post">
+            <div class="post-date">December 15, 2026</div>
+            <h2>My Scouting Journey</h2>
+            <p>Being a Patrol Leader in Bangladesh Scouts has taught me discipline, leadership, and the value of service. From organizing camps to helping fellow scouts, every experience has shaped who I am...</p>
+        </article>
+
+        <article class="post">
+            <div class="post-date">December 10, 2026</div>
+            <h2>Mirzapur: My Hometown</h2>
+            <p>Mirzapur is a historic town in Tangail, home to the famous Kumudini Hospital and the Bangshi River. Growing up here has given me a deep appreciation for history and community...</p>
+        </article>
+
+        <footer>© 2026 Sharan Taj. Designed with ❤️</footer>
+    </div>
+</body>
+</html>
