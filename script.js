@@ -44,7 +44,7 @@ if (isDesktop) {
         cursorDot.style.left = e.clientX + 'px'; cursorDot.style.top = e.clientY + 'px';
         cursorRing.style.left = e.clientX + 'px'; cursorRing.style.top = e.clientY + 'px';
     });
-    document.querySelectorAll('a, button, .card, select').forEach(el => {
+    document.querySelectorAll('a, button, .card, .gallery-item, select, .bd-card').forEach(el => {
         el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
         el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
     });
@@ -57,8 +57,21 @@ function changeTheme(theme) {
     document.body.classList.add('theme-' + theme);
     localStorage.setItem('portfolio_theme_mode', theme);
 }
+function changeAccent(color) {
+    const map = {
+        purple: { p: '#6366f1', s: '#ec4899', g: 'rgba(99,102,241,0.8)' },
+        cyan: { p: '#06b6d4', s: '#3b82f6', g: 'rgba(6,182,212,0.8)' },
+        emerald: { p: '#10b981', s: '#34d399', g: 'rgba(16,185,129,0.8)' },
+        sunset: { p: '#f59e0b', s: '#ef4444', g: 'rgba(245,158,11,0.8)' }
+    };
+    const c = map[color] || map.purple;
+    document.documentElement.style.setProperty('--primary', c.p);
+    document.documentElement.style.setProperty('--secondary', c.s);
+    document.documentElement.style.setProperty('--primary-glow', c.g);
+    localStorage.setItem('portfolio_accent', color);
+}
 
-// ===== প্রজেক্ট ফিল্টার =====
+// ===== প্রজেক্ট ফিল্টার / লাইটবক্স / কমান্ড প্যালেট =====
 function filterProjects(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -67,12 +80,12 @@ function filterProjects(category, btn) {
         card.style.display = (category === 'all' || cat === category) ? 'flex' : 'none';
     });
 }
+function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
-// ===== কমান্ড প্যালেট =====
-const cmdSections = ['About', 'Skills', 'Projects', 'Contact'];
+const cmdSections = ['About','Skills','Projects','Gallery','Bangladesh','Journey','Family','School','Contact'];
 function toggleCmd() {
     const cmd = document.getElementById('cmdPalette');
-    if (!cmd) return;
     cmd.classList.toggle('open');
     if (cmd.classList.contains('open')) {
         document.getElementById('cmdInput').value = '';
@@ -99,66 +112,484 @@ document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); toggleCmd(); }
 });
 
-// ===== Reveal + Scroll Progress + Back to Top =====
-const scrollProgress = document.getElementById('scrollProgress');
-const backToTopBtn = document.getElementById('backToTop');
-
-window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (scrollProgress) scrollProgress.style.width = percent + '%';
-    if (backToTopBtn) {
-        if (scrollTop > 400) backToTopBtn.classList.add('show');
-        else backToTopBtn.classList.remove('show');
+// ===== অনুবাদ (সহজ ভাষায়) =====
+const translations = {
+    en: {
+        nav_about: "About", nav_skills: "Skills", nav_projects: "Projects", nav_gallery: "Gallery",
+        nav_bangladesh: "Bangladesh", nav_journey: "Journey", nav_family: "Family", nav_school: "School",
+        nav_contact: "Contact", nav_blog: "Blog", nav_projects_page: "All Projects",
+        hero_subtitle: "Class 9 Student & Web Developer",
+        hero_title: "Hi, I am <span>Sharan Taj.</span>",
+        hero_desc: "I live in Mirzapur, Tangail. I like making websites and small apps. Right now I am learning HTML, CSS, JavaScript and Python.",
+        btn_explore: "See My Work", btn_feed: "Contact Me",
+        about_title: "About <span>Me</span>", about_h3_1: "Who am I?",
+        about_p_1: "I am 15 years old. I study in Class 9 (Science) at Mirzapur Govt. S.K. Pilot Model High School. I live in Mirzapur, Tangail with my family. I started learning coding because I wanted to know how websites actually work. These days I spend my free time building small projects and learning new things.",
+        about_h3_2: "Scout Leader",
+        about_p_2: "I am a Patrol Leader in Bangladesh Scouts. Being a scout taught me to be disciplined, to help others, and to work with a team. I also like to guide my younger friends when they need help.",
+        skills_title: "My <span>Skills</span>", projects_title: "My <span>Projects</span>", gallery_title: "My <span>Gallery</span>",
+        journey_title: "My <span>Journey</span>", journey_h3_1: "The Beginning",
+        journey_p_1: "I started coding when I first opened a code editor and wrote a simple HTML heading. Seeing my own text on a page felt amazing. From then on I kept learning little by little.",
+        journey_h3_2: "Continuous Learning",
+        journey_p_2: "I try to learn something new every week — a new CSS trick, a small Python script, or just a better way to write clean code. Coding challenges and small projects help me improve.",
+        journey_h3_3: "Future Goals",
+        journey_p_3: "My goal is to become a good software engineer. I want to build apps that actually help people — maybe for students, or for my own town. For now, I am focusing on my studies and building small things step by step.",
+        family_title: "My <span>Family</span>", family_father: "Father",
+        family_father_desc: "My father, Sohel Mohsin, always supports me. He encourages me to learn new things and never stops believing in me.",
+        family_mother: "Mother",
+        family_mother_desc: "My mother, Fahmida Taj, is the kindest person I know. She takes care of everything at home and always prays for me.",
+        family_brother: "Brother",
+        family_brother_desc: "My younger brother, Shayan Taj, is my best friend. We play together, fight sometimes, and share everything.",
+        school_title: "My <span>Education</span>",
+        school_name: "Mirzapur Govt. S.K. Pilot Model High School",
+        school_desc: "My school was established in 1915. It is one of the oldest schools in Tangail. I feel proud to be a student here. The teachers are helpful and the environment is friendly for learning.",
+        school_btn: "🌐 Visit School Website →",
+        contact_title: "Let's <span>Connect</span>",
+        contact_desc: "If you want to say hi or ask something, just send me an email. I reply as soon as I can.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj.",
+        bd_title: "🇧🇩 <span>Bangladesh</span>", bd_history_title: "History & Independence",
+        bd_history_text: "Bangladesh became independent in 1971 after a nine-month war. The Language Movement in 1952 and the March 7 speech in 1971 were important steps. Around 3 million people gave their lives for this country. We celebrate Victory Day on December 16.",
+        bd_symbols_title: "National Symbols", bd_culture_title: "Culture & People",
+        bd_culture_text: "Bangladesh is mostly Bengali, but more than 50 small ethnic groups also live here, like Chakma, Marma, Garo and Santal. We celebrate Pahela Baishakh, Eid, Durga Puja, Buddha Purnima and Christmas together. That is what makes our country special.",
+        bd_geography_title: "Geography & Climate",
+        bd_geography_text: "Bangladesh is in South Asia, with an area of about 147,570 square km. It has India, Myanmar and the Bay of Bengal around it. The Tropic of Cancer passes through the middle. We have six seasons and a tropical monsoon climate.",
+        bd_links_title: "Useful Links"
+    },
+    bn: {
+        nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_projects: "প্রজেক্ট", nav_gallery: "গ্যালারি",
+        nav_bangladesh: "বাংলাদেশ", nav_journey: "যাত্রা", nav_family: "পরিবার", nav_school: "বিদ্যালয়",
+        nav_contact: "যোগাযোগ", nav_blog: "ব্লগ", nav_projects_page: "সব প্রজেক্ট",
+        hero_subtitle: "নবম শ্রেণীর শিক্ষার্থী ও ওয়েব ডেভেলপার",
+        hero_title: "হ্যালো, আমি <span>শরণ তাজ।</span>",
+        hero_desc: "আমি মির্জাপুর, টাঙ্গাইলে থাকি। ওয়েবসাইট আর ছোট অ্যাপ বানাতে ভালোবাসি। এখন HTML, CSS, JavaScript আর Python শিখছি।",
+        btn_explore: "আমার কাজ দেখো", btn_feed: "যোগাযোগ করো",
+        about_title: "আমার <span>পরিচিতি</span>", about_h3_1: "আমি কে?",
+        about_p_1: "আমার বয়স ১৫ বছর। আমি মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়ে নবম শ্রেণীতে (বিজ্ঞান) পড়ি। পরিবারের সাথে মির্জাপুর, টাঙ্গাইলে থাকি। কোডিং শেখা শুরু করেছি কারণ জানতে চেয়েছিলাম ওয়েবসাইট আসলে কীভাবে কাজ করে। এখন ফ্রি সময়ে ছোট প্রজেক্ট বানাই আর নতুন জিনিস শিখি।",
+        about_h3_2: "স্কাউট লিডার",
+        about_p_2: "আমি বাংলাদেশ স্কাউটসের পেট্রোল লিডার। স্কাউটিং আমাকে শৃঙ্খলা, অন্যদের সাহায্য করা আর দলে কাজ করা শিখিয়েছে। ছোট বন্ধুরা সাহায্য চাইলে আমি পাশে থাকি।",
+        skills_title: "আমার <span>দক্ষতা</span>", projects_title: "আমার <span>প্রজেক্ট</span>", gallery_title: "আমার <span>গ্যালারি</span>",
+        journey_title: "আমার <span>যাত্রা</span>", journey_h3_1: "শুরু",
+        journey_p_1: "প্রথমবার কোড এডিটর খুলে একটা HTML হেডিং লিখেছিলাম। নিজের লেখা পেজে দেখে ভালো লেগেছিল। তারপর থেকে একটু একটু করে শিখছি।",
+        journey_h3_2: "নিরন্তর শেখা",
+        journey_p_2: "প্রতি সপ্তাহে নতুন কিছু শেখার চেষ্টা করি — নতুন CSS ট্রিক, ছোট Python স্ক্রিপ্ট, বা পরিষ্কার কোড লেখার উপায়। ছোট প্রজেক্ট আর চ্যালেঞ্জ আমাকে এগিয়ে নেয়।",
+        journey_h3_3: "ভবিষ্যতের লক্ষ্য",
+        journey_p_3: "আমার লক্ষ্য ভালো সফটওয়্যার ইঞ্জিনিয়ার হওয়া। এমন অ্যাপ বানাতে চাই যা মানুষের কাজে লাগে — হয়তো শিক্ষার্থীদের জন্য, বা আমার শহরের জন্য। এখন পড়াশোনা আর ছোট ছোট কাজ করে এগোচ্ছি।",
+        family_title: "আমার <span>পরিবার</span>", family_father: "বাবা",
+        family_father_desc: "আমার বাবা সোহেল মহসিন সবসময় আমাকে সমর্থন করেন। নতুন কিছু শিখতে উৎসাহ দেন আর আমার ওপর ভরসা রাখেন।",
+        family_mother: "মা",
+        family_mother_desc: "আমার মা ফাহমিদা তাজ সবচেয়ে দয়ালু মানুষ। সংসারের সবকিছু সামলান আর আমার জন্য দোয়া করেন।",
+        family_brother: "ভাই",
+        family_brother_desc: "আমার ছোট ভাই শয়ণ তাজ আমার সেরা বন্ধু। একসাথে খেলি, মাঝে মাঝে ঝগড়া করি, আর সবকিছু শেয়ার করি।",
+        school_title: "আমার <span>শিক্ষা</span>",
+        school_name: "মির্জাপুর সরকারি এস.কে. পাইলট মডেল উচ্চ বিদ্যালয়",
+        school_desc: "আমার স্কুল ১৯১৫ সালে প্রতিষ্ঠিত। টাঙ্গাইলের সবচেয়ে পুরনো স্কুলগুলোর একটি। এখানে পড়ি বলে গর্ব হয়। শিক্ষকরা সহায়ক আর পড়ার পরিবেশ ভালো।",
+        school_btn: "🌐 স্কুলের ওয়েবসাইটে যান →",
+        contact_title: "যোগাযোগ <span>করুন</span>",
+        contact_desc: "হাই বলতে বা কিছু জিজ্ঞেস করতে চাইলে ইমেইল করো। যত দ্রুত পারি উত্তর দিই।",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© ২০২৬ শরণ তাজ।",
+        bd_title: "🇧🇩 <span>বাংলাদেশ</span>", bd_history_title: "ইতিহাস ও স্বাধীনতা",
+        bd_history_text: "১৯৭১ সালে নয় মাসের যুদ্ধের পর বাংলাদেশ স্বাধীন হয়। ১৯৫২ সালের ভাষা আন্দোলন আর ১৯৭১ সালের ৭ই মার্চের ভাষণ ছিল গুরুত্বপূর্ণ ধাপ। প্রায় ৩০ লাখ মানুষ জীবন দিয়েছেন এই দেশের জন্য। ১৬ ডিসেম্বর আমরা বিজয় দিবস পালন করি।",
+        bd_symbols_title: "জাতীয় প্রতীক", bd_culture_title: "সংস্কৃতি ও মানুষ",
+        bd_culture_text: "বাংলাদেশ মূলত বাঙালি, তবে এখানে চাকমা, মারমা, গারো, সাঁওতালসহ ৫০টিরও বেশি ছোট নৃগোষ্ঠী বাস করে। পহেলা বৈশাখ, ঈদ, দুর্গাপূজা, বুদ্ধ পূর্ণিমা আর বড়দিন আমরা একসাথে পালন করি। এটাই আমাদের দেশকে বিশেষ করে তুলেছে।",
+        bd_geography_title: "ভূগোল ও জলবায়ু",
+        bd_geography_text: "বাংলাদেশ দক্ষিণ এশিয়ায়, আয়তন প্রায় ১,৪৭,৫৭০ বর্গকিলোমিটার। চারপাশে ভারত, মিয়ানমার আর বঙ্গোপসাগর। কর্কটক্রান্তি রেখা মাঝখান দিয়ে গেছে। এখানে ছয়টি ঋতু আর ক্রান্তীয় মৌসুমী জলবায়ু।",
+        bd_links_title: "দরকারি লিংক"
+    },
+    hi: {
+        nav_about: "परिचय", nav_skills: "कौशल", nav_projects: "प्रोजेक्ट्स", nav_gallery: "गैलरी",
+        nav_bangladesh: "बांग्लादेश", nav_journey: "यात्रा", nav_family: "परिवार", nav_school: "स्कूल",
+        nav_contact: "संपर्क", nav_blog: "ब्लॉग", nav_projects_page: "सभी प्रोजेक्ट",
+        hero_subtitle: "कक्षा 9 छात्र और वेब डेवलपर",
+        hero_title: "हैलो, मैं <span>शरण ताज हूँ।</span>",
+        hero_desc: "मैं मिर्जापुर, टांगाइल में रहता हूँ। वेबसाइट और छोटे ऐप बनाना पसंद है। अभी HTML, CSS, JavaScript और Python सीख रहा हूँ।",
+        btn_explore: "मेरा काम देखें", btn_feed: "संपर्क करें",
+        about_title: "मेरे <span>बारे में</span>", about_h3_1: "मैं कौन हूँ?",
+        about_p_1: "मैं 15 साल का हूँ। मिर्जापुर सरकारी स्कूल में कक्षा 9 (विज्ञान) में पढ़ता हूँ। परिवार के साथ मिर्जापुर, टांगाइल में रहता हूँ। कोडिंग सीखना शुरू किया क्योंकि जानना था वेबसाइट कैसे काम करती है।",
+        about_h3_2: "स्काउट लीडर",
+        about_p_2: "मैं बांग्लादेश स्काउट्स में पेट्रोल लीडर हूँ। स्काउटिंग ने अनुशासन, दूसरों की मदद और टीम में काम करना सिखाया।",
+        skills_title: "मेरे <span>कौशल</span>", projects_title: "मेरे <span>प्रोजेक्ट्स</span>", gallery_title: "मेरी <span>गैलरी</span>",
+        journey_title: "मेरी <span>यात्रा</span>", journey_h3_1: "शुरुआत",
+        journey_p_1: "पहली बार कोड एडिटर खोलकर HTML हेडिंग लिखा था। अपना लिखा पेज देखकर अच्छा लगा। तब से धीरे-धीरे सीख रहा हूँ।",
+        journey_h3_2: "निरंतर सीखना",
+        journey_p_2: "हर हफ्ते कुछ नया सीखने की कोशिश करता हूँ — नया CSS ट्रिक, छोटा Python स्क्रिप्ट, या साफ कोड लिखने का तरीका।",
+        journey_h3_3: "भविष्य के लक्ष्य",
+        journey_p_3: "मेरा लक्ष्य अच्छा सॉफ्टवेयर इंजीनियर बनना है। ऐसे ऐप बनाना चाहता हूँ जो लोगों के काम आएँ। अभी पढ़ाई और छोटे काम करके आगे बढ़ रहा हूँ।",
+        family_title: "मेरा <span>परिवार</span>", family_father: "पिता",
+        family_father_desc: "मेरे पिता सोहेल महसीन हमेशा मेरा साथ देते हैं। नई चीजें सीखने के लिए प्रोत्साहित करते हैं।",
+        family_mother: "माता",
+        family_mother_desc: "मेरी माँ फहमीदा ताज सबसे दयालु इंसान हैं। घर का सब कुछ संभालती हैं और मेरे लिए दुआ करती हैं।",
+        family_brother: "भाई",
+        family_brother_desc: "मेरा छोटा भाई शयान ताज मेरा सबसे अच्छा दोस्त है। साथ खेलते हैं, कभी झगड़ते हैं, सब शेयर करते हैं।",
+        school_title: "मेरी <span>शिक्षा</span>",
+        school_name: "मिर्जापुर सरकारी एस.के. पायलट मॉडल हाई स्कूल",
+        school_desc: "मेरा स्कूल 1915 में बना था। टांगाइल के सबसे पुराने स्कूलों में से एक। यहाँ पढ़कर गर्व होता है। शिक्षक सहायक हैं और माहौल अच्छा है।",
+        school_btn: "🌐 स्कूल वेबसाइट देखें →",
+        contact_title: "संपर्क <span>करें</span>",
+        contact_desc: "हैलो कहना है या कुछ पूछना है? ईमेल करें। जल्दी जवाब देता हूँ।",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 शरण ताज।",
+        bd_title: "🇧🇩 <span>बांग्लादेश</span>", bd_history_title: "इतिहास और स्वतंत्रता",
+        bd_history_text: "1971 में नौ महीने के युद्ध के बाद बांग्लादेश स्वतंत्र हुआ। 1952 का भाषा आंदोलन और 1971 का 7 मार्च भाषण महत्वपूर्ण थे। लगभग 30 लाख लोगों ने जान दी। 16 दिसंबर को विजय दिवस मनाते हैं।",
+        bd_symbols_title: "राष्ट्रीय प्रतीक", bd_culture_title: "संस्कृति और लोग",
+        bd_culture_text: "बांग्लादेश मुख्यतः बंगाली है, लेकिन यहाँ 50 से ज्यादा छोटे समूह भी रहते हैं। पहेला बैशाख, ईद, दुर्गा पूजा, बुद्ध पूर्णिमा और क्रिसमस सब मिलकर मनाते हैं।",
+        bd_geography_title: "भूगोल और जलवायु",
+        bd_geography_text: "बांग्लादेश दक्षिण एशिया में है, क्षेत्रफल लगभग 1,47,570 वर्ग किमी। चारों ओर भारत, म्यांमार और बंगाल की खाड़ी। कर्क रेखा बीच से गुजरती है। छह ऋतुएँ और मानसूनी जलवायु।",
+        bd_links_title: "उपयोगी लिंक"
+    },
+    ar: {
+        nav_about: "من أنا", nav_skills: "مهارات", nav_projects: "المشاريع", nav_gallery: "معرض الصور",
+        nav_bangladesh: "بنغلاديش", nav_journey: "رحلة", nav_family: "عائلة", nav_school: "مدرسة",
+        nav_contact: "اتصال", nav_blog: "مدونة", nav_projects_page: "كل المشاريع",
+        hero_subtitle: "طالب في الصف التاسع ومطور ويب",
+        hero_title: "مرحباً، أنا <span>شاران تاج.</span>",
+        hero_desc: "أعيش في ميرزابور، تانغيل. أحب بناء المواقع والتطبيقات الصغيرة. أتعلم حالياً HTML و CSS و JavaScript و Python.",
+        btn_explore: "شاهد أعمالي", btn_feed: "تواصل معي",
+        about_title: "عن <span>نفسي</span>", about_h3_1: "من أنا؟",
+        about_p_1: "عمري 15 عاماً. أدرس في الصف التاسع (العلوم) بمدرسة ميرزابور. أعيش مع عائلتي في ميرزابور، تانغيل. بدأت تعلم البرمجة لأنني أردت معرفة كيف تعمل المواقع.",
+        about_h3_2: "قائد كشافة",
+        about_p_2: "أنا قائد دورية في كشافة بنغلاديش. علمتني الكشافة الانضباط ومساعدة الآخرين والعمل الجماعي.",
+        skills_title: " <span>مهاراتي</span>", projects_title: " <span>مشاريعي</span>", gallery_title: " <span>معرضي</span>",
+        journey_title: " <span>رحلتي</span>", journey_h3_1: "البداية",
+        journey_p_1: "بدأت عندما فتحت محرر الأكواد وكتبت أول عنوان HTML. رؤية نصي على الصفحة كانت رائعة. من ذلك اليوم أتعلم شيئاً فشيئاً.",
+        journey_h3_2: "التعلم المستمر",
+        journey_p_2: "أحاول تعلم شيء جديد كل أسبوع — حيلة CSS جديدة، سكربت Python صغير، أو طريقة أفضل لكتابة الكود.",
+        journey_h3_3: "أهداف المستقبل",
+        journey_p_3: "هدفي أن أصبح مهندس برمجيات جيداً. أريد بناء تطبيقات تفيد الناس. حالياً أركز على دراستي والمشاريع الصغيرة.",
+        family_title: " <span>عائلتي</span>", family_father: "الأب",
+        family_father_desc: "والدي سوهيل محسن يدعمني دائماً. يشجعني على تعلم أشياء جديدة ويثق بي.",
+        family_mother: "الأم",
+        family_mother_desc: "والدتي فحميدة تاج هي أطيب إنسان أعرفه. تهتم بكل شيء في البيت وتدعو لي.",
+        family_brother: "الأخ",
+        family_brother_desc: "أخي الصغير شايان تاج هو أفضل صديق لي. نلعب معاً ونتشارك كل شيء.",
+        school_title: " <span>تعليمي</span>",
+        school_name: "مدرسة ميرزابور الثانوية",
+        school_desc: "تأسست مدرستي عام 1915. من أقدم مدارس تانغيل. أفتخر بالدراسة هنا. المعلمون متعاونون والبيئة جيدة.",
+        school_btn: "🌐 زيارة موقع المدرسة →",
+        contact_title: "دعنا <span>نتواصل</span>",
+        contact_desc: "تريد أن تقول مرحباً أو تسأل شيئاً؟ أرسل لي بريداً. سأرد بأسرع ما يمكن.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 شاران تاج.",
+        bd_title: "🇧🇩 <span>بنغلاديش</span>", bd_history_title: "التاريخ والاستقلال",
+        bd_history_text: "استقلت بنغلاديش عام 1971 بعد حرب تسعة أشهر. حركة اللغة 1952 وخطاب 7 مارس 1971 كانت خطوات مهمة. ضحى حوالي 3 ملايين شخص بحياتهم. نحتفل بيوم النصر في 16 ديسمبر.",
+        bd_symbols_title: "الرموز الوطنية", bd_culture_title: "الثقافة والناس",
+        bd_culture_text: "بنغلاديش أغلبها بنغالي، لكن يعيش فيها أكثر من 50 مجموعة عرقية صغيرة. نحتفل معاً ببويلا بيشاك والعيد ودورغا بوجا وبوذا بورنيما وعيد الميلاد.",
+        bd_geography_title: "الجغرافيا والمناخ",
+        bd_geography_text: "بنغلاديش في جنوب آسيا، مساحتها حوالي 147,570 كم². يحيط بها الهند وميانمار وخليج البنغال. يمر مدار السرطان من المنتصف. ستة فصول ومناخ موسمي استوائي.",
+        bd_links_title: "روابط مفيدة"
+    },
+    es: {
+        nav_about: "Acerca", nav_skills: "Habilidades", nav_projects: "Proyectos", nav_gallery: "Galería",
+        nav_bangladesh: "Bangladesh", nav_journey: "Viaje", nav_family: "Familia", nav_school: "Escuela",
+        nav_contact: "Contacto", nav_blog: "Blog", nav_projects_page: "Todos los proyectos",
+        hero_subtitle: "Estudiante de 9º grado y desarrollador web",
+        hero_title: "Hola, soy <span>Sharan Taj.</span>",
+        hero_desc: "Vivo en Mirzapur, Tangail. Me gusta hacer sitios web y pequeñas apps. Ahora estoy aprendiendo HTML, CSS, JavaScript y Python.",
+        btn_explore: "Ver mi trabajo", btn_feed: "Contáctame",
+        about_title: "Sobre <span>Mí</span>", about_h3_1: "¿Quién soy?",
+        about_p_1: "Tengo 15 años. Estudio 9º grado (Ciencias) en la escuela de Mirzapur. Vivo con mi familia en Mirzapur, Tangail. Empecé a programar porque quería saber cómo funcionan los sitios web.",
+        about_h3_2: "Líder Scout",
+        about_p_2: "Soy Líder de Patrulla en Bangladesh Scouts. El escultismo me enseñó disciplina, a ayudar a los demás y a trabajar en equipo.",
+        skills_title: "Mis <span>Habilidades</span>", projects_title: "Mis <span>Proyectos</span>", gallery_title: "Mi <span>Galería</span>",
+        journey_title: "Mi <span>Viaje</span>", journey_h3_1: "El Comienzo",
+        journey_p_1: "Empecé cuando abrí un editor de código y escribí un título HTML. Ver mi texto en una página fue increíble. Desde entonces aprendo poco a poco.",
+        journey_h3_2: "Aprendizaje Continuo",
+        journey_p_2: "Intento aprender algo nuevo cada semana — un truco de CSS, un pequeño script de Python o una forma más limpia de escribir código.",
+        journey_h3_3: "Metas Futuras",
+        journey_p_3: "Mi meta es ser un buen ingeniero de software. Quiero crear apps que ayuden a la gente. Por ahora me concentro en mis estudios y proyectos pequeños.",
+        family_title: "Mi <span>Familia</span>", family_father: "Padre",
+        family_father_desc: "Mi padre, Sohel Mohsin, siempre me apoya. Me anima a aprender cosas nuevas y confía en mí.",
+        family_mother: "Madre",
+        family_mother_desc: "Mi madre, Fahmida Taj, es la persona más amable que conozco. Cuida todo en casa y reza por mí.",
+        family_brother: "Hermano",
+        family_brother_desc: "Mi hermano menor, Shayan Taj, es mi mejor amigo. Jugamos juntos, peleamos a veces y compartimos todo.",
+        school_title: "Mi <span>Educación</span>",
+        school_name: "Escuela Secundaria Mirzapur",
+        school_desc: "Mi escuela fue fundada en 1915. Es una de las más antiguas de Tangail. Estoy orgulloso de estudiar aquí. Los profesores son amables y el ambiente es bueno.",
+        school_btn: "🌐 Visitar Escuela →",
+        contact_title: "Vamos a <span>Conectar</span>",
+        contact_desc: "¿Quieres saludar o preguntar algo? Envíame un correo. Respondo lo antes posible.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj.",
+        bd_title: "🇧🇩 <span>Bangladesh</span>", bd_history_title: "Historia e Independencia",
+        bd_history_text: "Bangladesh se independizó en 1971 tras nueve meses de guerra. El Movimiento Lingüístico de 1952 y el discurso del 7 de marzo de 1971 fueron pasos importantes. Unos 3 millones de personas dieron su vida. Celebramos el Día de la Victoria el 16 de diciembre.",
+        bd_symbols_title: "Símbolos Nacionales", bd_culture_title: "Cultura y Gente",
+        bd_culture_text: "Bangladesh es mayormente bengalí, pero también viven más de 50 grupos étnicos pequeños. Celebramos juntos Pahela Baishakh, Eid, Durga Puja, Buddha Purnima y Navidad.",
+        bd_geography_title: "Geografía y Clima",
+        bd_geography_text: "Bangladesh está en el sur de Asia, con unos 147,570 km². Limita con India, Myanmar y la Bahía de Bengala. El Trópico de Cáncer pasa por el medio. Seis estaciones y clima monzónico tropical.",
+        bd_links_title: "Enlaces Útiles"
+    },
+    fr: {
+        nav_about: "À propos", nav_skills: "Compétences", nav_projects: "Projets", nav_gallery: "Galerie",
+        nav_bangladesh: "Bangladesh", nav_journey: "Voyage", nav_family: "Famille", nav_school: "École",
+        nav_contact: "Contact", nav_blog: "Blog", nav_projects_page: "Tous les projets",
+        hero_subtitle: "Élève de 9e et développeur web",
+        hero_title: "Salut, je suis <span>Sharan Taj.</span>",
+        hero_desc: "J'habite à Mirzapur, Tangail. J'aime créer des sites web et de petites apps. J'apprends actuellement HTML, CSS, JavaScript et Python.",
+        btn_explore: "Voir mon travail", btn_feed: "Me contacter",
+        about_title: "À <span>Propos</span>", about_h3_1: "Qui suis-je ?",
+        about_p_1: "J'ai 15 ans. Je suis en 9e (Sciences) à l'école de Mirzapur. Je vis avec ma famille à Mirzapur, Tangail. J'ai commencé la programmation pour comprendre comment fonctionnent les sites web.",
+        about_h3_2: "Chef Scout",
+        about_p_2: "Je suis chef de patrouille aux Scouts du Bangladesh. Le scoutisme m'a appris la discipline, à aider les autres et à travailler en équipe.",
+        skills_title: "Mes <span>Compétences</span>", projects_title: "Mes <span>Projets</span>", gallery_title: "Ma <span>Galerie</span>",
+        journey_title: "Mon <span>Voyage</span>", journey_h3_1: "Le Début",
+        journey_p_1: "J'ai commencé en ouvrant un éditeur de code et en écrivant un titre HTML. Voir mon texte sur une page était magique. Depuis, j'apprends petit à petit.",
+        journey_h3_2: "Apprentissage Continu",
+        journey_p_2: "J'essaie d'apprendre quelque chose de nouveau chaque semaine — une astuce CSS, un petit script Python ou une meilleure façon d'écrire du code.",
+        journey_h3_3: "Objectifs Futurs",
+        journey_p_3: "Mon objectif est de devenir un bon ingénieur logiciel. Je veux créer des apps utiles aux gens. Pour l'instant, je me concentre sur mes études et de petits projets.",
+        family_title: "Ma <span>Famille</span>", family_father: "Père",
+        family_father_desc: "Mon père, Sohel Mohsin, me soutient toujours. Il m'encourage à apprendre de nouvelles choses et croit en moi.",
+        family_mother: "Mère",
+        family_mother_desc: "Ma mère, Fahmida Taj, est la personne la plus gentille que je connaisse. Elle s'occupe de tout à la maison et prie pour moi.",
+        family_brother: "Frère",
+        family_brother_desc: "Mon petit frère, Shayan Taj, est mon meilleur ami. On joue ensemble, on se dispute parfois et on partage tout.",
+        school_title: "Mon <span>Éducation</span>",
+        school_name: "Lycée de Mirzapur",
+        school_desc: "Mon école a été fondée en 1915. C'est l'une des plus anciennes de Tangail. Je suis fier d'y étudier. Les professeurs sont serviables et l'ambiance est bonne.",
+        school_btn: "🌐 Visiter l'École →",
+        contact_title: "Entrons en <span>Contact</span>",
+        contact_desc: "Tu veux dire bonjour ou poser une question ? Envoie-moi un email. Je réponds dès que possible.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj.",
+        bd_title: "🇧🇩 <span>Bangladesh</span>", bd_history_title: "Histoire et Indépendance",
+        bd_history_text: "Le Bangladesh est devenu indépendant en 1971 après neuf mois de guerre. Le Mouvement linguistique de 1952 et le discours du 7 mars 1971 ont été des étapes importantes. Environ 3 millions de personnes ont donné leur vie. Nous célébrons le Jour de la Victoire le 16 décembre.",
+        bd_symbols_title: "Symboles Nationaux", bd_culture_title: "Culture et Peuple",
+        bd_culture_text: "Le Bangladesh est majoritairement bengali, mais plus de 50 petits groupes ethniques y vivent aussi. Nous célébrons ensemble Pahela Baishakh, l'Aïd, Durga Puja, Buddha Purnima et Noël.",
+        bd_geography_title: "Géographie et Climat",
+        bd_geography_text: "Le Bangladesh est en Asie du Sud, avec environ 147 570 km². Il est entouré par l'Inde, le Myanmar et le golfe du Bengale. Le tropique du Cancer passe au milieu. Six saisons et un climat tropical de mousson.",
+        bd_links_title: "Liens Utiles"
+    },
+    de: {
+        nav_about: "Über", nav_skills: "Fähigkeiten", nav_projects: "Projekte", nav_gallery: "Galerie",
+        nav_bangladesh: "Bangladesch", nav_journey: "Reise", nav_family: "Familie", nav_school: "Schule",
+        nav_contact: "Kontakt", nav_blog: "Blog", nav_projects_page: "Alle Projekte",
+        hero_subtitle: "Schüler der 9. Klasse & Webentwickler",
+        hero_title: "Hallo, ich bin <span>Sharan Taj.</span>",
+        hero_desc: "Ich lebe in Mirzapur, Tangail. Ich baue gern Websites und kleine Apps. Gerade lerne ich HTML, CSS, JavaScript und Python.",
+        btn_explore: "Meine Arbeit ansehen", btn_feed: "Kontakt",
+        about_title: "Über <span>Mich</span>", about_h3_1: "Wer bin ich?",
+        about_p_1: "Ich bin 15 Jahre alt. Ich besuche die 9. Klasse (Naturwissenschaften) in Mirzapur. Ich lebe mit meiner Familie in Mirzapur, Tangail. Ich habe mit dem Programmieren angefangen, weil ich wissen wollte, wie Websites funktionieren.",
+        about_h3_2: "Pfadfinderleiter",
+        about_p_2: "Ich bin Patrouillenleiter bei Bangladesh Scouts. Pfadfinder haben mir Disziplin, Hilfsbereitschaft und Teamarbeit beigebracht.",
+        skills_title: "Meine <span>Fähigkeiten</span>", projects_title: "Meine <span>Projekte</span>", gallery_title: "Meine <span>Galerie</span>",
+        journey_title: "Meine <span>Reise</span>", journey_h3_1: "Der Anfang",
+        journey_p_1: "Ich begann, als ich einen Code-Editor öffnete und eine HTML-Überschrift schrieb. Meinen Text auf einer Seite zu sehen, war toll. Seitdem lerne ich Schritt für Schritt.",
+        journey_h3_2: "Kontinuierliches Lernen",
+        journey_p_2: "Ich versuche jede Woche etwas Neues zu lernen — einen CSS-Trick, ein kleines Python-Skript oder eine saubere Art, Code zu schreiben.",
+        journey_h3_3: "Zukünftige Ziele",
+        journey_p_3: "Mein Ziel ist es, ein guter Softwareentwickler zu werden. Ich möchte Apps bauen, die Menschen helfen. Jetzt konzentriere ich mich auf die Schule und kleine Projekte.",
+        family_title: "Meine <span>Familie</span>", family_father: "Vater",
+        family_father_desc: "Mein Vater, Sohel Mohsin, unterstützt mich immer. Er ermutigt mich, Neues zu lernen, und glaubt an mich.",
+        family_mother: "Mutter",
+        family_mother_desc: "Meine Mutter, Fahmida Taj, ist die netteste Person, die ich kenne. Sie kümmert sich um alles zu Hause und betet für mich.",
+        family_brother: "Bruder",
+        family_brother_desc: "Mein jüngerer Bruder, Shayan Taj, ist mein bester Freund. Wir spielen zusammen, streiten manchmal und teilen alles.",
+        school_title: "Meine <span>Bildung</span>",
+        school_name: "Mirzapur Gymnasium",
+        school_desc: "Meine Schule wurde 1915 gegründet. Sie ist eine der ältesten in Tangail. Ich bin stolz, hier zu lernen. Die Lehrer sind hilfsbereit und die Umgebung ist gut.",
+        school_btn: "🌐 Schule Besuchen →",
+        contact_title: "Lass uns <span>Verbinden</span>",
+        contact_desc: "Du willst Hallo sagen oder etwas fragen? Schreib mir eine E-Mail. Ich antworte so schnell ich kann.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Sharan Taj.",
+        bd_title: "🇧🇩 <span>Bangladesch</span>", bd_history_title: "Geschichte & Unabhängigkeit",
+        bd_history_text: "Bangladesch wurde 1971 nach neun Monaten Krieg unabhängig. Die Sprachbewegung 1952 und die Rede vom 7. März 1971 waren wichtige Schritte. Rund 3 Millionen Menschen gaben ihr Leben. Am 16. Dezember feiern wir den Siegstag.",
+        bd_symbols_title: "Nationale Symbole", bd_culture_title: "Kultur & Menschen",
+        bd_culture_text: "Bangladesch ist überwiegend bengalisch, aber hier leben auch über 50 kleine ethnische Gruppen. Wir feiern gemeinsam Pahela Baishakh, Eid, Durga Puja, Buddha Purnima und Weihnachten.",
+        bd_geography_title: "Geographie & Klima",
+        bd_geography_text: "Bangladesch liegt in Südasien, mit etwa 147.570 km². Es grenzt an Indien, Myanmar und den Golf von Bengalen. Der Wendekreis des Krebses verläuft durch die Mitte. Sechs Jahreszeiten und tropisches Monsunklima.",
+        bd_links_title: "Nützliche Links"
+    },
+    ja: {
+        nav_about: "私について", nav_skills: "スキル", nav_projects: "プロジェクト", nav_gallery: "ギャラリー",
+        nav_bangladesh: "バングラデシュ", nav_journey: "旅", nav_family: "家族", nav_school: "学校",
+        nav_contact: "連絡先", nav_blog: "ブログ", nav_projects_page: "すべてのプロジェクト",
+        hero_subtitle: "9年生・ウェブ開発者",
+        hero_title: "こんにちは、<span>シャラン・タージ</span>です。",
+        hero_desc: "ミルザプール、タンガイルに住んでいます。ウェブサイトや小さなアプリを作るのが好きです。今は HTML、CSS、JavaScript、Python を学んでいます。",
+        btn_explore: "作品を見る", btn_feed: "連絡する",
+        about_title: "私に<span>ついて</span>", about_h3_1: "私は誰？",
+        about_p_1: "15歳です。ミルザプールの学校で9年生（理科）を学んでいます。家族とミルザプール、タンガイルに住んでいます。ウェブサイトの仕組みを知りたくてプログラミングを始めました。",
+        about_h3_2: "スカウトリーダー",
+        about_p_2: "バングラデシュスカウトのパトロールリーダーです。スカウト活動で規律、人を助けること、チームワークを学びました。",
+        skills_title: "私の<span>スキル</span>", projects_title: "私の<span>プロジェクト</span>", gallery_title: "私の<span>ギャラリー</span>",
+        journey_title: "私の<span>旅</span>", journey_h3_1: "始まり",
+        journey_p_1: "コードエディタを開いて HTML の見出しを書いたのが始まりです。自分の文章がページに表示されて感動しました。それから少しずつ学んでいます。",
+        journey_h3_2: "継続的な学習",
+        journey_p_2: "毎週何か新しいことを学ぶようにしています — CSS のテクニック、小さな Python スクリプト、きれいなコードの書き方など。",
+        journey_h3_3: "将来の目標",
+        journey_p_3: "目標は良いソフトウェアエンジニアになることです。人の役に立つアプリを作りたいです。今は勉強と小さなプロジェクトに集中しています。",
+        family_title: "私の<span>家族</span>", family_father: "父",
+        family_father_desc: "父のソヘル・モーシンはいつも支えてくれます。新しいことを学ぶよう励まし、信じてくれます。",
+        family_mother: "母",
+        family_mother_desc: "母のファミダ・タージは私が知る中で一番優しい人です。家のことを全部やってくれて、私のために祈ってくれます。",
+        family_brother: "弟",
+        family_brother_desc: "弟のシャヤン・タージは親友です。一緒に遊び、時々けんかし、何でも共有します。",
+        school_title: "私の<span>教育</span>",
+        school_name: "ミルザプール政府S.K.パイロットモデル高校",
+        school_desc: "私の学校は1915年に設立されました。タンガイルで最も古い学校の一つです。ここで学べて誇りに思います。先生は親切で環境も良いです。",
+        school_btn: "🌐 学校サイトへ →",
+        contact_title: "つながり<span>ましょう</span>",
+        contact_desc: "こんにちはと言いたい、または質問がありますか？メールしてください。できるだけ早く返信します。",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 シャラン・タージ。",
+        bd_title: "🇧🇩 <span>バングラデシュ</span>", bd_history_title: "歴史と独立",
+        bd_history_text: "バングラデシュは1971年、9か月の戦争の後に独立しました。1952年の言語運動と1971年3月7日の演説が重要な一歩でした。約300万人が命を捧げました。12月16日に勝利の日を祝います。",
+        bd_symbols_title: "国家のシンボル", bd_culture_title: "文化と人々",
+        bd_culture_text: "バングラデシュは主にベンガル人ですが、50以上の小さな民族グループも住んでいます。パヘラ・バイシャク、イード、ドゥルガ・プジャ、ブッダ・プルニマ、クリスマスを一緒に祝います。",
+        bd_geography_title: "地理と気候",
+        bd_geography_text: "バングラデシュは南アジアにあり、面積は約147,570平方キロメートルです。インド、ミャンマー、ベンガル湾に囲まれています。北回帰線が中央を通ります。6つの季節と熱帯モンスーン気候です。",
+        bd_links_title: "役立つリンク"
+    },
+    ru: {
+        nav_about: "Обо мне", nav_skills: "Навыки", nav_projects: "Проекты", nav_gallery: "Галерея",
+        nav_bangladesh: "Бангладеш", nav_journey: "Путь", nav_family: "Семья", nav_school: "Школа",
+        nav_contact: "Контакты", nav_blog: "Блог", nav_projects_page: "Все проекты",
+        hero_subtitle: "Ученик 9 класса и веб-разработчик",
+        hero_title: "Привет, я <span>Шаран Тадж.</span>",
+        hero_desc: "Я живу в Мирзапуре, Тангайл. Мне нравится делать сайты и небольшие приложения. Сейчас учу HTML, CSS, JavaScript и Python.",
+        btn_explore: "Мои работы", btn_feed: "Связаться",
+        about_title: "Обо <span>мне</span>", about_h3_1: "Кто я?",
+        about_p_1: "Мне 15 лет. Учусь в 9 классе (наука) в школе Мирзапура. Живу с семьёй в Мирзапуре, Тангайл. Начал учиться программированию, потому что хотел понять, как работают сайты.",
+        about_h3_2: "Скаут-Лидер",
+        about_p_2: "Я лидер патруля в скаутах Бангладеш. Скаутинг научил меня дисциплине, помощи другим и работе в команде.",
+        skills_title: "Мои <span>Навыки</span>", projects_title: "Мои <span>Проекты</span>", gallery_title: "Моя <span>Галерея</span>",
+        journey_title: "Мой <span>Путь</span>", journey_h3_1: "Начало",
+        journey_p_1: "Всё началось, когда я открыл редактор кода и написал простой HTML-заголовок. Увидеть свой текст на странице было здорово. С тех пор учусь понемногу.",
+        journey_h3_2: "Непрерывное обучение",
+        journey_p_2: "Стараюсь каждую неделю узнавать что-то новое — трюк CSS, небольшой скрипт Python или лучший способ писать чистый код.",
+        journey_h3_3: "Цели на будущее",
+        journey_p_3: "Моя цель — стать хорошим инженером-программистом. Хочу создавать приложения, полезные людям. Пока сосредоточен на учёбе и небольших проектах.",
+        family_title: "Моя <span>Семья</span>", family_father: "Отец",
+        family_father_desc: "Мой отец, Сохель Мохсин, всегда меня поддерживает. Он поощряет учиться новому и верит в меня.",
+        family_mother: "Мать",
+        family_mother_desc: "Моя мама, Фахмида Тадж, самый добрый человек, которого я знаю. Она заботится обо всём дома и молится за меня.",
+        family_brother: "Брат",
+        family_brother_desc: "Мой младший брат, Шаян Тадж, мой лучший друг. Мы играем вместе, иногда ссоримся и делимся всем.",
+        school_title: "Мое <span>Образование</span>",
+        school_name: "Школа Мирзапура",
+        school_desc: "Моя школа основана в 1915 году. Одна из старейших в Тангайле. Горжусь, что учусь здесь. Учителя помогают, обстановка хорошая.",
+        school_btn: "🌐 Сайт Школы →",
+        contact_title: "Давайте <span>Свяжемся</span>",
+        contact_desc: "Хочешь поздороваться или что-то спросить? Напиши мне на почту. Отвечу как можно быстрее.",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 Шаран Тадж.",
+        bd_title: "🇧🇩 <span>Бангладеш</span>", bd_history_title: "История и Независимость",
+        bd_history_text: "Бангладеш стал независимым в 1971 году после девяти месяцев войны. Языковое движение 1952 года и речь 7 марта 1971 года были важными шагами. Около 3 миллионов человек отдали свои жизни. 16 декабря мы празднуем День Победы.",
+        bd_symbols_title: "Национальные Символы", bd_culture_title: "Культура и Люди",
+        bd_culture_text: "Бангладеш в основном бенгальский, но здесь живут более 50 малых этнических групп. Мы вместе празднуем Пахела Байшах, Ид, Дурга Пуджу, Будда Пурниму и Рождество.",
+        bd_geography_title: "География и Климат",
+        bd_geography_text: "Бангладеш находится в Южной Азии, площадь около 147 570 кв. км. Его окружают Индия, Мьянма и Бенгальский залив. Тропик Рака проходит через середину. Шесть сезонов и тропический муссонный климат.",
+        bd_links_title: "Полезные Ссылки"
+    },
+    zh: {
+        nav_about: "关于", nav_skills: "技能", nav_projects: "项目", nav_gallery: "相册",
+        nav_bangladesh: "孟加拉国", nav_journey: "旅程", nav_family: "家庭", nav_school: "学校",
+        nav_contact: "联系", nav_blog: "博客", nav_projects_page: "所有项目",
+        hero_subtitle: "九年级学生 & 网页开发者",
+        hero_title: "你好，我是<span>沙兰·塔吉。</span>",
+        hero_desc: "我住在米尔扎普尔，坦盖尔。我喜欢做网站和小应用。现在正在学习 HTML、CSS、JavaScript 和 Python。",
+        btn_explore: "看我的作品", btn_feed: "联系我",
+        about_title: "关于<span>我</span>", about_h3_1: "我是谁？",
+        about_p_1: "我15岁。在米尔扎普尔学校读九年级（理科）。和家人住在米尔扎普尔，坦盖尔。开始学编程是因为想知道网站是怎么工作的。",
+        about_h3_2: "童军领袖",
+        about_p_2: "我是孟加拉国童军的巡逻队长。童军教会了我纪律、帮助他人和团队合作。",
+        skills_title: "我的<span>技能</span>", projects_title: "我的<span>项目</span>", gallery_title: "我的<span>相册</span>",
+        journey_title: "我的<span>旅程</span>", journey_h3_1: "开始",
+        journey_p_1: "第一次打开代码编辑器写 HTML 标题时开始的。看到自己的文字显示在页面上，感觉很棒。从那以后一点点学习。",
+        journey_h3_2: "持续学习",
+        journey_p_2: "每周都试着学点新东西——一个 CSS 技巧、一个小 Python 脚本，或者写出更干净的代码。",
+        journey_h3_3: "未来目标",
+        journey_p_3: "我的目标是成为一名优秀的软件工程师。想做出对人们有用的应用。现在专注于学业和小项目。",
+        family_title: "我的<span>家庭</span>", family_father: "父亲",
+        family_father_desc: "我的父亲 Sohel Mohsin 一直支持我。他鼓励我学新东西，相信我。",
+        family_mother: "母亲",
+        family_mother_desc: "我的母亲 Fahmida Taj 是我认识的最善良的人。她照顾家里的一切，为我祈祷。",
+        family_brother: "兄弟",
+        family_brother_desc: "我的弟弟 Shayan Taj 是我最好的朋友。我们一起玩，有时吵架，什么都会分享。",
+        school_title: "我的<span>教育</span>",
+        school_name: "米尔扎普尔政府S.K.试点模范高中",
+        school_desc: "我的学校成立于1915年。是坦盖尔最古老的学校之一。在这里学习我很自豪。老师很热心，环境也好。",
+        school_btn: "🌐 访问学校网站 →",
+        contact_title: "让我们<span>联系</span>",
+        contact_desc: "想打个招呼或问点什么？给我发邮件。我会尽快回复。",
+        contact_btn: "✉️ sharantajst@gmail.com", footer_text: "© 2026 沙兰·塔吉。",
+        bd_title: "🇧🇩 <span>孟加拉国</span>", bd_history_title: "历史与独立",
+        bd_history_text: "孟加拉国在1971年经过九个月的战争后独立。1952年的语言运动和1971年3月7日的演讲是重要的一步。约300万人献出了生命。我们在12月16日庆祝胜利日。",
+        bd_symbols_title: "国家象征", bd_culture_title: "文化与人民",
+        bd_culture_text: "孟加拉国主要是孟加拉人，但也有50多个小民族群体住在这里。我们一起庆祝孟加拉新年、开斋节、杜尔迦节、佛诞节和圣诞节。",
+        bd_geography_title: "地理与气候",
+        bd_geography_text: "孟加拉国位于南亚，面积约147,570平方公里。周围是印度、缅甸和孟加拉湾。北回归线从中间穿过。有六个季节和热带季风气候。",
+        bd_links_title: "有用链接"
     }
-    reveal();
-});
+};
 
+function changeLanguage(lang) {
+    const dict = translations[lang] || translations['en'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            if (dict[key].includes('<span>')) el.innerHTML = dict[key];
+            else el.innerText = dict[key];
+        }
+    });
+    const cardMappings = [
+        { id: 'about', els: [document.querySelectorAll('#about .card .type-effect')[0], document.querySelectorAll('#about .card .type-effect')[1]] },
+        { id: 'journey', els: [document.querySelectorAll('#journey .card .type-effect')[0], document.querySelectorAll('#journey .card .type-effect')[1], document.querySelectorAll('#journey .card .type-effect')[2]] },
+        { id: 'family', els: [document.querySelectorAll('#family .card .type-effect')[0], document.querySelectorAll('#family .card .type-effect')[1], document.querySelectorAll('#family .card .type-effect')[2]] },
+        { id: 'school', els: [document.querySelectorAll('#school .card .type-effect')[0]] }
+    ];
+    cardMappings.forEach(section => {
+        section.els.forEach((el, index) => {
+            if (!el) return;
+            let newText = "";
+            if (section.id === 'about') newText = index === 0 ? dict.about_p_1 : dict.about_p_2;
+            if (section.id === 'journey') newText = index === 0 ? dict.journey_p_1 : (index === 1 ? dict.journey_p_2 : dict.journey_p_3);
+            if (section.id === 'family') newText = index === 0 ? dict.family_father_desc : (index === 1 ? dict.family_mother_desc : dict.family_brother_desc);
+            if (section.id === 'school') newText = dict.school_desc;
+            el.setAttribute('data-text', newText);
+            el.innerText = '';
+            el.classList.remove('typed-done');
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.classList.add('typed-done');
+                typeText(el);
+            }
+        });
+    });
+    localStorage.setItem('portfolio_lang', lang);
+}
+
+function typeText(element) {
+    const text = element.getAttribute('data-text');
+    if (!text) return;
+    element.innerHTML = '';
+    element.classList.add('typing-cursor');
+    let index = 0;
+    function type() {
+        if (index < text.length) {
+            element.innerHTML += text.charAt(index);
+            index++;
+            setTimeout(type, 10);
+        } else {
+            element.classList.remove('typing-cursor');
+        }
+    }
+    type();
+}
+
+window.addEventListener('scroll', reveal);
 function reveal() {
     document.querySelectorAll('.reveal').forEach(el => {
         const top = el.getBoundingClientRect().top;
-        if (top < window.innerHeight - 100) el.classList.add('active');
+        if (top < window.innerHeight - 100) {
+            el.classList.add('active');
+            el.querySelectorAll('.type-effect').forEach(te => {
+                if (!te.classList.contains('typed-done') && te.getAttribute('data-text')) {
+                    te.classList.add('typed-done');
+                    typeText(te);
+                }
+            });
+        }
     });
 }
 reveal();
 
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ===== Share & Print =====
-function sharePage() {
-    const data = { title: 'Sharan Taj | Portfolio', text: 'Check out my portfolio!', url: 'https://sharantaj.podu.dev' };
-    if (navigator.share) navigator.share(data).catch(() => {});
-    else if (navigator.clipboard) {
-        navigator.clipboard.writeText(data.url).then(() => showToast('🔗 Link copied!'));
-    } else prompt('Copy this link:', data.url);
-}
-function printCV() { window.print(); }
-
-function showToast(message) {
-    const toast = document.createElement('div');
-    toast.innerText = message;
-    toast.style.cssText = `
-        position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        color: #fff; padding: 12px 24px; border-radius: 30px;
-        font-weight: 600; font-size: 0.95rem; z-index: 999999;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    `;
-    document.body.appendChild(toast);
-    setTimeout(() => {
-        toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateX(-50%) translateY(20px)';
-        setTimeout(() => toast.remove(), 400);
-    }, 2500);
-}
-
-// ===== 3D Tilt on cards =====
+// ===== 3D Tilt =====
 if (isDesktop) {
-    document.querySelectorAll('.card').forEach(card => {
+    document.querySelectorAll('.card, .bd-card').forEach(card => {
         card.onmousemove = e => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left, y = e.clientY - rect.top;
@@ -172,6 +603,17 @@ if (isDesktop) {
         card.onmouseleave = () => { card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`; };
     });
 }
+
+// ===== Music =====
+const audio = document.getElementById('bgMusic');
+let hasPlayed = false;
+function playMusicOnFirstClick() {
+    if (!hasPlayed && audio) {
+        audio.play().then(() => { hasPlayed = true; }).catch(e => console.log(e));
+    }
+}
+document.addEventListener('click', playMusicOnFirstClick);
+document.addEventListener('touchstart', playMusicOnFirstClick);
 
 // ===== Particles =====
 const canvas = document.getElementById('particles-js');
@@ -198,10 +640,65 @@ if (canvas) {
     animateParticles();
 }
 
-// ===== Restore saved settings =====
+// ===== Scroll Progress & Back to Top =====
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTopBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgress) scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    if (backToTopBtn) backToTopBtn.classList.toggle('show', scrollTop > 400);
+});
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+// ===== Share / Print / Toast =====
+function sharePage() {
+    const data = { title: 'Sharan Taj | Portfolio', text: 'Check out my portfolio!', url: 'https://sharantaj.podu.dev' };
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => showToast('🔗 Link copied!'));
+    else prompt('Copy this link:', data.url);
+}
+function printCV() { window.print(); }
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.innerText = message;
+    toast.style.cssText = `position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:12px 24px;border-radius:30px;font-weight:600;font-size:0.95rem;z-index:999999;box-shadow:0 10px 30px rgba(0,0,0,0.3);`;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.style.transition = 'opacity 0.4s, transform 0.4s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+        setTimeout(() => toast.remove(), 400);
+    }, 2500);
+}
+
+// ===== Contact Form AJAX =====
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = contactForm.querySelector('button');
+        const originalText = btn.innerText;
+        btn.disabled = true; btn.innerText = 'Sending...';
+        try {
+            const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } });
+            if (res.ok) { showToast('✅ Message sent!'); contactForm.reset(); }
+            else showToast('❌ Failed. Try again.');
+        } catch (err) { showToast('❌ Network error.'); }
+        finally { btn.disabled = false; btn.innerText = originalText; }
+    });
+}
+
+// ===== Restore settings =====
 window.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('portfolio_theme_mode') || 'cyberpunk';
     changeTheme(savedTheme);
-    const themeSelect = document.getElementById('themeSelect');
-    if (themeSelect) themeSelect.value = savedTheme;
+    const ts = document.getElementById('themeSelect'); if (ts) ts.value = savedTheme;
+    const savedAccent = localStorage.getItem('portfolio_accent') || 'purple';
+    changeAccent(savedAccent);
+    const cs = document.getElementById('colorSelect'); if (cs) cs.value = savedAccent;
+    const savedLang = localStorage.getItem('portfolio_lang') || 'en';
+    const ls = document.getElementById('langSelect'); if (ls) ls.value = savedLang;
+    if (sessionStorage.getItem('portfolio_intro_seen') === 'true') changeLanguage(savedLang);
+    else setTimeout(() => changeLanguage(savedLang), 3100);
 });
