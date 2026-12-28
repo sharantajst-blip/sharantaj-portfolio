@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Sharan Taj | Student & Web Developer</title>
+    <title>Sharan Taj | Portfolio</title>
     <link rel="icon" href="SHARANTAJWEB.jpg" type="image/jpeg">
     <meta name="google-site-verification" content="psKuGs6TOeKwCZygRQoOYpVW_rF9lDdfUXdjeFlnyuU" />
-    <meta name="description" content="Sharan Taj — Class 9 student & web developer from Mirzapur, Tangail, Bangladesh. I build web apps with HTML, CSS, JavaScript & Python.">
+    <meta name="description" content="Sharan Taj — Class 9 student from Mirzapur, Tangail. I make websites with HTML, CSS, JavaScript and small apps with Python.">
     <meta name="author" content="Sharan Taj">
     <meta name="robots" content="index, follow">
     <meta name="geo.region" content="BD">
     <meta name="geo.placename" content="Mirzapur, Tangail, Bangladesh">
-    <meta property="og:title" content="Sharan Taj | Student & Web Developer">
-    <meta property="og:description" content="Class 9 student & web developer from Mirzapur, Tangail, Bangladesh.">
+    <meta property="og:title" content="Sharan Taj | Portfolio">
+    <meta property="og:description" content="Class 9 student from Mirzapur, Tangail. I make websites and small Python apps.">
     <meta property="og:image" content="https://sharantaj.podu.dev/SHARANTAJWEB.jpg">
     <meta property="og:url" content="https://sharantaj.podu.dev/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sharan Taj | Student & Web Developer">
-    <meta name="twitter:description" content="Class 9 student & web developer from Mirzapur, Tangail, Bangladesh.">
+    <meta name="twitter:title" content="Sharan Taj | Portfolio">
+    <meta name="twitter:description" content="Class 9 student from Mirzapur, Tangail. I make websites and small Python apps.">
     <meta name="twitter:image" content="https://sharantaj.podu.dev/SHARANTAJWEB.jpg">
     <script type="application/ld+json">
     {
@@ -30,7 +30,7 @@
       "jobTitle": "Student & Web Developer",
       "nationality": "Bangladeshi",
       "address": {"@type": "PostalAddress", "addressLocality": "Mirzapur", "addressRegion": "Tangail", "addressCountry": "BD"},
-      "knowsAbout": ["HTML", "CSS", "JavaScript", "Python", "Web Development"],
+      "knowsAbout": ["HTML", "CSS", "JavaScript", "Python"],
       "sameAs": ["https://github.com/sharantajst-blip"]
     }
     </script>
@@ -61,13 +61,20 @@
     <nav>
         <div class="logo">Sharan<span>.</span></div>
         <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-            <a href="blog.html" style="color: var(--primary);">Blog</a>
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#skills" data-i18n="nav_skills">Skills</a>
+            <a href="#projects" data-i18n="nav_projects">Projects</a>
+            <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+            <a href="#bangladesh" data-i18n="nav_bangladesh">Bangladesh</a>
+            <a href="#journey" data-i18n="nav_journey">Journey</a>
+            <a href="#family" data-i18n="nav_family">Family</a>
+            <a href="#school" data-i18n="nav_school">School</a>
+            <a href="#contact" style="color: var(--primary);" data-i18n="nav_contact">Contact</a>
+            <a href="blog.html" data-i18n="nav_blog">Blog</a>
+            <a href="projects.html" data-i18n="nav_projects_page">All Projects</a>
             <button class="nav-action-btn" onclick="printCV()" title="Print CV">🖨️</button>
             <button class="nav-action-btn" onclick="sharePage()" title="Share">🔗</button>
+
             <select class="settings-select" id="themeSelect" onchange="changeTheme(this.value)">
                 <option value="cyberpunk">🎨 Cyberpunk</option>
                 <option value="aurora">🌊 Aurora</option>
@@ -80,128 +87,235 @@
                 <option value="purple-haze">💜 Purple Haze</option>
                 <option value="arctic-ice">❄️ Arctic Ice</option>
             </select>
+            <select class="settings-select" id="colorSelect" onchange="changeAccent(this.value)">
+                <option value="purple">🟣 Purple</option>
+                <option value="cyan">🔵 Cyan</option>
+                <option value="emerald">🟢 Emerald</option>
+                <option value="sunset">🟠 Sunset</option>
+            </select>
+            <select class="settings-select" id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="en">🇺🇸 English</option>
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ja">🇯🇵 日本語</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
         </div>
     </nav>
 
     <div class="hero">
         <div class="hero-content reveal active">
-            <div class="hero-subtitle">Student & Web Developer</div>
-            <h1>Hi, I am <span>Sharan Taj.</span></h1>
-            <p class="hero-desc">Class 9 (Science) student from Mirzapur, Tangail, Bangladesh. I build web applications with HTML, CSS, JavaScript & Python.</p>
+            <div class="hero-subtitle" data-i18n="hero_subtitle">Class 9 Student & Web Developer</div>
+            <h1 data-i18n="hero_title">Hi, I am <span>Sharan Taj.</span></h1>
+            <p class="hero-desc" data-i18n="hero_desc">I live in Mirzapur, Tangail. I like making websites and small apps. Right now I am learning HTML, CSS, JavaScript and Python.</p>
             <div class="btn-group">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                <a href="#projects" class="btn btn-primary" data-i18n="btn_explore">See My Work</a>
+                <a href="#contact" class="btn btn-secondary" data-i18n="btn_feed">Contact Me</a>
             </div>
             <div class="widgets">
                 <a href="https://github.com/sharantajst-blip" target="_blank" class="widget">🐙 GitHub</a>
                 <a href="mailto:sharantajst@gmail.com" class="widget">✉️ Email</a>
+                <span class="widget">🎧 Coding late night</span>
             </div>
         </div>
         <div class="hero-character reveal active" style="transition-delay: 200ms;">
             <div class="character-glow"></div>
             <div class="character-frame">
-                <img src="SHARANTAJWEB.jpg" alt="Sharan Taj — Class 9 student & web developer" class="character-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" class="character-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
             </div>
         </div>
     </div>
 
     <section id="about">
-        <h2 class="section-title reveal">About <span>Me</span></h2>
+        <h2 class="section-title reveal" data-i18n="about_title">About <span>Me</span></h2>
         <div class="grid">
-            <div class="card reveal tilt">
-                <div class="card-icon">👤</div>
-                <h3>Who am I?</h3>
-                <p>I am a Class 9 (Science) student from Mirzapur, Tangail. I enjoy building web applications and learning new technologies. Currently learning full-stack development with Python and JavaScript.</p>
-            </div>
-            <div class="card reveal tilt" style="transition-delay: 150ms;">
-                <div class="card-icon">⚜️</div>
-                <h3>Scout Leader</h3>
-                <p>I am a Patrol Leader in Bangladesh Scouts. Scouting has taught me discipline, leadership, and the value of serving the community.</p>
-            </div>
+            <div class="card reveal tilt"><div class="card-icon">👤</div><h3 data-i18n="about_h3_1">Who am I?</h3><p class="type-effect" data-text=""></p></div>
+            <div class="card reveal tilt" style="transition-delay: 150ms;"><div class="card-icon">⚜️</div><h3 data-i18n="about_h3_2">Scout Leader</h3><p class="type-effect" data-text=""></p></div>
         </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title reveal">My <span>Skills</span></h2>
+        <h2 class="section-title reveal" data-i18n="skills_title">My <span>Skills</span></h2>
         <div class="skills-container reveal">
-            <div class="skill-tag">HTML5</div>
-            <div class="skill-tag">CSS3</div>
-            <div class="skill-tag">JavaScript</div>
-            <div class="skill-tag">Python</div>
-            <div class="skill-tag">Git & GitHub</div>
-            <div class="skill-tag">Tkinter</div>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Tkinter</span>
+            <span class="skill-tag">Git & GitHub</span>
         </div>
     </section>
 
     <section id="projects">
-        <h2 class="section-title reveal">My <span>Projects</span></h2>
+        <h2 class="section-title reveal" data-i18n="projects_title">My <span>Projects</span></h2>
         <div class="filter-btns reveal">
             <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
             <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
             <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
         </div>
         <div class="grid reveal" id="projectsGrid">
-
             <div class="card project-card tilt" data-category="web">
                 <div class="project-thumb">🌐</div>
                 <span class="project-tag">Web — HTML, CSS, JS</span>
                 <h3>Portfolio Website</h3>
-                <p>My personal portfolio with 10 themes, custom cursor, and responsive layout. Built with vanilla HTML/CSS/JS — no frameworks.</p>
+                <p>This is my own site. I built it with plain HTML, CSS and JavaScript. It has 10 themes, a custom cursor and works on mobile.</p>
                 <div class="project-links">
                     <a href="https://github.com/sharantajst-blip/sharantaj-portfolio" target="_blank">Source Code →</a>
                     <a href="index.html">Live Demo →</a>
                 </div>
             </div>
-
             <div class="card project-card tilt" data-category="web">
                 <div class="project-thumb">💬</div>
                 <span class="project-tag">Web — HTML, CSS</span>
                 <h3>Social Feed UI</h3>
-                <p>A Facebook-style feed layout with like and comment UI. Frontend demo only — no backend yet.</p>
+                <p>A simple Facebook-style feed with like and comment buttons. Right now it is only the front-end, no database yet.</p>
                 <div class="project-links">
                     <a href="https://github.com/sharantajst-blip/sharantaj-portfolio" target="_blank">Source Code →</a>
                     <a href="social.html">Live Demo →</a>
                 </div>
             </div>
-
             <div class="card project-card tilt" data-category="python">
                 <div class="project-thumb">💰</div>
                 <span class="project-tag">Python — Tkinter, CSV</span>
                 <h3>Expense Tracker</h3>
-                <p>Desktop app to track daily expenses. Uses Tkinter for GUI and CSV for storage. Learned file I/O and event handling.</p>
+                <p>A small desktop app to track daily spending. I used Tkinter for the window and CSV to save the data. I learned file handling from this.</p>
                 <div class="project-links">
                     <a href="https://github.com/sharantajst-blip" target="_blank">Source Code →</a>
                 </div>
             </div>
-
             <div class="card project-card tilt" data-category="python">
                 <div class="project-thumb">🔐</div>
                 <span class="project-tag">Python — Tkinter</span>
                 <h3>Password Manager</h3>
-                <p>Local password vault with master password login. Uses SHA-256 hashing for master password and simple XOR + Base64 encoding for storage (learning project — not production-grade).</p>
+                <p>A local password vault with a master password. Master password is hashed with SHA-256 and saved data is encoded with XOR + Base64. This is a learning project, not for real use.</p>
                 <div class="project-links">
                     <a href="https://github.com/sharantajst-blip" target="_blank">Source Code →</a>
                 </div>
             </div>
+        </div>
+    </section>
 
+    <section id="gallery">
+        <h2 class="section-title reveal" data-i18n="gallery_title">My <span>Gallery</span></h2>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="SHARANTAJWEB.jpg" alt="Sharan Taj" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="IMG_20261030_141853.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="IMG_20261101_213922.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
+        </div>
+    </section>
+
+    <section id="bangladesh">
+        <h2 class="section-title reveal" data-i18n="bd_title">🇧🇩 <span>Bangladesh</span></h2>
+        <div class="bd-grid reveal">
+            <div class="bd-card">
+                <h3 data-i18n="bd_history_title">History & Independence</h3>
+                <p data-i18n="bd_history_text">Bangladesh became independent in 1971 after a nine-month war. The Language Movement in 1952 and the March 7 speech in 1971 were important steps. Around 3 million people gave their lives for this country. We celebrate Victory Day on December 16.</p>
+            </div>
+            <div class="bd-card">
+                <h3 data-i18n="bd_symbols_title">National Symbols</h3>
+                <ul>
+                    <li><strong>Flower:</strong> Water Lily (Shapla)</li>
+                    <li><strong>Fruit:</strong> Jackfruit</li>
+                    <li><strong>Fish:</strong> Hilsa</li>
+                    <li><strong>Bird:</strong> Magpie Robin (Doyel)</li>
+                    <li><strong>Animal:</strong> Royal Bengal Tiger</li>
+                    <li><strong>Song:</strong> "Amar Sonar Bangla"</li>
+                </ul>
+            </div>
+            <div class="bd-card">
+                <h3 data-i18n="bd_culture_title">Culture & People</h3>
+                <p data-i18n="bd_culture_text">Bangladesh is mostly Bengali, but more than 50 small ethnic groups also live here, like Chakma, Marma, Garo and Santal. We celebrate Pahela Baishakh, Eid, Durga Puja, Buddha Purnima and Christmas together. That is what makes our country special.</p>
+            </div>
+            <div class="bd-card">
+                <h3 data-i18n="bd_geography_title">Geography & Climate</h3>
+                <p data-i18n="bd_geography_text">Bangladesh is in South Asia, with an area of about 147,570 square km. It has India, Myanmar and the Bay of Bengal around it. The Tropic of Cancer passes through the middle. We have six seasons and a tropical monsoon climate.</p>
+            </div>
+            <div class="bd-card">
+                <h3 data-i18n="bd_links_title">Useful Links</h3>
+                <div class="link-list">
+                    <a href="https://www.bangladesh.gov.bd" target="_blank">🌐 National Portal</a>
+                    <a href="https://www.moi.gov.bd" target="_blank">📰 Ministry of Information</a>
+                    <a href="https://www.betar.gov.bd" target="_blank">📻 Bangladesh Betar</a>
+                    <a href="https://www.btv.gov.bd" target="_blank">📺 Bangladesh Television</a>
+                    <a href="https://www.bss.org.bd" target="_blank">📰 BSS News</a>
+                    <a href="https://www.bangladeshbank.org.bd" target="_blank">🏦 Bangladesh Bank</a>
+                    <a href="https://www.supremecourt.gov.bd" target="_blank">⚖️ Supreme Court</a>
+                    <a href="https://www.laws.gov.bd" target="_blank">📜 Laws of Bangladesh</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey">
+        <h2 class="section-title reveal" data-i18n="journey_title">My <span>Journey</span></h2>
+        <div class="grid">
+            <div class="card reveal tilt"><div class="card-icon">🚀</div><h3 data-i18n="journey_h3_1">The Beginning</h3><p class="type-effect" data-text=""></p></div>
+            <div class="card reveal tilt" style="transition-delay: 150ms;"><div class="card-icon">💡</div><h3 data-i18n="journey_h3_2">Continuous Learning</h3><p class="type-effect" data-text=""></p></div>
+            <div class="card reveal tilt" style="transition-delay: 300ms;"><div class="card-icon">🎯</div><h3 data-i18n="journey_h3_3">Future Goals</h3><p class="type-effect" data-text=""></p></div>
+        </div>
+    </section>
+
+    <section id="family">
+        <h2 class="section-title reveal" data-i18n="family_title">My <span>Family</span></h2>
+        <div class="grid">
+            <div class="card reveal tilt"><h3 data-i18n="family_father">Father</h3><p><strong>Sohel Mohsin</strong><br><span class="type-effect" data-text=""></span></p></div>
+            <div class="card reveal tilt" style="transition-delay: 150ms;"><h3 data-i18n="family_mother">Mother</h3><p><strong>Fahmida Taj</strong><br><span class="type-effect" data-text=""></span></p></div>
+            <div class="card reveal tilt" style="transition-delay: 300ms;"><h3 data-i18n="family_brother">Brother</h3><p><strong>Shayan Taj</strong><br><span class="type-effect" data-text=""></span></p></div>
+        </div>
+    </section>
+
+    <section id="school">
+        <h2 class="section-title reveal" data-i18n="school_title">My <span>Education</span></h2>
+        <div class="card reveal tilt" style="max-width: 900px;">
+            <h3 data-i18n="school_name">Mirzapur Govt. S.K. Pilot Model High School</h3>
+            <p class="type-effect" data-text=""></p>
+            <a href="https://mgskpmhs.edu.bd/" target="_blank" data-i18n="school_btn">🌐 Visit School Website →</a>
         </div>
     </section>
 
     <section id="contact" class="contact-section reveal">
-        <h2 class="section-title">Let's <span>Connect</span></h2>
-        <p class="contact-desc">Have a project or question? Reach me directly:</p>
-        <div class="contact-methods">
-            <a href="mailto:sharantajst@gmail.com" class="contact-card">✉️ sharantajst@gmail.com</a>
-            <a href="https://github.com/sharantajst-blip" target="_blank" class="contact-card">🐙 github.com/sharantajst-blip</a>
-        </div>
+        <h2 class="section-title" data-i18n="contact_title">Let's <span>Connect</span></h2>
+        <p class="contact-desc" data-i18n="contact_desc">If you want to say hi or ask something, just send me an email. I reply as soon as I can.</p>
+
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="7fdab66e-ab75-4bca-9ebb-c1e6075013b0">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message ✉️</button>
+        </form>
+
+        <a href="mailto:sharantajst@gmail.com" class="email-btn" data-i18n="contact_btn">✉️ sharantajst@gmail.com</a>
     </section>
 
     <footer>
-        <span>© 2026 Sharan Taj.</span>
+        <span data-i18n="footer_text">© 2026 Sharan Taj.</span>
         <a href="privacy.html" class="footer-link">Privacy Policy</a>
     </footer>
 
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" src="" alt="Zoom">
+    </div>
+
+    <div class="cmd-overlay" id="cmdPalette" onclick="if(event.target===this) toggleCmd()">
+        <div class="cmd-box">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Search section... (Ctrl+K)" oninput="filterCmd()">
+            <div class="cmd-results" id="cmdResults"></div>
+        </div>
+    </div>
+
     <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to Top">↑</button>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
     <script src="script.js"></script>
 </body>
 </html>
