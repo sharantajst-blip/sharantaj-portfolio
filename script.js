@@ -41,8 +41,10 @@ if (isDesktop) {
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorRing = document.querySelector('.cursor-ring');
     document.addEventListener('mousemove', e => {
-        cursorDot.style.left = e.clientX + 'px'; cursorDot.style.top = e.clientY + 'px';
-        cursorRing.style.left = e.clientX + 'px'; cursorRing.style.top = e.clientY + 'px';
+        cursorDot.style.left = e.clientX + 'px';
+        cursorDot.style.top = e.clientY + 'px';
+        cursorRing.style.left = e.clientX + 'px';
+        cursorRing.style.top = e.clientY + 'px';
     });
     document.querySelectorAll('a, button, .card, .gallery-item, select, .bd-card').forEach(el => {
         el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
@@ -51,18 +53,28 @@ if (isDesktop) {
 }
 
 // ===== থিম =====
-const ALL_THEMES = ['theme-cyberpunk','theme-aurora','theme-crimson','theme-neon-mint','theme-solar-flare','theme-ocean-deep','theme-matrix-green','theme-royal-gold','theme-purple-haze','theme-arctic-ice'];
+const ALL_THEMES = [
+    'theme-cyberpunk', 'theme-aurora', 'theme-crimson', 'theme-neon-mint',
+    'theme-solar-flare', 'theme-ocean-deep', 'theme-matrix-green',
+    'theme-royal-gold', 'theme-purple-haze', 'theme-arctic-ice'
+];
+
 function changeTheme(theme) {
     document.body.classList.remove(...ALL_THEMES);
     document.body.classList.add('theme-' + theme);
+    // inline accent override মুছে ফেলুন যাতে থিমের রঙ কাজ করে
+    ['--primary', '--secondary', '--primary-glow'].forEach(v =>
+        document.documentElement.style.removeProperty(v)
+    );
     localStorage.setItem('portfolio_theme_mode', theme);
 }
+
 function changeAccent(color) {
     const map = {
-        purple: { p: '#6366f1', s: '#ec4899', g: 'rgba(99,102,241,0.8)' },
-        cyan: { p: '#06b6d4', s: '#3b82f6', g: 'rgba(6,182,212,0.8)' },
+        purple:  { p: '#6366f1', s: '#ec4899', g: 'rgba(99,102,241,0.8)' },
+        cyan:    { p: '#06b6d4', s: '#3b82f6', g: 'rgba(6,182,212,0.8)' },
         emerald: { p: '#10b981', s: '#34d399', g: 'rgba(16,185,129,0.8)' },
-        sunset: { p: '#f59e0b', s: '#ef4444', g: 'rgba(245,158,11,0.8)' }
+        sunset:  { p: '#f59e0b', s: '#ef4444', g: 'rgba(245,158,11,0.8)' }
     };
     const c = map[color] || map.purple;
     document.documentElement.style.setProperty('--primary', c.p);
@@ -71,19 +83,40 @@ function changeAccent(color) {
     localStorage.setItem('portfolio_accent', color);
 }
 
-// ===== প্রজেক্ট ফিল্টার / লাইটবক্স / কমান্ড প্যালেট =====
+// ===== প্রজেক্ট ফিল্টার / লাইটবক্স =====
 function filterProjects(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
         const cat = card.getAttribute('data-category');
         card.style.display = (category === 'all' || cat === category) ? 'flex' : 'none';
     });
 }
-function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
-function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
-const cmdSections = ['About','Skills','Projects','Gallery','Bangladesh','Journey','Family','School','Contact'];
+function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+}
+
+// ===== কমান্ড প্যালেট =====
+const cmdSections = [
+    { name: 'About', id: 'about' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Gallery', id: 'gallery' },
+    { name: 'Bangladesh', id: 'bangladesh' },
+    { name: 'Journey', id: 'journey' },
+    { name: 'Family', id: 'family' },
+    { name: 'School', id: 'school' },
+    { name: 'Contact', id: 'contact' },
+    { name: 'Blog', url: 'blog.html' },
+    { name: 'All Projects', url: 'projects.html' },
+    { name: 'Privacy Policy', url: 'privacy.html' }
+];
+
 function toggleCmd() {
     const cmd = document.getElementById('cmdPalette');
     cmd.classList.toggle('open');
@@ -93,26 +126,38 @@ function toggleCmd() {
         document.getElementById('cmdInput').focus();
     }
 }
+
 function filterCmd() {
     const q = document.getElementById('cmdInput').value.toLowerCase();
     const results = document.getElementById('cmdResults');
     results.innerHTML = '';
-    cmdSections.filter(s => s.toLowerCase().includes(q)).forEach(s => {
-        const div = document.createElement('div');
-        div.className = 'cmd-item';
-        div.innerText = '→ ' + s;
-        div.onclick = () => {
-            toggleCmd();
-            document.getElementById(s.toLowerCase()).scrollIntoView({ behavior: 'smooth' });
-        };
-        results.appendChild(div);
-    });
+    cmdSections
+        .filter(s => s.name.toLowerCase().includes(q))
+        .forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'cmd-item';
+            div.innerText = '→ ' + s.name;
+            div.onclick = () => {
+                toggleCmd();
+                if (s.url) {
+                    window.location.href = s.url;
+                } else {
+                    const target = document.getElementById(s.id);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            results.appendChild(div);
+        });
 }
+
 document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); toggleCmd(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        toggleCmd();
+    }
 });
 
-// ===== অনুবাদ (সহজ ভাষায়) =====
+// ===== অনুবাদ =====
 const translations = {
     en: {
         nav_about: "About", nav_skills: "Skills", nav_projects: "Projects", nav_gallery: "Gallery",
@@ -152,7 +197,13 @@ const translations = {
         bd_culture_text: "Bangladesh is mostly Bengali, but more than 50 small ethnic groups also live here, like Chakma, Marma, Garo and Santal. We celebrate Pahela Baishakh, Eid, Durga Puja, Buddha Purnima and Christmas together. That is what makes our country special.",
         bd_geography_title: "Geography & Climate",
         bd_geography_text: "Bangladesh is in South Asia, with an area of about 147,570 square km. It has India, Myanmar and the Bay of Bengal around it. The Tropic of Cancer passes through the middle. We have six seasons and a tropical monsoon climate.",
-        bd_links_title: "Useful Links"
+        bd_links_title: "Useful Links",
+        bd_symbols_list: `<li><strong>Flower:</strong> Water Lily (Shapla)</li>
+<li><strong>Fruit:</strong> Jackfruit</li>
+<li><strong>Fish:</strong> Hilsa</li>
+<li><strong>Bird:</strong> Magpie Robin (Doyel)</li>
+<li><strong>Animal:</strong> Royal Bengal Tiger</li>
+<li><strong>Song:</strong> "Amar Sonar Bangla"</li>`
     },
     bn: {
         nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_projects: "প্রজেক্ট", nav_gallery: "গ্যালারি",
@@ -192,7 +243,13 @@ const translations = {
         bd_culture_text: "বাংলাদেশ মূলত বাঙালি, তবে এখানে চাকমা, মারমা, গারো, সাঁওতালসহ ৫০টিরও বেশি ছোট নৃগোষ্ঠী বাস করে। পহেলা বৈশাখ, ঈদ, দুর্গাপূজা, বুদ্ধ পূর্ণিমা আর বড়দিন আমরা একসাথে পালন করি। এটাই আমাদের দেশকে বিশেষ করে তুলেছে।",
         bd_geography_title: "ভূগোল ও জলবায়ু",
         bd_geography_text: "বাংলাদেশ দক্ষিণ এশিয়ায়, আয়তন প্রায় ১,৪৭,৫৭০ বর্গকিলোমিটার। চারপাশে ভারত, মিয়ানমার আর বঙ্গোপসাগর। কর্কটক্রান্তি রেখা মাঝখান দিয়ে গেছে। এখানে ছয়টি ঋতু আর ক্রান্তীয় মৌসুমী জলবায়ু।",
-        bd_links_title: "দরকারি লিংক"
+        bd_links_title: "দরকারি লিংক",
+        bd_symbols_list: `<li><strong>ফুল:</strong> শাপলা</li>
+<li><strong>ফল:</strong> কাঁঠাল</li>
+<li><strong>মাছ:</strong> ইলিশ</li>
+<li><strong>পাখি:</strong> দোয়েল</li>
+<li><strong>প্রাণী:</strong> রয়েল বেঙ্গল টাইগার</li>
+<li><strong>গান:</strong> "আমার সোনার বাংলা"</li>`
     },
     hi: {
         nav_about: "परिचय", nav_skills: "कौशल", nav_projects: "प्रोजेक्ट्स", nav_gallery: "गैलरी",
@@ -232,7 +289,13 @@ const translations = {
         bd_culture_text: "बांग्लादेश मुख्यतः बंगाली है, लेकिन यहाँ 50 से ज्यादा छोटे समूह भी रहते हैं। पहेला बैशाख, ईद, दुर्गा पूजा, बुद्ध पूर्णिमा और क्रिसमस सब मिलकर मनाते हैं।",
         bd_geography_title: "भूगोल और जलवायु",
         bd_geography_text: "बांग्लादेश दक्षिण एशिया में है, क्षेत्रफल लगभग 1,47,570 वर्ग किमी। चारों ओर भारत, म्यांमार और बंगाल की खाड़ी। कर्क रेखा बीच से गुजरती है। छह ऋतुएँ और मानसूनी जलवायु।",
-        bd_links_title: "उपयोगी लिंक"
+        bd_links_title: "उपयोगी लिंक",
+        bd_symbols_list: `<li><strong>फूल:</strong> कुमुदिनी (शापला)</li>
+<li><strong>फल:</strong> कटहल</li>
+<li><strong>मछली:</strong> हिल्सा (इलिश)</li>
+<li><strong>पक्षी:</strong> मैग्पाई रॉबिन (दोयेल)</li>
+<li><strong>पशु:</strong> रॉयल बंगाल टाइगर</li>
+<li><strong>गीत:</strong> "अमार सोनार बांग्ला"</li>`
     },
     ar: {
         nav_about: "من أنا", nav_skills: "مهارات", nav_projects: "المشاريع", nav_gallery: "معرض الصور",
@@ -272,7 +335,13 @@ const translations = {
         bd_culture_text: "بنغلاديش أغلبها بنغالي، لكن يعيش فيها أكثر من 50 مجموعة عرقية صغيرة. نحتفل معاً ببويلا بيشاك والعيد ودورغا بوجا وبوذا بورنيما وعيد الميلاد.",
         bd_geography_title: "الجغرافيا والمناخ",
         bd_geography_text: "بنغلاديش في جنوب آسيا، مساحتها حوالي 147,570 كم². يحيط بها الهند وميانمار وخليج البنغال. يمر مدار السرطان من المنتصف. ستة فصول ومناخ موسمي استوائي.",
-        bd_links_title: "روابط مفيدة"
+        bd_links_title: "روابط مفيدة",
+        bd_symbols_list: `<li><strong>الزهرة:</strong> زنبق الماء (شابلا)</li>
+<li><strong>الفاكهة:</strong> الجاك فروت</li>
+<li><strong>السمكة:</strong> إيليش (هيلسا)</li>
+<li><strong>الطائر:</strong> العقعق (دويل)</li>
+<li><strong>الحيوان:</strong> النمر البنغالي الملكي</li>
+<li><strong>النشيد:</strong> "أمار سونار بانغلا"</li>`
     },
     es: {
         nav_about: "Acerca", nav_skills: "Habilidades", nav_projects: "Proyectos", nav_gallery: "Galería",
@@ -312,7 +381,13 @@ const translations = {
         bd_culture_text: "Bangladesh es mayormente bengalí, pero también viven más de 50 grupos étnicos pequeños. Celebramos juntos Pahela Baishakh, Eid, Durga Puja, Buddha Purnima y Navidad.",
         bd_geography_title: "Geografía y Clima",
         bd_geography_text: "Bangladesh está en el sur de Asia, con unos 147,570 km². Limita con India, Myanmar y la Bahía de Bengala. El Trópico de Cáncer pasa por el medio. Seis estaciones y clima monzónico tropical.",
-        bd_links_title: "Enlaces Útiles"
+        bd_links_title: "Enlaces Útiles",
+        bd_symbols_list: `<li><strong>Flor:</strong> Nenúfar (Shapla)</li>
+<li><strong>Fruta:</strong> Jackfruit</li>
+<li><strong>Pez:</strong> Hilsa</li>
+<li><strong>Ave:</strong> Urraca (Doyel)</li>
+<li><strong>Animal:</strong> Tigre de Bengala Real</li>
+<li><strong>Canción:</strong> "Amar Sonar Bangla"</li>`
     },
     fr: {
         nav_about: "À propos", nav_skills: "Compétences", nav_projects: "Projets", nav_gallery: "Galerie",
@@ -352,7 +427,13 @@ const translations = {
         bd_culture_text: "Le Bangladesh est majoritairement bengali, mais plus de 50 petits groupes ethniques y vivent aussi. Nous célébrons ensemble Pahela Baishakh, l'Aïd, Durga Puja, Buddha Purnima et Noël.",
         bd_geography_title: "Géographie et Climat",
         bd_geography_text: "Le Bangladesh est en Asie du Sud, avec environ 147 570 km². Il est entouré par l'Inde, le Myanmar et le golfe du Bengale. Le tropique du Cancer passe au milieu. Six saisons et un climat tropical de mousson.",
-        bd_links_title: "Liens Utiles"
+        bd_links_title: "Liens Utiles",
+        bd_symbols_list: `<li><strong>Fleur:</strong> Nénuphar (Shapla)</li>
+<li><strong>Fruit:</strong> Jacquier</li>
+<li><strong>Poisson:</strong> Hilsa</li>
+<li><strong>Oiseau:</strong> Pie (Doyel)</li>
+<li><strong>Animal:</strong> Tigre du Bengale Royal</li>
+<li><strong>Chanson:</strong> "Amar Sonar Bangla"</li>`
     },
     de: {
         nav_about: "Über", nav_skills: "Fähigkeiten", nav_projects: "Projekte", nav_gallery: "Galerie",
@@ -392,7 +473,13 @@ const translations = {
         bd_culture_text: "Bangladesch ist überwiegend bengalisch, aber hier leben auch über 50 kleine ethnische Gruppen. Wir feiern gemeinsam Pahela Baishakh, Eid, Durga Puja, Buddha Purnima und Weihnachten.",
         bd_geography_title: "Geographie & Klima",
         bd_geography_text: "Bangladesch liegt in Südasien, mit etwa 147.570 km². Es grenzt an Indien, Myanmar und den Golf von Bengalen. Der Wendekreis des Krebses verläuft durch die Mitte. Sechs Jahreszeiten und tropisches Monsunklima.",
-        bd_links_title: "Nützliche Links"
+        bd_links_title: "Nützliche Links",
+        bd_symbols_list: `<li><strong>Blume:</strong> Seerose (Shapla)</li>
+<li><strong>Frucht:</strong> Jackfrucht</li>
+<li><strong>Fisch:</strong> Hilsa</li>
+<li><strong>Vogel:</strong> Elster (Doyel)</li>
+<li><strong>Tier:</strong> Königlicher Bengalischer Tiger</li>
+<li><strong>Lied:</strong> "Amar Sonar Bangla"</li>`
     },
     ja: {
         nav_about: "私について", nav_skills: "スキル", nav_projects: "プロジェクト", nav_gallery: "ギャラリー",
@@ -432,7 +519,13 @@ const translations = {
         bd_culture_text: "バングラデシュは主にベンガル人ですが、50以上の小さな民族グループも住んでいます。パヘラ・バイシャク、イード、ドゥルガ・プジャ、ブッダ・プルニマ、クリスマスを一緒に祝います。",
         bd_geography_title: "地理と気候",
         bd_geography_text: "バングラデシュは南アジアにあり、面積は約147,570平方キロメートルです。インド、ミャンマー、ベンガル湾に囲まれています。北回帰線が中央を通ります。6つの季節と熱帯モンスーン気候です。",
-        bd_links_title: "役立つリンク"
+        bd_links_title: "役立つリンク",
+        bd_symbols_list: `<li><strong>花:</strong> スイレン (シャプラ)</li>
+<li><strong>果物:</strong> ジャックフルーツ</li>
+<li><strong>魚:</strong> ヒルサ</li>
+<li><strong>鳥:</strong> カササギ (ドエル)</li>
+<li><strong>動物:</strong> ロイヤルベンガルトラ</li>
+<li><strong>歌:</strong> 「アマール・ソナール・バングラ」</li>`
     },
     ru: {
         nav_about: "Обо мне", nav_skills: "Навыки", nav_projects: "Проекты", nav_gallery: "Галерея",
@@ -472,7 +565,13 @@ const translations = {
         bd_culture_text: "Бангладеш в основном бенгальский, но здесь живут более 50 малых этнических групп. Мы вместе празднуем Пахела Байшах, Ид, Дурга Пуджу, Будда Пурниму и Рождество.",
         bd_geography_title: "География и Климат",
         bd_geography_text: "Бангладеш находится в Южной Азии, площадь около 147 570 кв. км. Его окружают Индия, Мьянма и Бенгальский залив. Тропик Рака проходит через середину. Шесть сезонов и тропический муссонный климат.",
-        bd_links_title: "Полезные Ссылки"
+        bd_links_title: "Полезные Ссылки",
+        bd_symbols_list: `<li><strong>Цветок:</strong> Кувшинка (Шапла)</li>
+<li><strong>Фрукт:</strong> Джекфрут</li>
+<li><strong>Рыба:</strong> Хилса</li>
+<li><strong>Птица:</strong> Сорока (Доэль)</li>
+<li><strong>Животное:</strong> Королевский бенгальский тигр</li>
+<li><strong>Песня:</strong> «Амар Сонар Бангла»</li>`
     },
     zh: {
         nav_about: "关于", nav_skills: "技能", nav_projects: "项目", nav_gallery: "相册",
@@ -512,12 +611,20 @@ const translations = {
         bd_culture_text: "孟加拉国主要是孟加拉人，但也有50多个小民族群体住在这里。我们一起庆祝孟加拉新年、开斋节、杜尔迦节、佛诞节和圣诞节。",
         bd_geography_title: "地理与气候",
         bd_geography_text: "孟加拉国位于南亚，面积约147,570平方公里。周围是印度、缅甸和孟加拉湾。北回归线从中间穿过。有六个季节和热带季风气候。",
-        bd_links_title: "有用链接"
+        bd_links_title: "有用链接",
+        bd_symbols_list: `<li><strong>花：</strong>睡莲（沙普拉）</li>
+<li><strong>水果：</strong>菠萝蜜</li>
+<li><strong>鱼：</strong>鲥鱼（伊利什）</li>
+<li><strong>鸟：</strong>喜鹊（多耶尔）</li>
+<li><strong>动物：</strong>皇家孟加拉虎</li>
+<li><strong>歌曲：</strong>《我的金色孟加拉》</li>`
     }
 };
 
 function changeLanguage(lang) {
     const dict = translations[lang] || translations['en'];
+
+    // ১. data-i18n এলিমেন্ট আপডেট
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) {
@@ -525,20 +632,29 @@ function changeLanguage(lang) {
             else el.innerText = dict[key];
         }
     });
+
+    // ২. টাইপিং কার্ডের টেক্সট ম্যাপিং (একবার কোয়েরি)
+    const aboutCards   = document.querySelectorAll('#about .card .type-effect');
+    const journeyCards = document.querySelectorAll('#journey .card .type-effect');
+    const familyCards  = document.querySelectorAll('#family .card .type-effect');
+    const schoolCards  = document.querySelectorAll('#school .card .type-effect');
+
     const cardMappings = [
-        { id: 'about', els: [document.querySelectorAll('#about .card .type-effect')[0], document.querySelectorAll('#about .card .type-effect')[1]] },
-        { id: 'journey', els: [document.querySelectorAll('#journey .card .type-effect')[0], document.querySelectorAll('#journey .card .type-effect')[1], document.querySelectorAll('#journey .card .type-effect')[2]] },
-        { id: 'family', els: [document.querySelectorAll('#family .card .type-effect')[0], document.querySelectorAll('#family .card .type-effect')[1], document.querySelectorAll('#family .card .type-effect')[2]] },
-        { id: 'school', els: [document.querySelectorAll('#school .card .type-effect')[0]] }
+        { els: [aboutCards[0], aboutCards[1]],
+          texts: [dict.about_p_1, dict.about_p_2] },
+        { els: [journeyCards[0], journeyCards[1], journeyCards[2]],
+          texts: [dict.journey_p_1, dict.journey_p_2, dict.journey_p_3] },
+        { els: [familyCards[0], familyCards[1], familyCards[2]],
+          texts: [dict.family_father_desc, dict.family_mother_desc, dict.family_brother_desc] },
+        { els: [schoolCards[0]],
+          texts: [dict.school_desc] }
     ];
-    cardMappings.forEach(section => {
-        section.els.forEach((el, index) => {
+
+    cardMappings.forEach(group => {
+        group.els.forEach((el, i) => {
             if (!el) return;
-            let newText = "";
-            if (section.id === 'about') newText = index === 0 ? dict.about_p_1 : dict.about_p_2;
-            if (section.id === 'journey') newText = index === 0 ? dict.journey_p_1 : (index === 1 ? dict.journey_p_2 : dict.journey_p_3);
-            if (section.id === 'family') newText = index === 0 ? dict.family_father_desc : (index === 1 ? dict.family_mother_desc : dict.family_brother_desc);
-            if (section.id === 'school') newText = dict.school_desc;
+            const newText = group.texts[i];
+            if (!newText) return;
             el.setAttribute('data-text', newText);
             el.innerText = '';
             el.classList.remove('typed-done');
@@ -549,6 +665,13 @@ function changeLanguage(lang) {
             }
         });
     });
+
+    // ৩. বাংলাদেশ সেকশনের জাতীয় প্রতীক লিস্ট অনুবাদ
+    const symbolList = document.querySelector('#bangladesh .bd-card ul');
+    if (symbolList && dict.bd_symbols_list) {
+        symbolList.innerHTML = dict.bd_symbols_list;
+    }
+
     localStorage.setItem('portfolio_lang', lang);
 }
 
@@ -600,7 +723,9 @@ if (isDesktop) {
             const rotateY = ((x - centerX) / centerX) * 8;
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
         };
-        card.onmouseleave = () => { card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`; };
+        card.onmouseleave = () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        };
     });
 }
 
@@ -619,22 +744,36 @@ document.addEventListener('touchstart', playMusicOnFirstClick);
 const canvas = document.getElementById('particles-js');
 if (canvas) {
     const ctx = canvas.getContext('2d');
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
+
     let particles = [];
     for (let k = 0; k < 70; k++) {
-        particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 2.5, speedX: Math.random() * 1 - 0.5, speedY: Math.random() * 1 - 0.5 });
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2.5,
+            speedX: Math.random() * 1 - 0.5,
+            speedY: Math.random() * 1 - 0.5
+        });
     }
+
     function animateParticles() {
         requestAnimationFrame(animateParticles);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
         particles.forEach(p => {
-            p.x += p.speedX; p.y += p.speedY;
+            p.x += p.speedX;
+            p.y += p.speedY;
             if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
             if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
-            ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
         });
     }
     animateParticles();
@@ -649,16 +788,31 @@ window.addEventListener('scroll', () => {
     if (scrollProgress) scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
     if (backToTopBtn) backToTopBtn.classList.toggle('show', scrollTop > 400);
 });
-function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 // ===== Share / Print / Toast =====
 function sharePage() {
-    const data = { title: 'Sharan Taj | Portfolio', text: 'Check out my portfolio!', url: 'https://sharantaj.podu.dev' };
-    if (navigator.share) navigator.share(data).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => showToast('🔗 Link copied!'));
-    else prompt('Copy this link:', data.url);
+    const data = {
+        title: 'Sharan Taj | Portfolio',
+        text: 'Check out my portfolio!',
+        url: 'https://sharantaj.podu.dev'
+    };
+    if (navigator.share) {
+        navigator.share(data).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(() => showToast('🔗 Link copied!'));
+    } else {
+        prompt('Copy this link:', data.url);
+    }
 }
-function printCV() { window.print(); }
+
+function printCV() {
+    document.body.classList.remove('loading-active');
+    window.print();
+}
+
 function showToast(message) {
     const toast = document.createElement('div');
     toast.innerText = message;
@@ -679,13 +833,26 @@ if (contactForm) {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalText = btn.innerText;
-        btn.disabled = true; btn.innerText = 'Sending...';
+        btn.disabled = true;
+        btn.innerText = 'Sending...';
         try {
-            const res = await fetch(contactForm.action, { method: 'POST', body: new FormData(contactForm), headers: { 'Accept': 'application/json' } });
-            if (res.ok) { showToast('✅ Message sent!'); contactForm.reset(); }
-            else showToast('❌ Failed. Try again.');
-        } catch (err) { showToast('❌ Network error.'); }
-        finally { btn.disabled = false; btn.innerText = originalText; }
+            const res = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+            });
+            if (res.ok) {
+                showToast('✅ Message sent!');
+                contactForm.reset();
+            } else {
+                showToast('❌ Failed. Try again.');
+            }
+        } catch (err) {
+            showToast('❌ Network error.');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = originalText;
+        }
     });
 }
 
@@ -693,12 +860,21 @@ if (contactForm) {
 window.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('portfolio_theme_mode') || 'cyberpunk';
     changeTheme(savedTheme);
-    const ts = document.getElementById('themeSelect'); if (ts) ts.value = savedTheme;
+    const ts = document.getElementById('themeSelect');
+    if (ts) ts.value = savedTheme;
+
     const savedAccent = localStorage.getItem('portfolio_accent') || 'purple';
     changeAccent(savedAccent);
-    const cs = document.getElementById('colorSelect'); if (cs) cs.value = savedAccent;
+    const cs = document.getElementById('colorSelect');
+    if (cs) cs.value = savedAccent;
+
     const savedLang = localStorage.getItem('portfolio_lang') || 'en';
-    const ls = document.getElementById('langSelect'); if (ls) ls.value = savedLang;
-    if (sessionStorage.getItem('portfolio_intro_seen') === 'true') changeLanguage(savedLang);
-    else setTimeout(() => changeLanguage(savedLang), 3100);
+    const ls = document.getElementById('langSelect');
+    if (ls) ls.value = savedLang;
+
+    if (sessionStorage.getItem('portfolio_intro_seen') === 'true') {
+        changeLanguage(savedLang);
+    } else {
+        setTimeout(() => changeLanguage(savedLang), 3100);
+    }
 });
