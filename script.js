@@ -62,7 +62,6 @@ const ALL_THEMES = [
 function changeTheme(theme) {
     document.body.classList.remove(...ALL_THEMES);
     document.body.classList.add('theme-' + theme);
-    // inline accent override মুছে ফেলুন যাতে থিমের রঙ কাজ করে
     ['--primary', '--secondary', '--primary-glow'].forEach(v =>
         document.documentElement.style.removeProperty(v)
     );
@@ -111,7 +110,9 @@ const cmdSections = [
     { name: 'Journey', id: 'journey' },
     { name: 'Family', id: 'family' },
     { name: 'School', id: 'school' },
+    { name: 'Fun Facts', id: 'funfacts' },
     { name: 'Contact', id: 'contact' },
+    { name: 'Stats', id: 'stats' },
     { name: 'Blog', url: 'blog.html' },
     { name: 'All Projects', url: 'projects.html' },
     { name: 'Privacy Policy', url: 'privacy.html' }
@@ -203,7 +204,16 @@ const translations = {
 <li><strong>Fish:</strong> Hilsa</li>
 <li><strong>Bird:</strong> Magpie Robin (Doyel)</li>
 <li><strong>Animal:</strong> Royal Bengal Tiger</li>
-<li><strong>Song:</strong> "Amar Sonar Bangla"</li>`
+<li><strong>Song:</strong> "Amar Sonar Bangla"</li>`,
+        stats_title: "My <span>Numbers</span>",
+        stat_age: "Years Old", stat_projects: "Projects Built", stat_skills: "Skills Learned",
+        stat_themes: "Themes Available", stat_langs: "Languages",
+        bd_places_title: "Famous Places",
+        funfacts_title: "Fun <span>Facts</span>",
+        fun_h3_1: "Night Coder", fun_p_1: "I love coding late at night when everything is quiet. That's when my best ideas come.",
+        fun_h3_2: "Music Lover", fun_p_2: "I listen to music while coding. It helps me focus and keeps my mood fresh.",
+        fun_h3_3: "Book Reader", fun_p_3: "I enjoy reading science and technology books. Learning something new every day is my habit.",
+        fun_h3_4: "Football Fan", fun_p_4: "I love playing football with my friends. It keeps me active and teaches teamwork."
     },
     bn: {
         nav_about: "পরিচিতি", nav_skills: "দক্ষতা", nav_projects: "প্রজেক্ট", nav_gallery: "গ্যালারি",
@@ -249,7 +259,16 @@ const translations = {
 <li><strong>মাছ:</strong> ইলিশ</li>
 <li><strong>পাখি:</strong> দোয়েল</li>
 <li><strong>প্রাণী:</strong> রয়েল বেঙ্গল টাইগার</li>
-<li><strong>গান:</strong> "আমার সোনার বাংলা"</li>`
+<li><strong>গান:</strong> "আমার সোনার বাংলা"</li>`,
+        stats_title: "আমার <span>সংখ্যা</span>",
+        stat_age: "বছর বয়স", stat_projects: "প্রজেক্ট তৈরি", stat_skills: "দক্ষতা শেখা",
+        stat_themes: "থিম উপলব্ধ", stat_langs: "ভাষা",
+        bd_places_title: "বিখ্যাত স্থান",
+        funfacts_title: "মজার <span>তথ্য</span>",
+        fun_h3_1: "নাইট কোডার", fun_p_1: "রাতে যখন সব শান্ত থাকে তখন কোড করতে ভালো লাগে। তখনই সেরা আইডিয়া আসে।",
+        fun_h3_2: "সংগীত প্রেমী", fun_p_2: "কোড করার সময় গান শুনি। এতে মনোযোগ বাড়ে আর মুড ভালো থাকে।",
+        fun_h3_3: "বই পড়ুয়া", fun_p_3: "বিজ্ঞান ও প্রযুক্তির বই পড়তে ভালো লাগে। প্রতিদিন নতুন কিছু শেখা আমার অভ্যাস।",
+        fun_h3_4: "ফুটবল ভক্ত", fun_p_4: "বন্ধুদের সাথে ফুটবল খেলতে ভালো লাগে। এটা আমাকে সক্রিয় রাখে আর teamwork শেখায়।"
     },
     hi: {
         nav_about: "परिचय", nav_skills: "कौशल", nav_projects: "प्रोजेक्ट्स", nav_gallery: "गैलरी",
@@ -295,7 +314,16 @@ const translations = {
 <li><strong>मछली:</strong> हिल्सा (इलिश)</li>
 <li><strong>पक्षी:</strong> मैग्पाई रॉबिन (दोयेल)</li>
 <li><strong>पशु:</strong> रॉयल बंगाल टाइगर</li>
-<li><strong>गीत:</strong> "अमार सोनार बांग्ला"</li>`
+<li><strong>गीत:</strong> "अमार सोनार बांग्ला"</li>`,
+        stats_title: "मेरे <span>आंकड़े</span>",
+        stat_age: "साल की उम्र", stat_projects: "बनाए प्रोजेक्ट", stat_skills: "सीखे कौशल",
+        stat_themes: "उपलब्ध थीम", stat_langs: "भाषाएँ",
+        bd_places_title: "प्रसिद्ध स्थान",
+        funfacts_title: "मजेदार <span>तथ्य</span>",
+        fun_h3_1: "नाइट कोडर", fun_p_1: "रात में जब सब शांत होता है तब कोड करना अच्छा लगता है। तभी सबसे अच्छे विचार आते हैं।",
+        fun_h3_2: "संगीत प्रेमी", fun_p_2: "कोड करते समय संगीत सुनता हूँ। इससे ध्यान बढ़ता है और मूड अच्छा रहता है।",
+        fun_h3_3: "पुस्तक प्रेमी", fun_p_3: "विज्ञान और तकनीक की किताबें पढ़ना पसंद है। रोज कुछ नया सीखना मेरी आदत है।",
+        fun_h3_4: "फुटबॉल प्रशंसक", fun_p_4: "दोस्तों के साथ फुटबॉल खेलना पसंद है। यह मुझे सक्रिय रखता है और टीमवर्क सिखाता है।"
     },
     ar: {
         nav_about: "من أنا", nav_skills: "مهارات", nav_projects: "المشاريع", nav_gallery: "معرض الصور",
@@ -341,7 +369,16 @@ const translations = {
 <li><strong>السمكة:</strong> إيليش (هيلسا)</li>
 <li><strong>الطائر:</strong> العقعق (دويل)</li>
 <li><strong>الحيوان:</strong> النمر البنغالي الملكي</li>
-<li><strong>النشيد:</strong> "أمار سونار بانغلا"</li>`
+<li><strong>النشيد:</strong> "أمار سونار بانغلا"</li>`,
+        stats_title: " <span>أرقامي</span>",
+        stat_age: "سنة", stat_projects: "مشاريع مبنية", stat_skills: "مهارات متعلمة",
+        stat_themes: "ثيمات متاحة", stat_langs: "لغات",
+        bd_places_title: "أماكن شهيرة",
+        funfacts_title: "حقائق <span>ممتعة</span>",
+        fun_h3_1: "م programmer ليلي", fun_p_1: "أحب البرمجة في وقت متأخر من الليل عندما يكون كل شيء هادئاً. حينها تأتي أفضل أفكاري.",
+        fun_h3_2: "محب للموسيقى", fun_p_2: "أستمع إلى الموسيقى أثناء البرمجة. تساعدني على التركيز وتحافظ على مزاجي.",
+        fun_h3_3: "قارئ كتب", fun_p_3: "أستمتع بقراءة كتب العلوم والتكنولوجيا. تعلم شيء جديد كل يوم هو عادتي.",
+        fun_h3_4: "مشجع كرة قدم", fun_p_4: "أحب لعب كرة القدم مع أصدقائي. تبقي نشيطاً وتعلم العمل الجماعي."
     },
     es: {
         nav_about: "Acerca", nav_skills: "Habilidades", nav_projects: "Proyectos", nav_gallery: "Galería",
@@ -387,7 +424,16 @@ const translations = {
 <li><strong>Pez:</strong> Hilsa</li>
 <li><strong>Ave:</strong> Urraca (Doyel)</li>
 <li><strong>Animal:</strong> Tigre de Bengala Real</li>
-<li><strong>Canción:</strong> "Amar Sonar Bangla"</li>`
+<li><strong>Canción:</strong> "Amar Sonar Bangla"</li>`,
+        stats_title: "Mis <span>Números</span>",
+        stat_age: "Años", stat_projects: "Proyectos", stat_skills: "Habilidades",
+        stat_themes: "Temas", stat_langs: "Idiomas",
+        bd_places_title: "Lugares Famosos",
+        funfacts_title: "Datos <span>Curiosos</span>",
+        fun_h3_1: "Programador Nocturno", fun_p_1: "Me encanta programar tarde en la noche cuando todo está tranquilo. Ahí es cuando llegan mis mejores ideas.",
+        fun_h3_2: "Amante de la Música", fun_p_2: "Escucho música mientras programo. Me ayuda a concentrarme y mantiene mi ánimo.",
+        fun_h3_3: "Lector de Libros", fun_p_3: "Disfruto leyendo libros de ciencia y tecnología. Aprender algo nuevo cada día es mi hábito.",
+        fun_h3_4: "Fan del Fútbol", fun_p_4: "Me encanta jugar fútbol con mis amigos. Me mantiene activo y enseña trabajo en equipo."
     },
     fr: {
         nav_about: "À propos", nav_skills: "Compétences", nav_projects: "Projets", nav_gallery: "Galerie",
@@ -433,7 +479,16 @@ const translations = {
 <li><strong>Poisson:</strong> Hilsa</li>
 <li><strong>Oiseau:</strong> Pie (Doyel)</li>
 <li><strong>Animal:</strong> Tigre du Bengale Royal</li>
-<li><strong>Chanson:</strong> "Amar Sonar Bangla"</li>`
+<li><strong>Chanson:</strong> "Amar Sonar Bangla"</li>`,
+        stats_title: "Mes <span>Chiffres</span>",
+        stat_age: "Ans", stat_projects: "Projets", stat_skills: "Compétences",
+        stat_themes: "Thèmes", stat_langs: "Langues",
+        bd_places_title: "Lieux Célèbres",
+        funfacts_title: "Faits <span>Amusants</span>",
+        fun_h3_1: "Codeur Nocturne", fun_p_1: "J'aime coder tard le soir quand tout est calme. C'est là que mes meilleures idées arrivent.",
+        fun_h3_2: "Amateur de Musique", fun_p_2: "J'écoute de la musique en codant. Ça m'aide à me concentrer et garde mon humeur.",
+        fun_h3_3: "Lecteur de Livres", fun_p_3: "J'aime lire des livres de science et technologie. Apprendre quelque chose de nouveau chaque jour est mon habitude.",
+        fun_h3_4: "Fan de Football", fun_p_4: "J'aime jouer au football avec mes amis. Ça me garde actif et enseigne le travail d'équipe."
     },
     de: {
         nav_about: "Über", nav_skills: "Fähigkeiten", nav_projects: "Projekte", nav_gallery: "Galerie",
@@ -479,7 +534,16 @@ const translations = {
 <li><strong>Fisch:</strong> Hilsa</li>
 <li><strong>Vogel:</strong> Elster (Doyel)</li>
 <li><strong>Tier:</strong> Königlicher Bengalischer Tiger</li>
-<li><strong>Lied:</strong> "Amar Sonar Bangla"</li>`
+<li><strong>Lied:</strong> "Amar Sonar Bangla"</li>`,
+        stats_title: "Meine <span>Zahlen</span>",
+        stat_age: "Jahre", stat_projects: "Projekte", stat_skills: "Fähigkeiten",
+        stat_themes: "Themen", stat_langs: "Sprachen",
+        bd_places_title: "Berühmte Orte",
+        funfacts_title: "Lustige <span>Fakten</span>",
+        fun_h3_1: "Nachtcodierer", fun_p_1: "Ich liebe es, spät in der Nacht zu coden, wenn alles ruhig ist. Dann kommen meine besten Ideen.",
+        fun_h3_2: "Musikliebhaber", fun_p_2: "Ich höre Musik beim Coden. Es hilft mir, mich zu konzentrieren und hält meine Stimmung gut.",
+        fun_h3_3: "Bücherleser", fun_p_3: "Ich lese gern Wissenschafts- und Technologiebücher. Jeden Tag etwas Neues zu lernen ist meine Gewohnheit.",
+        fun_h3_4: "Fußballfan", fun_p_4: "Ich spiele gern Fußball mit meinen Freunden. Es hält mich aktiv und lehrt Teamarbeit."
     },
     ja: {
         nav_about: "私について", nav_skills: "スキル", nav_projects: "プロジェクト", nav_gallery: "ギャラリー",
@@ -525,7 +589,16 @@ const translations = {
 <li><strong>魚:</strong> ヒルサ</li>
 <li><strong>鳥:</strong> カササギ (ドエル)</li>
 <li><strong>動物:</strong> ロイヤルベンガルトラ</li>
-<li><strong>歌:</strong> 「アマール・ソナール・バングラ」</li>`
+<li><strong>歌:</strong> 「アマール・ソナール・バングラ」</li>`,
+        stats_title: "私の<span>数字</span>",
+        stat_age: "歳", stat_projects: "プロジェクト", stat_skills: "スキル",
+        stat_themes: "テーマ", stat_langs: "言語",
+        bd_places_title: "有名な場所",
+        funfacts_title: "面白い<span>事実</span>",
+        fun_h3_1: "ナイトコーダー", fun_p_1: "夜中にすべてが静かなときにコーディングするのが好きです。そのとき最高のアイデアが浮かびます。",
+        fun_h3_2: "音楽好き", fun_p_2: "コーディング中に音楽を聴きます。集中力が高まり、気分も良くなります。",
+        fun_h3_3: "読書家", fun_p_3: "科学と技術の本を読むのが好きです。毎日何か新しいことを学ぶのが習慣です。",
+        fun_h3_4: "サッカーファン", fun_p_4: "友達とサッカーをするのが好きです。体を動かし、チームワークを学べます。"
     },
     ru: {
         nav_about: "Обо мне", nav_skills: "Навыки", nav_projects: "Проекты", nav_gallery: "Галерея",
@@ -571,7 +644,16 @@ const translations = {
 <li><strong>Рыба:</strong> Хилса</li>
 <li><strong>Птица:</strong> Сорока (Доэль)</li>
 <li><strong>Животное:</strong> Королевский бенгальский тигр</li>
-<li><strong>Песня:</strong> «Амар Сонар Бангла»</li>`
+<li><strong>Песня:</strong> «Амар Сонар Бангла»</li>`,
+        stats_title: "Мои <span>Цифры</span>",
+        stat_age: "Лет", stat_projects: "Проектов", stat_skills: "Навыков",
+        stat_themes: "Тем", stat_langs: "Языков",
+        bd_places_title: "Известные Места",
+        funfacts_title: "Забавные <span>Факты</span>",
+        fun_h3_1: "Ночной Кодер", fun_p_1: "Люблю программировать поздно ночью, когда всё тихо. Тогда приходят лучшие идеи.",
+        fun_h3_2: "Любитель Музыки", fun_p_2: "Слушаю музыку во время программирования. Это помогает сосредоточиться и держит настроение.",
+        fun_h3_3: "Читатель Книг", fun_p_3: "Мне нравится читать книги по науке и технологиям. Узнавать что-то новое каждый день — моя привычка.",
+        fun_h3_4: "Фанат Футбола", fun_p_4: "Люблю играть в футбол с друзьями. Это держит меня активным и учит командной работе."
     },
     zh: {
         nav_about: "关于", nav_skills: "技能", nav_projects: "项目", nav_gallery: "相册",
@@ -617,14 +699,22 @@ const translations = {
 <li><strong>鱼：</strong>鲥鱼（伊利什）</li>
 <li><strong>鸟：</strong>喜鹊（多耶尔）</li>
 <li><strong>动物：</strong>皇家孟加拉虎</li>
-<li><strong>歌曲：</strong>《我的金色孟加拉》</li>`
+<li><strong>歌曲：</strong>《我的金色孟加拉》</li>`,
+        stats_title: "我的<span>数字</span>",
+        stat_age: "岁", stat_projects: "项目", stat_skills: "技能",
+        stat_themes: "主题", stat_langs: "语言",
+        bd_places_title: "著名地点",
+        funfacts_title: "有趣<span>事实</span>",
+        fun_h3_1: "夜间程序员", fun_p_1: "我喜欢在深夜一切安静时编程。那时我最好的想法会涌现。",
+        fun_h3_2: "音乐爱好者", fun_p_2: "编程时听音乐。它帮助我集中注意力，保持好心情。",
+        fun_h3_3: "书籍读者", fun_p_3: "我喜欢读科学和技术书籍。每天学点新东西是我的习惯。",
+        fun_h3_4: "足球迷", fun_p_4: "我喜欢和朋友踢足球。它让我保持活跃，也教会我团队合作。"
     }
 };
 
 function changeLanguage(lang) {
     const dict = translations[lang] || translations['en'];
 
-    // ১. data-i18n এলিমেন্ট আপডেট
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) {
@@ -633,7 +723,6 @@ function changeLanguage(lang) {
         }
     });
 
-    // ২. টাইপিং কার্ডের টেক্সট ম্যাপিং (একবার কোয়েরি)
     const aboutCards   = document.querySelectorAll('#about .card .type-effect');
     const journeyCards = document.querySelectorAll('#journey .card .type-effect');
     const familyCards  = document.querySelectorAll('#family .card .type-effect');
@@ -666,7 +755,6 @@ function changeLanguage(lang) {
         });
     });
 
-    // ৩. বাংলাদেশ সেকশনের জাতীয় প্রতীক লিস্ট অনুবাদ
     const symbolList = document.querySelector('#bangladesh .bd-card ul');
     if (symbolList && dict.bd_symbols_list) {
         symbolList.innerHTML = dict.bd_symbols_list;
@@ -693,6 +781,56 @@ function typeText(element) {
     type();
 }
 
+// ===== হিরো রোটেটিং টেক্সট =====
+const rotatorWords = ['Web Developer', 'Python Learner', 'Scout Leader', 'Student', 'Problem Solver'];
+let rotatorIndex = 0, rotatorChar = 0, rotatorDeleting = false;
+const rotatorEl = document.getElementById('rotatorText');
+function rotateText() {
+    if (!rotatorEl) return;
+    const word = rotatorWords[rotatorIndex];
+    if (!rotatorDeleting) {
+        rotatorEl.textContent = word.slice(0, rotatorChar + 1);
+        rotatorChar++;
+        if (rotatorChar === word.length) {
+            rotatorDeleting = true;
+            setTimeout(rotateText, 1500);
+            return;
+        }
+        setTimeout(rotateText, 80);
+    } else {
+        rotatorEl.textContent = word.slice(0, rotatorChar - 1);
+        rotatorChar--;
+        if (rotatorChar === 0) {
+            rotatorDeleting = false;
+            rotatorIndex = (rotatorIndex + 1) % rotatorWords.length;
+            setTimeout(rotateText, 300);
+            return;
+        }
+        setTimeout(rotateText, 40);
+    }
+}
+rotateText();
+
+// ===== কাউন্টার অ্যানিমেশন =====
+function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+        if (el.classList.contains('counted')) return;
+        const target = parseInt(el.getAttribute('data-count'));
+        el.classList.add('counted');
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            el.textContent = current + (target >= 10 ? '+' : '');
+        }, 40);
+    });
+}
+
+// ===== Reveal + extras =====
 window.addEventListener('scroll', reveal);
 function reveal() {
     document.querySelectorAll('.reveal').forEach(el => {
@@ -705,10 +843,34 @@ function reveal() {
                     typeText(te);
                 }
             });
+            el.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                if (!bar.classList.contains('filled')) {
+                    bar.classList.add('filled');
+                    setTimeout(() => {
+                        bar.style.width = bar.getAttribute('data-width') + '%';
+                    }, 200);
+                }
+            });
         }
     });
+    document.querySelectorAll('.section-title').forEach(t => {
+        if (t.getBoundingClientRect().top < window.innerHeight - 100) {
+            t.classList.add('active');
+        }
+    });
+    animateCounters();
 }
 reveal();
+
+// ===== পারালাক্স + নেভবার স্ক্রল =====
+window.addEventListener('scroll', () => {
+    const heroChar = document.querySelector('.hero-character');
+    if (heroChar && window.scrollY < window.innerHeight) {
+        heroChar.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+    }
+    const navEl = document.querySelector('nav');
+    if (navEl) navEl.classList.toggle('scrolled', window.scrollY > 80);
+});
 
 // ===== 3D Tilt =====
 if (isDesktop) {
