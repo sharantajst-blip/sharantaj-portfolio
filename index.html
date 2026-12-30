@@ -45,6 +45,7 @@
     <div class="cursor-ring"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
+    <!-- ===== Preloader ===== -->
     <div id="preloader">
         <div class="bd-flag-bg"></div>
         <div class="loader-ui">
@@ -58,6 +59,7 @@
 
     <canvas id="particles-js"></canvas>
 
+    <!-- ===== Navbar ===== -->
     <nav>
         <div class="logo">Sharan<span>.</span></div>
         <div class="nav-links">
@@ -108,11 +110,22 @@
         </div>
     </nav>
 
+    <!-- ===== Hero ===== -->
     <div class="hero">
         <div class="hero-content reveal active">
             <div class="hero-subtitle" data-i18n="hero_subtitle">Class 9 Student & Web Developer</div>
+            <div class="hero-rotator">
+                <span class="rotator-prefix">I am a </span>
+                <span class="rotator-text" id="rotatorText"></span>
+                <span class="rotator-cursor">|</span>
+            </div>
             <h1 data-i18n="hero_title">Hi, I am <span>Sharan Taj.</span></h1>
             <p class="hero-desc" data-i18n="hero_desc">I live in Mirzapur, Tangail. I like making websites and small apps. Right now I am learning HTML, CSS, JavaScript and Python.</p>
+            <div class="hero-badges">
+                <span class="hero-badge">🚀 15 years old</span>
+                <span class="hero-badge">🎯 Class 9 Science</span>
+                <span class="hero-badge">⚜️ Scout Patrol Leader</span>
+            </div>
             <div class="btn-group">
                 <a href="#projects" class="btn btn-primary" data-i18n="btn_explore">See My Work</a>
                 <a href="#contact" class="btn btn-secondary" data-i18n="btn_feed">Contact Me</a>
@@ -131,14 +144,51 @@
         </div>
     </div>
 
-    <section id="about">
-        <h2 class="section-title reveal" data-i18n="about_title">About <span>Me</span></h2>
-        <div class="grid">
-            <div class="card reveal tilt"><div class="card-icon">👤</div><h3 data-i18n="about_h3_1">Who am I?</h3><p class="type-effect" data-text=""></p></div>
-            <div class="card reveal tilt" style="transition-delay: 150ms;"><div class="card-icon">⚜️</div><h3 data-i18n="about_h3_2">Scout Leader</h3><p class="type-effect" data-text=""></p></div>
+    <!-- ===== Stats ===== -->
+    <section id="stats">
+        <h2 class="section-title reveal" data-i18n="stats_title">My <span>Numbers</span></h2>
+        <div class="stats-grid reveal">
+            <div class="stat-card">
+                <div class="stat-number" data-count="15">0</div>
+                <div class="stat-label" data-i18n="stat_age">Years Old</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-count="4">0</div>
+                <div class="stat-label" data-i18n="stat_projects">Projects Built</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-count="6">0</div>
+                <div class="stat-label" data-i18n="stat_skills">Skills Learned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-count="10">0</div>
+                <div class="stat-label" data-i18n="stat_themes">Themes Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-count="10">0</div>
+                <div class="stat-label" data-i18n="stat_langs">Languages</div>
+            </div>
         </div>
     </section>
 
+    <!-- ===== About ===== -->
+    <section id="about">
+        <h2 class="section-title reveal" data-i18n="about_title">About <span>Me</span></h2>
+        <div class="grid">
+            <div class="card reveal tilt">
+                <div class="card-icon">👤</div>
+                <h3 data-i18n="about_h3_1">Who am I?</h3>
+                <p class="type-effect" data-text=""></p>
+            </div>
+            <div class="card reveal tilt" style="transition-delay: 150ms;">
+                <div class="card-icon">⚜️</div>
+                <h3 data-i18n="about_h3_2">Scout Leader</h3>
+                <p class="type-effect" data-text=""></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
     <section id="skills">
         <h2 class="section-title reveal" data-i18n="skills_title">My <span>Skills</span></h2>
         <div class="skills-container reveal">
@@ -149,8 +199,35 @@
             <span class="skill-tag">Tkinter</span>
             <span class="skill-tag">Git & GitHub</span>
         </div>
+        <div class="skills-bars reveal">
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>HTML5</span><span>85%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>CSS3</span><span>80%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>JavaScript</span><span>65%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>Python</span><span>60%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>Tkinter</span><span>70%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-bar-head"><span>Git & GitHub</span><span>55%</span></div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55"></div></div>
+            </div>
+        </div>
     </section>
 
+    <!-- ===== Projects ===== -->
     <section id="projects">
         <h2 class="section-title reveal" data-i18n="projects_title">My <span>Projects</span></h2>
         <div class="filter-btns reveal">
@@ -160,7 +237,7 @@
         </div>
         <div class="grid reveal" id="projectsGrid">
             <div class="card project-card tilt" data-category="web">
-                <div class="project-thumb">🌐</div>
+                <div class="project-thumb">🌐<span class="project-overlay-text">View Project →</span></div>
                 <span class="project-tag">Web — HTML, CSS, JS</span>
                 <h3>Portfolio Website</h3>
                 <p>This is my own site. I built it with plain HTML, CSS and JavaScript. It has 10 themes, a custom cursor and works on mobile.</p>
@@ -170,7 +247,7 @@
                 </div>
             </div>
             <div class="card project-card tilt" data-category="web">
-                <div class="project-thumb">💬</div>
+                <div class="project-thumb">💬<span class="project-overlay-text">View Project →</span></div>
                 <span class="project-tag">Web — HTML, CSS</span>
                 <h3>Social Feed UI</h3>
                 <p>A simple Facebook-style feed with like and comment buttons. Right now it is only the front-end, no database yet.</p>
@@ -180,7 +257,7 @@
                 </div>
             </div>
             <div class="card project-card tilt" data-category="python">
-                <div class="project-thumb">💰</div>
+                <div class="project-thumb">💰<span class="project-overlay-text">View Project →</span></div>
                 <span class="project-tag">Python — Tkinter, CSV</span>
                 <h3>Expense Tracker</h3>
                 <p>A small desktop app to track daily spending. I used Tkinter for the window and CSV to save the data. I learned file handling from this.</p>
@@ -189,7 +266,7 @@
                 </div>
             </div>
             <div class="card project-card tilt" data-category="python">
-                <div class="project-thumb">🔐</div>
+                <div class="project-thumb">🔐<span class="project-overlay-text">View Project →</span></div>
                 <span class="project-tag">Python — Tkinter</span>
                 <h3>Password Manager</h3>
                 <p>A local password vault with a master password. Master password is hashed with SHA-256 and saved data is encoded with XOR + Base64. This is a learning project, not for real use.</p>
@@ -200,15 +277,26 @@
         </div>
     </section>
 
+    <!-- ===== Gallery ===== -->
     <section id="gallery">
         <h2 class="section-title reveal" data-i18n="gallery_title">My <span>Gallery</span></h2>
         <div class="gallery-grid reveal">
-            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="SHARANTAJWEB.jpg" alt="Sharan Taj" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
-            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="IMG_20261030_141853.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
-            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)"><img src="IMG_20261101_213922.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="SHARANTAJWEB.jpg" alt="Sharan Taj" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                <span class="gallery-caption">Me</span>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="IMG_20261030_141853.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                <span class="gallery-caption">Memory</span>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                <img src="IMG_20261101_213922.jpg" alt="Photo" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                <span class="gallery-caption">Moment</span>
+            </div>
         </div>
     </section>
 
+    <!-- ===== Bangladesh ===== -->
     <section id="bangladesh">
         <h2 class="section-title reveal" data-i18n="bd_title">🇧🇩 <span>Bangladesh</span></h2>
         <div class="bd-grid reveal">
@@ -236,6 +324,16 @@
                 <p data-i18n="bd_geography_text">Bangladesh is in South Asia, with an area of about 147,570 square km. It has India, Myanmar and the Bay of Bengal around it. The Tropic of Cancer passes through the middle. We have six seasons and a tropical monsoon climate.</p>
             </div>
             <div class="bd-card">
+                <h3 data-i18n="bd_places_title">Famous Places</h3>
+                <ul>
+                    <li><strong>Sundarbans:</strong> Largest mangrove forest in the world</li>
+                    <li><strong>Cox's Bazar:</strong> Longest natural sea beach</li>
+                    <li><strong>Saint Martin's Island:</strong> Only coral island</li>
+                    <li><strong>Kumudini Hospital:</strong> In my hometown Mirzapur</li>
+                    <li><strong>Bangshi River:</strong> Flows through Mirzapur</li>
+                </ul>
+            </div>
+            <div class="bd-card">
                 <h3 data-i18n="bd_links_title">Useful Links</h3>
                 <div class="link-list">
                     <a href="https://www.bangladesh.gov.bd" target="_blank">🌐 National Portal</a>
@@ -251,24 +349,65 @@
         </div>
     </section>
 
+    <!-- ===== Journey ===== -->
     <section id="journey">
         <h2 class="section-title reveal" data-i18n="journey_title">My <span>Journey</span></h2>
-        <div class="grid">
-            <div class="card reveal tilt"><div class="card-icon">🚀</div><h3 data-i18n="journey_h3_1">The Beginning</h3><p class="type-effect" data-text=""></p></div>
-            <div class="card reveal tilt" style="transition-delay: 150ms;"><div class="card-icon">💡</div><h3 data-i18n="journey_h3_2">Continuous Learning</h3><p class="type-effect" data-text=""></p></div>
-            <div class="card reveal tilt" style="transition-delay: 300ms;"><div class="card-icon">🎯</div><h3 data-i18n="journey_h3_3">Future Goals</h3><p class="type-effect" data-text=""></p></div>
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2023</span>
+                    <h3>First Line of Code</h3>
+                    <p>Opened a code editor for the first time and wrote a simple HTML heading. That moment changed everything.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2024</span>
+                    <h3>Learned CSS & JavaScript</h3>
+                    <p>Started styling pages and adding interactivity. Built my first small projects.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2025</span>
+                    <h3>Python & Tkinter</h3>
+                    <p>Built an Expense Tracker and a Password Manager. Learned file handling and basic security.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2026</span>
+                    <h3>This Portfolio</h3>
+                    <p>Created my personal portfolio with 10 themes, 10 languages, and many animations.</p>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- ===== Family ===== -->
     <section id="family">
         <h2 class="section-title reveal" data-i18n="family_title">My <span>Family</span></h2>
         <div class="grid">
-            <div class="card reveal tilt"><h3 data-i18n="family_father">Father</h3><p><strong>Sohel Mohsin</strong><br><span class="type-effect" data-text=""></span></p></div>
-            <div class="card reveal tilt" style="transition-delay: 150ms;"><h3 data-i18n="family_mother">Mother</h3><p><strong>Fahmida Taj</strong><br><span class="type-effect" data-text=""></span></p></div>
-            <div class="card reveal tilt" style="transition-delay: 300ms;"><h3 data-i18n="family_brother">Brother</h3><p><strong>Shayan Taj</strong><br><span class="type-effect" data-text=""></span></p></div>
+            <div class="card reveal tilt">
+                <h3 data-i18n="family_father">Father</h3>
+                <p><strong>Sohel Mohsin</strong><br><span class="type-effect" data-text=""></span></p>
+            </div>
+            <div class="card reveal tilt" style="transition-delay: 150ms;">
+                <h3 data-i18n="family_mother">Mother</h3>
+                <p><strong>Fahmida Taj</strong><br><span class="type-effect" data-text=""></span></p>
+            </div>
+            <div class="card reveal tilt" style="transition-delay: 300ms;">
+                <h3 data-i18n="family_brother">Brother</h3>
+                <p><strong>Shayan Taj</strong><br><span class="type-effect" data-text=""></span></p>
+            </div>
         </div>
     </section>
 
+    <!-- ===== School ===== -->
     <section id="school">
         <h2 class="section-title reveal" data-i18n="school_title">My <span>Education</span></h2>
         <div class="card reveal tilt" style="max-width: 900px;">
@@ -278,6 +417,34 @@
         </div>
     </section>
 
+    <!-- ===== Fun Facts ===== -->
+    <section id="funfacts">
+        <h2 class="section-title reveal" data-i18n="funfacts_title">Fun <span>Facts</span></h2>
+        <div class="grid reveal">
+            <div class="card tilt">
+                <div class="card-icon">🌙</div>
+                <h3 data-i18n="fun_h3_1">Night Coder</h3>
+                <p data-i18n="fun_p_1">I love coding late at night when everything is quiet. That's when my best ideas come.</p>
+            </div>
+            <div class="card tilt">
+                <div class="card-icon">🎧</div>
+                <h3 data-i18n="fun_h3_2">Music Lover</h3>
+                <p data-i18n="fun_p_2">I listen to music while coding. It helps me focus and keeps my mood fresh.</p>
+            </div>
+            <div class="card tilt">
+                <div class="card-icon">📚</div>
+                <h3 data-i18n="fun_h3_3">Book Reader</h3>
+                <p data-i18n="fun_p_3">I enjoy reading science and technology books. Learning something new every day is my habit.</p>
+            </div>
+            <div class="card tilt">
+                <div class="card-icon">⚽</div>
+                <h3 data-i18n="fun_h3_4">Football Fan</h3>
+                <p data-i18n="fun_p_4">I love playing football with my friends. It keeps me active and teaches teamwork.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
     <section id="contact" class="contact-section reveal">
         <h2 class="section-title" data-i18n="contact_title">Let's <span>Connect</span></h2>
         <p class="contact-desc" data-i18n="contact_desc">If you want to say hi or ask something, just send me an email. I reply as soon as I can.</p>
@@ -291,6 +458,13 @@
         </form>
 
         <a href="mailto:sharantajst@gmail.com" class="email-btn" data-i18n="contact_btn">✉️ sharantajst@gmail.com</a>
+
+        <div class="social-links">
+            <a href="https://github.com/sharantajst-blip" target="_blank" class="social-link">🐙 GitHub</a>
+            <a href="mailto:sharantajst@gmail.com" class="social-link">✉️ Email</a>
+            <a href="https://www.facebook.com/" target="_blank" class="social-link">📘 Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" class="social-link">▶️ YouTube</a>
+        </div>
     </section>
 
     <footer>
