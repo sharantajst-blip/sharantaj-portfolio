@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Under Construction | Sharan Taj</title>
+    <title>Social Feed — Under Construction | Sharan Taj</title>
     <link rel="icon" href="SHARANTAJWEB.jpg" type="image/jpeg">
     <meta name="robots" content="noindex, follow">
-    <meta name="description" content="This section is under construction — Sharan Taj.">
+    <meta name="description" content="Social Feed UI is under construction — Sharan Taj.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,12 +205,12 @@
         <div class="icon-wrap">
             <div class="gear"></div>
             <div class="gear-inner"></div>
-            <div class="emoji">🚧</div>
+            <div class="emoji">💬</div>
         </div>
 
         <div class="greeting" id="greeting">Hello!</div>
         <h1><span id="typedTitle"></span><span class="cursor">|</span></h1>
-        <p class="sub" id="subText">This section is currently being built.<br>Something amazing is coming soon! ✨</p>
+        <p class="sub" id="subText">Social Feed UI is currently being built.<br>Something amazing is coming soon! ✨</p>
 
         <div class="random-msg" id="randomMsg">Loading...</div>
 
@@ -231,26 +231,26 @@
 
         <ul class="building-list">
             <li><span class="ico">💬</span> Social Feed UI <span class="badge">In Progress</span></li>
-            <li><span class="ico">💰</span> Expense Tracker <span class="badge">75%</span></li>
-            <li><span class="ico">🔐</span> Password Manager <span class="badge">60%</span></li>
-            <li><span class="ico">🌐</span> 10 Languages & Themes <span class="badge">Done</span></li>
+            <li><span class="ico">❤️</span> Like & Comment Buttons <span class="badge">70%</span></li>
+            <li><span class="ico">📝</span> Post Creation Form <span class="badge">40%</span></li>
+            <li><span class="ico">🗄️</span> Backend / Database <span class="badge">Soon</span></li>
         </ul>
 
         <div class="btn-group">
             <a href="index.html" class="back-btn">← Back to Portfolio</a>
-            <a href="index.html#contact" class="back-btn secondary">Contact Me</a>
+            <a href="index.html#projects" class="back-btn secondary">View All Projects</a>
         </div>
 
         <div class="share-row">
             <button class="share-btn" onclick="shareNative()">🔗 Share</button>
-            <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://sharantaj.podu.dev/under-construction.html" target="_blank">📘 Facebook</a>
-            <a class="share-btn" href="https://twitter.com/intent/tweet?url=https://sharantaj.podu.dev/under-construction.html&text=Check%20this%20out!" target="_blank">🐦 Twitter</a>
-            <a class="share-btn" href="https://wa.me/?text=https://sharantaj.podu.dev/under-construction.html" target="_blank">💬 WhatsApp</a>
+            <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://sharantaj.podu.dev/social.html" target="_blank">📘 Facebook</a>
+            <a class="share-btn" href="https://twitter.com/intent/tweet?url=https://sharantaj.podu.dev/social.html&text=Social%20Feed%20UI%20is%20coming!" target="_blank">🐦 Twitter</a>
+            <a class="share-btn" href="https://wa.me/?text=https://sharantaj.podu.dev/social.html" target="_blank">💬 WhatsApp</a>
         </div>
     </div>
 
     <script>
-        // ===== ১. রঙিন কণা (particles) =====
+        // ===== ১. রঙিন কণা =====
         const particlesContainer = document.getElementById('particles');
         const colors = ['rgba(99,102,241,0.85)', 'rgba(236,72,153,0.85)', 'rgba(6,182,212,0.85)', 'rgba(255,255,255,0.7)'];
         for (let i = 0; i < 45; i++) {
@@ -283,9 +283,9 @@
         // ===== ৩. প্রগ্রেস রিং =====
         const ringFill = document.getElementById('ringFill');
         const ringText = document.getElementById('ringText');
-        const circumference = 2 * Math.PI * 65; // ~408
+        const circumference = 2 * Math.PI * 65;
         let pct = 0;
-        const targetPct = 65;
+        const targetPct = 55;
         const pctTimer = setInterval(() => {
             pct++;
             ringFill.style.strokeDashoffset = circumference - (circumference * pct / 100);
@@ -296,10 +296,10 @@
         // ===== ৪. মজার র্যান্ডম মেসেজ =====
         const messages = [
             '☕ একটু অপেক্ষা করুন...',
-            '🔨 কাজ চলছে, প্রায় হয়ে গেছে!',
-            '🚀 Something big is coming!',
-            '✨ Magic is being built...',
-            '🎨 Adding final touches...',
+            '💬 সোশ্যাল ফিড বানানো হচ্ছে!',
+            '🚀 Something social is coming!',
+            '✨ Like, comment, share — soon!',
+            '🎨 Polishing the feed UI...',
             '⚡ Just a little more time!',
             '🛠️ Under active development'
         ];
@@ -314,14 +314,14 @@
         document.getElementById('greeting').textContent = greeting;
 
         // ===== ৬. টাইটেল টাইপিং =====
-        const titleText = 'Under Construction';
+        const titleText = 'Social Feed: Under Construction';
         const typedTitle = document.getElementById('typedTitle');
         let ti = 0;
         function typeTitle() {
             if (ti < titleText.length) {
                 typedTitle.textContent += titleText.charAt(ti);
                 ti++;
-                setTimeout(typeTitle, 90);
+                setTimeout(typeTitle, 75);
             }
         }
         setTimeout(typeTitle, 400);
@@ -330,10 +330,10 @@
         function toggleDark() {
             document.body.classList.toggle('light-mode');
             const isLight = document.body.classList.contains('light-mode');
-            localStorage.setItem('uc_lightMode', isLight);
+            localStorage.setItem('social_lightMode', isLight);
             document.getElementById('themeBtn').textContent = isLight ? '☀️' : '🌙';
         }
-        if (localStorage.getItem('uc_lightMode') === 'true') {
+        if (localStorage.getItem('social_lightMode') === 'true') {
             document.body.classList.add('light-mode');
             document.getElementById('themeBtn').textContent = '☀️';
         }
@@ -356,9 +356,9 @@
         // ===== ৯. শেয়ার =====
         function shareNative() {
             const data = {
-                title: 'Under Construction | Sharan Taj',
-                text: 'Check out this page!',
-                url: 'https://sharantaj.podu.dev/under-construction.html'
+                title: 'Social Feed — Under Construction | Sharan Taj',
+                text: 'Check out my Social Feed UI project!',
+                url: 'https://sharantaj.podu.dev/social.html'
             };
             if (navigator.share) navigator.share(data).catch(() => {});
             else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => alert('🔗 Link copied!'));
