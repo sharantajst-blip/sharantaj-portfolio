@@ -1,12 +1,16 @@
-// ===== স্মার্ট প্রিলোডার =====
+/* ============================================================
+   SHARAN TAJ — PORTFOLIO SCRIPT
+   ============================================================ */
+
+// ===== 1. Smart Preloader =====
 const preloader = document.getElementById('preloader');
 const hasSeenIntro = sessionStorage.getItem('portfolio_intro_seen') === 'true';
 
 if (hasSeenIntro) {
-    preloader.style.display = 'none';
+    if (preloader) preloader.style.display = 'none';
     document.body.classList.remove('loading-active');
     reveal();
-} else {
+} else if (preloader) {
     let loadProgress = 0;
     const progressBar = document.getElementById('loaderProgress');
     const percentText = document.getElementById('loaderPercent');
@@ -15,8 +19,8 @@ if (hasSeenIntro) {
         if (loadProgress >= 100) {
             loadProgress = 100;
             clearInterval(loadInterval);
-            progressBar.style.width = '100%';
-            percentText.innerText = '100%';
+            if (progressBar) progressBar.style.width = '100%';
+            if (percentText) percentText.innerText = '100%';
             setTimeout(() => preloader.classList.add('stage-dot'), 800);
             setTimeout(() => preloader.classList.add('stage-white'), 1600);
             setTimeout(() => {
@@ -29,30 +33,34 @@ if (hasSeenIntro) {
                 sessionStorage.setItem('portfolio_intro_seen', 'true');
             }, 4500);
         } else {
-            progressBar.style.width = loadProgress + '%';
-            percentText.innerText = Math.floor(loadProgress) + '%';
+            if (progressBar) progressBar.style.width = loadProgress + '%';
+            if (percentText) percentText.innerText = Math.floor(loadProgress) + '%';
         }
     }, 100);
 }
 
-// ===== কাস্টম কার্সর =====
+// ===== 2. Custom Cursor =====
 const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (isDesktop) {
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorRing = document.querySelector('.cursor-ring');
-    document.addEventListener('mousemove', e => {
-        cursorDot.style.left = e.clientX + 'px';
-        cursorDot.style.top = e.clientY + 'px';
-        cursorRing.style.left = e.clientX + 'px';
-        cursorRing.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a, button, .card, .gallery-item, select, .bd-card').forEach(el => {
-        el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
-    });
+    if (cursorDot && cursorRing) {
+        document.addEventListener('mousemove', e => {
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mousedown', () => cursorRing.classList.add('clicking'));
+        document.addEventListener('mouseup', () => cursorRing.classList.remove('clicking'));
+        document.querySelectorAll('a, button, .card, .gallery-item, select, .bd-card, .stat-card, .pop-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
+        });
+    }
 }
 
-// ===== থিম =====
+// ===== 3. Themes & Accent =====
 const ALL_THEMES = [
     'theme-cyberpunk', 'theme-aurora', 'theme-crimson', 'theme-neon-mint',
     'theme-solar-flare', 'theme-ocean-deep', 'theme-matrix-green',
@@ -62,7 +70,7 @@ const ALL_THEMES = [
 function changeTheme(theme) {
     document.body.classList.remove(...ALL_THEMES);
     document.body.classList.add('theme-' + theme);
-    ['--primary', '--secondary', '--primary-glow'].forEach(v =>
+    ['--primary', '--secondary', '--tertiary', '--primary-glow'].forEach(v =>
         document.documentElement.style.removeProperty(v)
     );
     localStorage.setItem('portfolio_theme_mode', theme);
@@ -82,7 +90,7 @@ function changeAccent(color) {
     localStorage.setItem('portfolio_accent', color);
 }
 
-// ===== প্রজেক্ট ফিল্টার / লাইটবক্স =====
+// ===== 4. Project Filter / Lightbox =====
 function filterProjects(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -93,14 +101,19 @@ function filterProjects(category, btn) {
 }
 
 function openLightbox(src) {
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightbox').classList.add('open');
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    if (lb && img) {
+        img.src = src;
+        lb.classList.add('open');
+    }
 }
 function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    const lb = document.getElementById('lightbox');
+    if (lb) lb.classList.remove('open');
 }
 
-// ===== কমান্ড প্যালেট =====
+// ===== 5. Command Palette =====
 const cmdSections = [
     { name: 'About', id: 'about' },
     { name: 'Skills', id: 'skills' },
@@ -120,6 +133,7 @@ const cmdSections = [
 
 function toggleCmd() {
     const cmd = document.getElementById('cmdPalette');
+    if (!cmd) return;
     cmd.classList.toggle('open');
     if (cmd.classList.contains('open')) {
         document.getElementById('cmdInput').value = '';
@@ -131,6 +145,7 @@ function toggleCmd() {
 function filterCmd() {
     const q = document.getElementById('cmdInput').value.toLowerCase();
     const results = document.getElementById('cmdResults');
+    if (!results) return;
     results.innerHTML = '';
     cmdSections
         .filter(s => s.name.toLowerCase().includes(q))
@@ -156,9 +171,13 @@ document.addEventListener('keydown', e => {
         e.preventDefault();
         toggleCmd();
     }
+    if (e.key === 'Escape') {
+        const cmd = document.getElementById('cmdPalette');
+        if (cmd && cmd.classList.contains('open')) toggleCmd();
+    }
 });
 
-// ===== অনুবাদ =====
+// ===== 6. Translations (10 Languages) =====
 const translations = {
     en: {
         nav_about: "About", nav_skills: "Skills", nav_projects: "Projects", nav_gallery: "Gallery",
@@ -375,7 +394,7 @@ const translations = {
         stat_themes: "ثيمات متاحة", stat_langs: "لغات",
         bd_places_title: "أماكن شهيرة",
         funfacts_title: "حقائق <span>ممتعة</span>",
-        fun_h3_1: "م programmer ليلي", fun_p_1: "أحب البرمجة في وقت متأخر من الليل عندما يكون كل شيء هادئاً. حينها تأتي أفضل أفكاري.",
+        fun_h3_1: "مبرمج ليلي", fun_p_1: "أحب البرمجة في وقت متأخر من الليل عندما يكون كل شيء هادئاً. حينها تأتي أفضل أفكاري.",
         fun_h3_2: "محب للموسيقى", fun_p_2: "أستمع إلى الموسيقى أثناء البرمجة. تساعدني على التركيز وتحافظ على مزاجي.",
         fun_h3_3: "قارئ كتب", fun_p_3: "أستمتع بقراءة كتب العلوم والتكنولوجيا. تعلم شيء جديد كل يوم هو عادتي.",
         fun_h3_4: "مشجع كرة قدم", fun_p_4: "أحب لعب كرة القدم مع أصدقائي. تبقي نشيطاً وتعلم العمل الجماعي."
@@ -781,7 +800,7 @@ function typeText(element) {
     type();
 }
 
-// ===== হিরো রোটেটিং টেক্সট =====
+// ===== 7. Hero Rotating Text =====
 const rotatorWords = ['Web Developer', 'Python Learner', 'Scout Leader', 'Student', 'Problem Solver'];
 let rotatorIndex = 0, rotatorChar = 0, rotatorDeleting = false;
 const rotatorEl = document.getElementById('rotatorText');
@@ -811,7 +830,7 @@ function rotateText() {
 }
 rotateText();
 
-// ===== কাউন্টার অ্যানিমেশন =====
+// ===== 8. Counter Animation =====
 function animateCounters() {
     document.querySelectorAll('.stat-number').forEach(el => {
         if (el.classList.contains('counted')) return;
@@ -830,7 +849,7 @@ function animateCounters() {
     });
 }
 
-// ===== Reveal + extras =====
+// ===== 9. Reveal on Scroll + Extras =====
 window.addEventListener('scroll', reveal);
 function reveal() {
     document.querySelectorAll('.reveal').forEach(el => {
@@ -862,7 +881,7 @@ function reveal() {
 }
 reveal();
 
-// ===== পারালাক্স + নেভবার স্ক্রল =====
+// ===== 10. Parallax + Navbar Scroll =====
 window.addEventListener('scroll', () => {
     const heroChar = document.querySelector('.hero-character');
     if (heroChar && window.scrollY < window.innerHeight) {
@@ -872,7 +891,7 @@ window.addEventListener('scroll', () => {
     if (navEl) navEl.classList.toggle('scrolled', window.scrollY > 80);
 });
 
-// ===== 3D Tilt =====
+// ===== 11. 3D Tilt =====
 if (isDesktop) {
     document.querySelectorAll('.card, .bd-card').forEach(card => {
         card.onmousemove = e => {
@@ -891,7 +910,7 @@ if (isDesktop) {
     });
 }
 
-// ===== Music =====
+// ===== 12. Music =====
 const audio = document.getElementById('bgMusic');
 let hasPlayed = false;
 function playMusicOnFirstClick() {
@@ -902,7 +921,7 @@ function playMusicOnFirstClick() {
 document.addEventListener('click', playMusicOnFirstClick);
 document.addEventListener('touchstart', playMusicOnFirstClick);
 
-// ===== Particles =====
+// ===== 13. Particles =====
 const canvas = document.getElementById('particles-js');
 if (canvas) {
     const ctx = canvas.getContext('2d');
@@ -941,7 +960,7 @@ if (canvas) {
     animateParticles();
 }
 
-// ===== Scroll Progress & Back to Top =====
+// ===== 14. Scroll Progress & Back to Top =====
 const scrollProgress = document.getElementById('scrollProgress');
 const backToTopBtn = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
@@ -954,7 +973,7 @@ function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ===== Share / Print / Toast =====
+// ===== 15. Share / Print / Toast =====
 function sharePage() {
     const data = {
         title: 'Sharan Taj | Portfolio',
@@ -988,7 +1007,7 @@ function showToast(message) {
     }, 2500);
 }
 
-// ===== Contact Form AJAX =====
+// ===== 16. Contact Form AJAX =====
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -1018,7 +1037,87 @@ if (contactForm) {
     });
 }
 
-// ===== Restore settings =====
+// ===== 17. NEW: Particle Burst on Button Click =====
+document.querySelectorAll('.btn, .back-btn, .filter-btn, .share-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'burst-particle';
+            const angle = (Math.PI * 2 * i) / 8;
+            const distance = 40 + Math.random() * 30;
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+            p.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+            p.style.background = `hsl(${Math.random() * 360}, 80%, 65%)`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 700);
+        }
+    });
+});
+
+// ===== 18. NEW: Ripple Effect on Cards =====
+document.querySelectorAll('.card, .stat-card, .bd-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        const rect = card.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        card.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+});
+
+// ===== 19. NEW: Image Loading Skeleton =====
+document.querySelectorAll('img').forEach(img => {
+    if (img.complete) {
+        img.classList.add('loaded');
+    } else {
+        img.addEventListener('load', () => img.classList.add('loaded'));
+        img.addEventListener('error', () => img.classList.add('loaded'));
+    }
+});
+
+// ===== 20. NEW: Page Transition Fade on Link Click =====
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#') && !href.startsWith('http')) {
+            e.preventDefault();
+            document.body.classList.add('page-exit');
+            setTimeout(() => { window.location.href = href; }, 350);
+        }
+    });
+});
+
+// ===== 21. NEW: Back to Top Progress Ring =====
+if (backToTopBtn) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 50 50');
+    const circle = document.createElementNS(svgNS, 'circle');
+    circle.setAttribute('cx', '25');
+    circle.setAttribute('cy', '25');
+    circle.setAttribute('r', '23');
+    svg.appendChild(circle);
+    backToTopBtn.appendChild(svg);
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? scrollTop / docHeight : 0;
+        const circumference = 2 * Math.PI * 23;
+        circle.style.strokeDashoffset = circumference - (circumference * pct);
+    });
+}
+
+// ===== 22. Restore Settings =====
 window.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('portfolio_theme_mode') || 'cyberpunk';
     changeTheme(savedTheme);
