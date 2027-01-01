@@ -1,255 +1,368 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Under Construction | Sharan Taj</title>
+    <link rel="icon" href="SHARANTAJWEB.jpg" type="image/jpeg">
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="This section is under construction — Sharan Taj.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+        :root {
+            --bg: #050505;
+            --text: #ffffff;
+            --muted: #a1a1aa;
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --tertiary: #06b6d4;
+            --card-bg: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.1);
         }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Hind Siliguri', sans-serif; }
         body {
             min-height: 100vh;
             background: radial-gradient(circle at 20% 20%, #1a0b2e, #050505 70%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            color: #fff;
-            position: relative;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; color: var(--text); position: relative;
         }
+        body.light-mode {
+            --bg: #f5f5f7; --text: #111; --muted: #555;
+            --card-bg: rgba(0,0,0,0.03); --border: rgba(0,0,0,0.1);
+            background: #f5f5f7;
+        }
+        body.light-mode .orb { opacity: 0.25; }
 
-        /* Animated background orbs */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: floatOrb 10s ease-in-out infinite alternate;
-        }
-        .orb-1 { width: 300px; height: 300px; background: #ff00ff; top: -80px; left: -80px; }
-        .orb-2 { width: 280px; height: 280px; background: #00ffff; bottom: -80px; right: -80px; animation-delay: -3s; }
-        .orb-3 { width: 220px; height: 220px; background: #ec4899; top: 40%; left: 60%; animation-delay: -6s; }
+        /* Orbs */
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: floatOrb 10s ease-in-out infinite alternate; pointer-events: none; }
+        .orb-1 { width: 300px; height: 300px; background: var(--primary); top: -80px; left: -80px; }
+        .orb-2 { width: 280px; height: 280px; background: var(--secondary); bottom: -80px; right: -80px; animation-delay: -3s; }
+        .orb-3 { width: 220px; height: 220px; background: var(--tertiary); top: 40%; left: 60%; animation-delay: -6s; }
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -40px) scale(1.2); } }
 
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -40px) scale(1.2); }
-        }
-
-        /* Floating particles */
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(255,255,255,0.7);
-            border-radius: 50%;
-            animation: rise linear infinite;
-            bottom: -10px;
-        }
+        /* Particles */
+        .particle { position: absolute; border-radius: 50%; animation: rise linear infinite; bottom: -10px; pointer-events: none; }
         @keyframes rise {
             0% { transform: translateY(0) scale(1); opacity: 0; }
             10% { opacity: 1; }
             100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
         }
 
-        .container {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 40px;
-            max-width: 600px;
-        }
-
-        /* Construction Icon with spinning gear */
-        .icon-wrap {
-            position: relative;
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 30px;
-        }
-
-        .gear {
-            position: absolute;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 8px dashed #ff00ff;
-            top: 10px;
-            left: 10px;
-            animation: spin 6s linear infinite;
-            box-shadow: 0 0 40px rgba(255, 0, 255, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.3);
-        }
-
-        .gear-inner {
-            position: absolute;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            border: 5px dashed #00ffff;
-            top: 35px;
-            left: 35px;
-            animation: spinReverse 4s linear infinite;
-        }
-
-        .icon-wrap .emoji {
-            position: absolute;
-            top: 50%;
-            left: 50%;
+        /* Mouse glow trail */
+        .mouse-glow {
+            position: fixed; width: 14px; height: 14px; border-radius: 50%;
+            background: radial-gradient(circle, var(--primary), transparent 70%);
+            pointer-events: none; z-index: 9999;
             transform: translate(-50%, -50%);
-            font-size: 48px;
-            animation: bounce 1.5s ease-in-out infinite;
+            animation: glowFade 0.8s ease-out forwards;
+        }
+        @keyframes glowFade {
+            0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(4); }
         }
 
+        .container { position: relative; z-index: 2; text-align: center; padding: 40px; max-width: 650px; }
+
+        /* Construction Icon */
+        .icon-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto 24px; }
+        .gear { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 8px dashed var(--primary); top: 10px; left: 10px; animation: spin 6s linear infinite; box-shadow: 0 0 40px var(--primary), inset 0 0 20px var(--secondary); }
+        .gear-inner { position: absolute; width: 70px; height: 70px; border-radius: 50%; border: 5px dashed var(--secondary); top: 35px; left: 35px; animation: spinReverse 4s linear infinite; }
+        .icon-wrap .emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 48px; animation: bounce 1.5s ease-in-out infinite; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
         @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
-        @keyframes bounce {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -60%) scale(1.08); }
-        }
+        @keyframes bounce { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -60%) scale(1.08); } }
 
-        /* Title with gradient glow */
+        /* Title typing */
         h1 {
-            font-size: clamp(2rem, 6vw, 3rem);
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 16px;
-            background: linear-gradient(90deg, #ff00ff, #00ffff, #ec4899, #ff00ff);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: clamp(1.8rem, 5.5vw, 2.8rem); font-weight: 900; line-height: 1.2;
+            margin-bottom: 12px; min-height: 1.2em;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+            background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             animation: gradientMove 4s linear infinite;
         }
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
+        h1 .cursor { -webkit-text-fill-color: var(--primary); animation: blink 0.8s infinite; }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Greeting */
+        .greeting { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+
+        p.sub { font-size: clamp(0.95rem, 2.2vw, 1.1rem); color: var(--muted); margin-bottom: 18px; line-height: 1.7; }
+
+        /* Random message */
+        .random-msg {
+            display: inline-block; padding: 8px 18px; border-radius: 30px;
+            background: var(--card-bg); border: 1px solid var(--border);
+            color: var(--muted); font-size: 0.88rem; font-weight: 600;
+            margin-bottom: 24px; animation: floatBadge 3s ease-in-out infinite;
+        }
+        @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        /* Progress ring */
+        .ring-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto 22px; }
+        .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+        .ring-fill {
+            fill: none; stroke: url(#ringGrad); stroke-width: 8; stroke-linecap: round;
+            stroke-dasharray: 408; stroke-dashoffset: 408;
+            transition: stroke-dashoffset 1s cubic-bezier(0.22,1,0.36,1);
+            filter: drop-shadow(0 0 8px var(--primary));
+        }
+        .ring-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 1.6rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .ring-label { color: var(--muted); font-size: 0.8rem; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.5px; }
+
+        /* What's building list */
+        .building-list {
+            text-align: left; max-width: 420px; margin: 0 auto 26px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .building-list li {
+            list-style: none; display: flex; align-items: center; gap: 12px;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 14px; padding: 12px 16px;
+            color: var(--muted); font-size: 0.9rem; font-weight: 500;
+            transition: 0.3s;
+        }
+        .building-list li:hover { border-color: var(--primary); transform: translateX(6px); color: var(--text); }
+        .building-list li .ico { font-size: 1.15rem; }
+        .building-list li .badge {
+            margin-left: auto; font-size: 0.7rem; font-weight: 700;
+            padding: 4px 10px; border-radius: 20px;
+            background: rgba(99,102,241,0.15); color: var(--primary);
+            text-transform: uppercase; letter-spacing: 0.5px;
         }
 
-        p {
-            font-size: clamp(1rem, 2.4vw, 1.15rem);
-            color: #a1a1aa;
-            margin-bottom: 30px;
-            line-height: 1.8;
-        }
-
-        /* Animated dots */
-        .dots {
-            display: inline-flex;
-            gap: 8px;
-            margin-bottom: 30px;
-        }
-        .dots span {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #ff00ff;
-            animation: dotPulse 1.4s ease-in-out infinite;
-        }
-        .dots span:nth-child(2) { animation-delay: 0.2s; background: #00ffff; }
-        .dots span:nth-child(3) { animation-delay: 0.4s; background: #ec4899; }
-
-        @keyframes dotPulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.4); opacity: 1; }
-        }
-
-        /* Back button */
+        /* Buttons */
+        .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
         .back-btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            color: #fff;
-            background: linear-gradient(135deg, #ff00ff, #00ffff);
-            box-shadow: 0 0 25px rgba(255, 0, 255, 0.5);
+            display: inline-block; padding: 13px 30px; border-radius: 50px;
+            font-weight: 700; font-size: 0.95rem; text-decoration: none; color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 22px var(--primary);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .back-btn:hover {
-            transform: translateY(-4px) scale(1.05);
-            box-shadow: 0 0 40px rgba(0, 255, 255, 0.7);
+        .back-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 0 38px var(--secondary); }
+        .back-btn.secondary {
+            background: transparent; color: var(--text);
+            border: 2px solid var(--border); box-shadow: none;
+        }
+        .back-btn.secondary:hover { border-color: var(--primary); background: var(--card-bg); box-shadow: none; }
+
+        /* Share buttons */
+        .share-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .share-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px; border-radius: 30px;
+            background: var(--card-bg); border: 1px solid var(--border);
+            color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: 0.3s;
+        }
+        .share-btn:hover { color: #fff; border-color: var(--primary); background: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 20px var(--primary); }
+
+        /* Dark toggle */
+        .theme-toggle {
+            position: fixed; top: 20px; right: 20px; width: 44px; height: 44px;
+            border-radius: 50%; border: 1px solid var(--border);
+            background: var(--card-bg); color: var(--text); font-size: 1.1rem;
+            cursor: pointer; z-index: 100; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .theme-toggle:hover { border-color: var(--primary); transform: rotate(20deg); }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            .icon-wrap { width: 110px; height: 110px; }
+            .gear { width: 96px; height: 96px; }
+            .gear-inner { width: 54px; height: 54px; top: 28px; left: 28px; }
+            .icon-wrap .emoji { font-size: 36px; }
+            .ring-wrap { width: 120px; height: 120px; }
+            .building-list { max-width: 100%; }
         }
 
-        /* Progress bar */
-        .progress-wrap {
-            width: 100%;
-            height: 6px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 30px;
-        }
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #ff00ff, #00ffff);
-            border-radius: 10px;
-            animation: loadBar 3s ease-in-out infinite;
-            box-shadow: 0 0 15px #00ffff;
-        }
-        @keyframes loadBar {
-            0% { width: 0%; }
-            50% { width: 70%; }
-            100% { width: 100%; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Animated Orbs -->
+    <button class="theme-toggle" onclick="toggleDark()" title="Toggle dark/light" id="themeBtn">🌙</button>
+
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-
-    <!-- Floating Particles (JS generates them) -->
     <div id="particles"></div>
 
     <div class="container">
-        <!-- Construction Icon -->
         <div class="icon-wrap">
             <div class="gear"></div>
             <div class="gear-inner"></div>
             <div class="emoji">🚧</div>
         </div>
 
-        <!-- Title -->
-        <h1>Under Construction</h1>
+        <div class="greeting" id="greeting">Hello!</div>
+        <h1><span id="typedTitle"></span><span class="cursor">|</span></h1>
+        <p class="sub" id="subText">This section is currently being built.<br>Something amazing is coming soon! ✨</p>
 
-        <!-- Description -->
-        <p>This section is currently being built.<br>Something amazing is coming soon! ✨</p>
+        <div class="random-msg" id="randomMsg">Loading...</div>
 
-        <!-- Animated dots -->
-        <div class="dots">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="ring-wrap">
+            <svg viewBox="0 0 150 150">
+                <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#ec4899"/>
+                    </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="75" cy="75" r="65"/>
+                <circle class="ring-fill" cx="75" cy="75" r="65" id="ringFill"/>
+            </svg>
+            <div class="ring-text" id="ringText">0%</div>
+        </div>
+        <div class="ring-label">Progress</div>
+
+        <ul class="building-list">
+            <li><span class="ico">💬</span> Social Feed UI <span class="badge">In Progress</span></li>
+            <li><span class="ico">💰</span> Expense Tracker <span class="badge">75%</span></li>
+            <li><span class="ico">🔐</span> Password Manager <span class="badge">60%</span></li>
+            <li><span class="ico">🌐</span> 10 Languages & Themes <span class="badge">Done</span></li>
+        </ul>
+
+        <div class="btn-group">
+            <a href="index.html" class="back-btn">← Back to Portfolio</a>
+            <a href="index.html#contact" class="back-btn secondary">Contact Me</a>
         </div>
 
-        <!-- Progress bar -->
-        <div class="progress-wrap">
-            <div class="progress-bar"></div>
+        <div class="share-row">
+            <button class="share-btn" onclick="shareNative()">🔗 Share</button>
+            <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://sharantaj.podu.dev/under-construction.html" target="_blank">📘 Facebook</a>
+            <a class="share-btn" href="https://twitter.com/intent/tweet?url=https://sharantaj.podu.dev/under-construction.html&text=Check%20this%20out!" target="_blank">🐦 Twitter</a>
+            <a class="share-btn" href="https://wa.me/?text=https://sharantaj.podu.dev/under-construction.html" target="_blank">💬 WhatsApp</a>
         </div>
-
-        <!-- Back button -->
-        <a href="index.html" class="back-btn">← Back to Portfolio</a>
     </div>
 
     <script>
-        // Generate floating particles
+        // ===== ১. রঙিন কণা (particles) =====
         const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 30; i++) {
+        const colors = ['rgba(99,102,241,0.85)', 'rgba(236,72,153,0.85)', 'rgba(6,182,212,0.85)', 'rgba(255,255,255,0.7)'];
+        for (let i = 0; i < 45; i++) {
             const p = document.createElement('div');
             p.classList.add('particle');
             p.style.left = Math.random() * 100 + '%';
-            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
-            p.style.animationDelay = (Math.random() * 5) + 's';
-            p.style.width = p.style.height = (Math.random() * 3 + 2) + 'px';
+            p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            p.style.animationDelay = (Math.random() * 6) + 's';
+            const size = Math.random() * 4 + 2;
+            p.style.width = p.style.height = size + 'px';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 ${size * 3}px ${p.style.background}`;
             particlesContainer.appendChild(p);
+        }
+
+        // ===== ২. মাউস-ফলো গ্লো =====
+        let lastGlow = 0;
+        document.addEventListener('mousemove', e => {
+            const now = Date.now();
+            if (now - lastGlow < 40) return;
+            lastGlow = now;
+            const glow = document.createElement('div');
+            glow.className = 'mouse-glow';
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+            document.body.appendChild(glow);
+            setTimeout(() => glow.remove(), 800);
+        });
+
+        // ===== ৩. প্রগ্রেস রিং =====
+        const ringFill = document.getElementById('ringFill');
+        const ringText = document.getElementById('ringText');
+        const circumference = 2 * Math.PI * 65; // ~408
+        let pct = 0;
+        const targetPct = 65;
+        const pctTimer = setInterval(() => {
+            pct++;
+            ringFill.style.strokeDashoffset = circumference - (circumference * pct / 100);
+            ringText.textContent = pct + '%';
+            if (pct >= targetPct) clearInterval(pctTimer);
+        }, 30);
+
+        // ===== ৪. মজার র্যান্ডম মেসেজ =====
+        const messages = [
+            '☕ একটু অপেক্ষা করুন...',
+            '🔨 কাজ চলছে, প্রায় হয়ে গেছে!',
+            '🚀 Something big is coming!',
+            '✨ Magic is being built...',
+            '🎨 Adding final touches...',
+            '⚡ Just a little more time!',
+            '🛠️ Under active development'
+        ];
+        document.getElementById('randomMsg').textContent = messages[Math.floor(Math.random() * messages.length)];
+
+        // ===== ৫. টাইম-বেসড গ্রিটিং =====
+        const hour = new Date().getHours();
+        let greeting = 'Hello!';
+        if (hour < 12) greeting = '☀️ Good morning!';
+        else if (hour < 18) greeting = '🌤️ Good afternoon!';
+        else greeting = '🌙 Good evening!';
+        document.getElementById('greeting').textContent = greeting;
+
+        // ===== ৬. টাইটেল টাইপিং =====
+        const titleText = 'Under Construction';
+        const typedTitle = document.getElementById('typedTitle');
+        let ti = 0;
+        function typeTitle() {
+            if (ti < titleText.length) {
+                typedTitle.textContent += titleText.charAt(ti);
+                ti++;
+                setTimeout(typeTitle, 90);
+            }
+        }
+        setTimeout(typeTitle, 400);
+
+        // ===== ৭. ডার্ক/লাইট টগল =====
+        function toggleDark() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('uc_lightMode', isLight);
+            document.getElementById('themeBtn').textContent = isLight ? '☀️' : '🌙';
+        }
+        if (localStorage.getItem('uc_lightMode') === 'true') {
+            document.body.classList.add('light-mode');
+            document.getElementById('themeBtn').textContent = '☀️';
+        }
+
+        // ===== ৮. ক্লিক সাউন্ড =====
+        function playClick() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 600;
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                osc.start(); osc.stop(ctx.currentTime + 0.1);
+            } catch (e) {}
+        }
+        document.querySelectorAll('a, button').forEach(el => el.addEventListener('click', playClick));
+
+        // ===== ৯. শেয়ার =====
+        function shareNative() {
+            const data = {
+                title: 'Under Construction | Sharan Taj',
+                text: 'Check out this page!',
+                url: 'https://sharantaj.podu.dev/under-construction.html'
+            };
+            if (navigator.share) navigator.share(data).catch(() => {});
+            else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => alert('🔗 Link copied!'));
+            else prompt('Copy this link:', data.url);
         }
     </script>
 
